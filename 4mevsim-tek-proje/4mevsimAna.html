@@ -110,8 +110,23 @@ textarea {
     .counter{ font-size:12px; color:#a9b3c2; margin-left:6px; } .counter.ok{color:var(--ok)} .counter.warn{color:var(--warn)} .counter.err{color:var(--err)}
     .drop{position:relative; width: 100%;}
     .drop>.head{ display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line); background:#0f131a; border-radius:10px; padding:10px 12px; cursor:pointer; font-size:13px; color:#e5e7eb; }
-    .drop .menu{ position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:40; display:none; background:#020617; border:1px solid var(--line); border-radius:12px; max-height:260px; overflow:auto; padding:4px 0; }
+    .drop .menu{ position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:1001; display:none; background:#020617; border:1px solid var(--line); border-radius:12px; max-height:min(65vh, 480px); overflow-y:auto; overscroll-behavior:contain; padding:4px 0; box-shadow:0 18px 45px rgba(0,0,0,.6); }
+    .drop.open{ z-index:1000; }
     .drop.open .menu{ display:block; }
+    #masterInputPanel{ position:relative; z-index:30; }
+    .soul-panel{ margin-top:10px; border-color:rgba(20,184,166,.35); background:linear-gradient(145deg,rgba(17,23,34,.98),rgba(10,18,28,.98)); }
+    .soul-heading{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .soul-heading label{ display:inline-block; padding:4px 10px; border:1px solid rgba(20,184,166,.45); border-radius:7px; background:rgba(20,184,166,.1); color:#8ee9dc; font-weight:700; }
+    .soul-heading p{ margin:0 0 10px; }
+    .soul-lock-badge{ display:inline-flex; align-items:center; gap:6px; border:1px solid #586174; color:#cbd5e1; background:rgba(100,116,139,.12); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:700; }
+    #soulText{ min-height:118px; }
+    #soulText.lock{ opacity:.94; cursor:text; }
+    .soul-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:9px; }
+    .soul-status{ color:var(--muted); font-size:12px; margin-top:9px; line-height:1.5; }
+    .soul-sources{ display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
+    .soul-sources a{ color:#8bd5ff; background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.3); padding:5px 8px; border-radius:8px; font-size:12px; text-decoration:none; }
+    .soul-sources a:hover{ background:rgba(59,130,246,.2); text-decoration:underline; }
+    @media(max-width:640px){ .soul-actions>*{ width:100%; } .soul-lock-badge{ margin-bottom:6px; } }
     .opt{ padding:8px 10px; border-bottom:1px solid #111827; cursor:pointer; border-radius:8px; margin:2px 8px; font-size:13px; color:#e5e7eb; display:flex; justify-content:space-between; }
     .opt:hover{ box-shadow:0 0 6px #f0c94b66; background:#020817; } 
     .opt.active{ background:var(--active); color:#111; font-weight:700; }
@@ -142,10 +157,6 @@ textarea {
     .pvwrap > strong{ display:inline-block; padding:3px 8px; margin-bottom:6px; font-size:12px; font-weight:600; color:#2fa4a9; border:1px solid rgba(47,164,169,.5); border-radius:6px; background:rgba(47,164,169,.08); transition: all 0.2s ease;}
     .pvwrap > strong:hover { background: rgba(47,164,169,0.2); }
 
-    /* AI Modal */
-    .modal{ position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:200; backdrop-filter:blur(5px); }
-    .modal.open{display:flex} .modal .box{ width:min(760px,92vw); background:#020617; border:1px solid var(--line); border-radius:16px; padding:14px; }
-    .grid-ai{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .toast{ position:fixed; right:18px; bottom:18px; background:#020617; border:1px solid var(--line); padding:10px 12px; border-radius:10px; opacity:0; transform:translateY(8px); transition:all .2s ease; z-index:9999; font-size:13px; color:#fff;}
     .toast.show{ opacity:1; transform:none; }
 
@@ -288,7 +299,7 @@ textarea {
             <button id="btnGen" class="btn-act act-1">🎲 Şablon Oluştur</button>
             <button id="btnShorts" class="btn-act act-2">🎬 YouTube Shorts Şablonu</button>
             <button id="btnClearAll" class="btn-act act-3">🧹 Temizle</button>
-            <button id="btnAI" class="btn-act act-4">🤖 Akıllı Öneri Al</button>
+            
             <button type="button" class="btn-act act-6" onclick="requestUnifiedModule('assistant')">🧑‍💻 İçerik Asistanı</button>
             <button type="button" class="btn-act act-5" onclick="requestUnifiedModule('prompt')">💽 Kapak Prompt Aracı</button> 
             <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
@@ -299,7 +310,27 @@ textarea {
             <input type="hidden" id="feel">
         </div>
     </div>
-  </div> 
+  </div>
+
+  <section class="card soul-panel" id="soulPanel" aria-labelledby="soulHeading">
+    <div class="soul-heading">
+      <div>
+        <label id="soulHeading">🎼 İçeriğin Ruhunu Anlat</label>
+        <p id="soulTypeHint" class="muted">Şarkının anlamını, duygusunu ve yorumunu anlatan özel tanıtım paragrafı.</p>
+      </div>
+      <span id="soulLockBadge" class="soul-lock-badge">🔒 Kilitli</span>
+    </div>
+    <textarea id="soulText" class="mono lock" rows="4" readonly placeholder="Bu alan boş başlar. Kendin yazmak için Düzenle'ye, yapay zekâdan yardım almak için Akıllı Öneri Al'a bas."></textarea>
+    <div class="soul-actions">
+      <button id="btnSoulAI" type="button" class="btn-act act-4">✨ Akıllı Öneri Al</button>
+      <button id="btnSoulEdit" type="button" class="btn">✏️ Düzenle</button>
+      <button id="btnSoulSave" type="button" class="btn" style="display:none">🔒 Kaydet ve Kilitle</button>
+      <button id="btnSoulAdd" type="button" class="btn" style="background:#135e59;border-color:#0d9488;color:#5eead4">➕ Açıklamanın 2. Bölümüne Ekle</button>
+      <button id="btnSoulRemove" type="button" class="btn" style="display:none">↩ Açıklamadan Çıkar</button>
+    </div>
+    <div id="soulStatus" class="soul-status" aria-live="polite">Metin henüz açıklamaya eklenmedi. Alan kilitli; içerik türüne göre ayrı ayrı saklanır.</div>
+    <div id="soulSources" class="soul-sources" aria-live="polite"></div>
+  </section>
 
   <div class="grid3" style="margin-top:10px">
     <div class="card">
@@ -373,34 +404,6 @@ textarea {
     </div>
   </div>
 
-</div>
-
-<div id="aiModal" class="modal" aria-hidden="true">
-  <div class="box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <h3 style="color:#fff;">🤖 Akıllı Öneri</h3>
-      <span class="badge" style="color:var(--muted); font-size:12px;">Yerel öneri motoru</span>
-    </div>
-    <div class="grid-ai">
-      <div class="card" style="padding:10px">
-        <label>Hızlı Öneri</label>
-        <textarea id="aiQuick" class="mono" readonly></textarea>
-        <div class="foot" style="justify-content:flex-start">
-          <button id="btnNext" class="btn" style="background:#1f2633;">↻ Başka Öneri</button>
-          <button id="btnApply" class="btn" style="background:#135e59; color:#5eead4;">✅ Uygula</button>
-        </div>
-      </div>
-      <div class="card" style="padding:10px">
-        <label>Yeni Öneri Ekle (kişisel)</label>
-        <textarea id="aiAdd" class="mono" placeholder="Kendine özel bir öneri yaz ve Kaydet de…"></textarea>
-        <div class="foot" style="justify-content:flex-start">
-          <button id="btnSave" class="btn" style="background:#1f2633;">💾 Kaydet</button>
-          <button id="btnUndo" class="btn" style="background:#1f2633;">🗑️ Son Ekleneni Sil</button>
-          <button id="btnClose" class="btn" style="background:#7c2d12; color:#fdba74;">Kapat</button>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <div id="hisModalFull" class="his-modal-full" aria-hidden="true">
@@ -589,7 +592,17 @@ function setCounter(sel, max, ctSel) {
 }
 
 const TITLE_TAGS=["#4mevsimşarkılar","#4mevsimşarkılarShorts","#shorts","#Müzik","#Kalp","#CanlıPerformans","#DikeyVideolar","#Radyo","#TV","#Piyano","#Guitar","#TürkçeMüzik","#Huzur","#Melankoli","#Romantik","#Nostalji","#Gece","#Yaz","#Kış","#Relax"].sort((a,b)=>a.localeCompare(b,"tr"));
-const DESC_TAGS=["#DiniMüzik","#Ambiance","#HuzurluAnlar","#Duygusal","#KalbeDokunanEzgiler","#KalptenGelenEzgiler","#KalptenGelenŞarkılar","#KalptenGelenTürküler","#Uyku","#Odaklanma","#NostaljikRadyoŞarkıları","#Doğasesleri","#Şiir","#VatanŞarkıları","#Soundtrack","#Sözler","#Şarkı","#TasavvufMüziği","#Shorts","#Arabesk","#TelevizyonOdasıŞarkıları","#Televizyon","#DamarŞarkılar","#DikeyVideolar","#Radyo","#Öykü","#Hikaye","#SesliÖyküler","#Kitaplık","#Türkiye","#AskeriMüzik","#THM","#TSM","#Türkü","#TürkHalkMüziği","#TürkSanatMüziği","#TürkFolkMüziği","#RelaxingMusic"].sort((a,b)=>a.localeCompare(b,"tr"));
+const DESC_TAGS=[
+  "#DiniMüzik","#Ambiance","#HuzurluAnlar","#Duygusal","#KalbeDokunanEzgiler","#KalptenGelenEzgiler","#KalptenGelenŞarkılar","#KalptenGelenTürküler",
+  "#Uyku","#Odaklanma","#NostaljikRadyoŞarkıları","#DoğaSesleri","#Şiir","#VatanŞarkıları","#Soundtrack","#Sözler","#Şarkı","#TasavvufMüziği",
+  "#Shorts","#Arabesk","#TelevizyonOdasıŞarkıları","#Televizyon","#DamarŞarkılar","#DikeyVideolar","#Radyo","#Öykü","#Hikaye","#SesliÖyküler",
+  "#Kitaplık","#Türkiye","#AskeriMüzik","#THM","#TSM","#Türkü","#TürkHalkMüziği","#TürkSanatMüziği","#TürkFolkMüziği","#RelaxingMusic",
+  "#Nostalji","#DuygusalŞarkılar","#TürkçeŞarkılar","#UnutulmayanŞarkılar","#AşkaÖzlem","#MüzikKeyfi","#CanlıPerformanslar",
+  "#ŞiirDinle","#ŞiirSokakta","#SesliŞiir","#DuygusalŞiirler","#Edebiyat","#FonMüziği","#HüzünlüŞiirler","#GeceyeBirŞiir","#ŞiirHerYerde",
+  "#SesliKitap","#SesliÖykü","#HikayeDinle","#KitapDinle","#SesliKütüphane","#SafDuygular","#HuzurluDinleti",
+  "#Film","#Sinema","#FilmSahneleri","#AnlamlıSahneler","#GününMesajı",
+  "#GörselTerapi","#Ambiyans","#UykuMüziği","#OdaklanmaMüziği","#Meditasyon","#RahatlatıcıSesler","#YağmurSesi","#ŞömineKeyfi","#ASMR","#ZihinTemizliği"
+].filter((tag,index,array)=>array.indexOf(tag)===index).sort((a,b)=>a.localeCompare(b,"tr"));
 
 const TYPE_MAP={
   "Şarkı Videoları":   { eser:"Şarkı", sahip:"Şarkıcı", feel:"Şarkı Hissi",  icon1:"🎵", icon2:"🎤" },
@@ -599,52 +612,15 @@ const TYPE_MAP={
   "Ambiyans Videoları":{ eser:"Ortam", sahip:"—",       feel:"Atmosfer Hissi", icon1:"🍃", icon2:"🔥" }
 };
 
-const INTRO={
-  "Şarkı Videoları": "💞 Ruhunuzun en ince teline dokunan, kalbinizi derinden titreten şarkılarla yanınızdayız...\n🎶 Her notada huzur, her mısrada anlam var. Ruhunuzu besleyecek en özel şarkılar kanalımızda...",
-  "Şiir Videoları": "🪶 Duyguların sesini dizelere döken, kelimelerin büyüsünü taşıyan şiirlerle sizlerleyiz...\n🕊️ Her mısrada bir nefes, her kelimede bir anlam gizli...",
-  "Öykü Videoları": "📚 Hayatın içinden çıkan, duygulara dokunan öykülerle beraberiz...\n✨ Her satır bir yaşam, her öykü bir iz bırakır...",
-  "Film Videoları": "🎥 Hikâyelerin ve duyguların perdeye yansıdığı sinematik bir yolculuğa hazır mısınız?\n🌌 Her sahne bir anı, her replik bir duygu taşıyor...",
-  "Ambiyans Videoları": "🌿 Sessizlik + doğa sesi + huzurlu müzik = ruh için bir mola...\nDoğanın kalbinde bir akşam; suyun sesi, ateşin sıcaklığı ve huzurun yankısı..."
-};
 
 function getDynamicHashtags(type, owner, work, feel, isShorts) {
     const toTag = (str) => {
         if (!str || str === "—") return "";
         return "#" + str.split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
     };
-
-    const tagOwner = toTag(owner);
-    const tagWork = toTag(work);
     const cleanFeel = feel ? feel.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim() : "";
-    const tagFeel = toTag(cleanFeel);
-
-    const dynamicTags = [tagOwner, tagWork, tagFeel].filter(t => t !== "").join(" ");
-
-    if (isShorts) {
-        return `#4mevsimşarkılar #RuhumuDinlendirenŞarkılar ${dynamicTags} #CanlıPerformanslar #Nostalji #DuygusalŞarkılar #KalbeDokunanŞarkılar #MüzikKeyfi`.replace(/\s+/g, " ").trim();
-    }
-
-    let fixedPart = "";
-    switch (type) {
-        case "Şarkı Videoları":
-            fixedPart = `${dynamicTags} #CanlıPerformanslar #TürkçeŞarkılar #Nostalji #DuygusalŞarkılar #UnutulmayanŞarkılar #AşkaÖzlem #MüzikKeyfi #KalbeDokunanŞarkılar `;
-            break;
-        case "Şiir Videoları":
-            fixedPart = `${dynamicTags} #ŞiirDinle #ŞiirSokakta #SesliŞiir #DuygusalŞiirler #Edebiyat #FonMüziği #HüzünlüŞiirler #GeceyeBirŞiir #ŞiirHerYerde`;
-            break;
-        case "Öykü Videoları":
-            fixedPart = `${dynamicTags} #SesliKitap #SesliÖykü #Edebiyat #HikayeDinle #KitapDinle #Nostalji #SesliKütüphane #SafDuygular #HuzurluDinleti`;
-            break;
-        case "Film Videoları":
-            fixedPart = `#KıssadanVideolar ${dynamicTags} #Huşu #Maneviyat #Huzur #GününMesajı #AnlamlıSahneler`;
-            break;
-        case "Ambiyans Videoları":
-            const ambiyansTags = [tagWork, tagOwner, tagFeel].filter(t => t !== "").join(" ");
-            fixedPart = `#DoğaSesleri ${ambiyansTags} #GörselTerapi #Ambiyans #UykuMüziği #OdaklanmaMüziği #Meditasyon #RahatlatıcıSesler #YağmurSesi #ŞömineKeyfi #ASMR #Huzur #ZihinTemizliği`;
-            break;
-    }
-
-    return `#4mevsimşarkılar #RuhumuDinlendirenŞarkılar ${fixedPart}`.replace(/\s+/g, " ").trim();
+    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(cleanFeel)].filter(Boolean);
+    return [...new Set(tags)].join(" ");
 }
 
 const PIN_DEFAULT =
@@ -818,6 +794,92 @@ const selTitleAlt = new Set();
 const selDesc  = new Set();
 let shortsMode = false;
 
+const SOUL_API_URL = "https://4mevsim-nra-ai.vercel.app/api/soul-description";
+const SOUL_ACCESS_SESSION_KEY = "nra_ai_access_code_session";
+const SOUL_STATE_KEY = "4mevsim_soul_description_v1";
+function loadSoulState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SOUL_STATE_KEY)||"null")||{};
+    return {drafts:saved.drafts&&typeof saved.drafts==="object"?saved.drafts:{},applied:saved.applied&&typeof saved.applied==="object"?saved.applied:{},sources:saved.sources&&typeof saved.sources==="object"?saved.sources:{}};
+  }catch(_){return {drafts:{},applied:{},sources:{}};}
+}
+let soulState=loadSoulState();
+let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videoları";
+function saveSoulState(){try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}}
+function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
+function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
+function renderSoulSources(type=soulActiveType){
+  const box=$("#soulSources");if(!box)return;box.replaceChildren();
+  const list=Array.isArray(soulState.sources[type])?soulState.sources[type]:[];
+  list.forEach(source=>{if(!source||typeof source.url!=="string"||!/^https?:\/\//i.test(source.url))return;
+    const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";
+    a.textContent=String(source.title||source.url).slice(0,90);box.appendChild(a);
+  });
+  if(list.length){const label=document.createElement("span");label.className="muted";label.textContent="Araştırma kaynakları:";box.prepend(label);}
+}
+function setSoulLocked(locked){
+  const field=$("#soulText");if(!field)return;
+  field.readOnly=locked;field.classList.toggle("lock",locked);
+  $("#btnSoulEdit").style.display=locked?"inline-flex":"none";
+  $("#btnSoulSave").style.display=locked?"none":"inline-flex";
+  $("#soulLockBadge").textContent=locked?"🔒 Kilitli":"✏️ Düzenlenebilir";
+}
+function renderSoulPanel(){
+  const applied=Boolean(getAppliedSoulText());
+  $("#btnSoulRemove").style.display=applied?"inline-flex":"none";
+  $("#btnSoulAdd").textContent=applied?"✅ 2. Bölümü Güncelle":"➕ Açıklamanın 2. Bölümüne Ekle";
+  $("#soulStatus").textContent=applied
+    ?"Bu içerik türünün özel paragrafı açıklamanın 2. bölümünde. Değişiklikleri yansıtmak için yeniden ekle."
+    :"Metin henüz açıklamaya eklenmedi. Alan kilitli; her içerik türü için ayrı saklanır.";
+  renderSoulSources();
+}
+function loadSoulForType(type){
+  soulActiveType=type||$("#typeSel").value;$("#soulText").value=String(soulState.drafts[soulActiveType]||"");setSoulLocked(true);
+  const hints={
+    "Şarkı Videoları":"Şarkının anlamını, duygusunu ve sanatçının yorumunu anlatan özel tanıtım paragrafı.",
+    "Şiir Videoları":"Şiirin anlamını, imgelerini ve şairin anlatımını tanıtan özel paragraf.",
+    "Öykü Videoları":"Öykünün konusunu, duygusunu ve okuyucuda bırakacağı izi anlatan özel paragraf.",
+    "Film Videoları":"Filmin hikâyesini, temasını ve sinematik etkisini tanıtan özel paragraf.",
+    "Ambiyans Videoları":"Ortamın sesini, atmosferini ve hissettirdiği duyguyu anlatan özel paragraf."
+  };
+  $("#soulTypeHint").textContent=hints[soulActiveType]||"İçeriğe özel tanıtım paragrafı.";renderSoulPanel();
+}
+function getSoulAccessCode(){
+  let code="";try{code=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||"";}catch(_){}
+  if(!code){code=(window.prompt("Yapay zekâ bağlantısı için NRA erişim kodunu gir. Kod bu tarayıcı sekmesinde saklanır; site kodlarına yazılmaz.")||"").trim();if(code){try{sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code);}catch(_){}}}
+  return code;
+}
+async function generateSoulSuggestion(){
+  const button=$("#btnSoulAI"),code=getSoulAccessCode();if(!code){toast("AI erişim kodu girilmedi.");return;}
+  const type=$("#typeSel").value,existing=$("#soulText").value.trim(),oldLabel=button.textContent;
+  button.disabled=true;button.textContent="⏳ Araştırılıyor...";
+  $("#soulStatus").textContent="İçerik türüne uygun güvenilir bilgiler araştırılıyor ve paragraf hazırlanıyor.";
+  try{
+    const response=await fetch(SOUL_API_URL,{method:"POST",headers:{"Content-Type":"application/json","x-nra-access-code":code},
+      body:JSON.stringify({type,owner:$("#owner").value.trim(),work:$("#work").value.trim(),feel:$("#hisSelected").value.trim(),album:$("#album").value.trim()})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){if(response.status===401){try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);}catch(_){}}throw new Error(data.error||"Yapay zekâ isteği başarısız oldu.");}
+    const suggestion=String(data.text||"").trim();if(!suggestion)throw new Error("Yapay zekâ boş yanıt verdi.");
+    $("#soulText").value=existing?existing+"\n\n"+suggestion:suggestion;
+    soulState.drafts[type]=$("#soulText").value;soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];saveSoulState();
+    setSoulLocked(true);renderSoulPanel();
+    $("#soulStatus").textContent=existing?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar.":"AI önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
+    toast("AI tanıtım paragrafı hazır.");
+  }catch(error){$("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";toast(error.message||"AI bağlantısı kurulamadı.");}
+  finally{button.disabled=false;button.textContent=oldLabel;}
+}
+function applySoulToDescription(){
+  const text=$("#soulText").value.trim();if(!text){toast("Önce metni kendin yaz veya Akıllı Öneri Al ile oluştur.");return;}
+  soulState.drafts[soulActiveType]=text;soulState.applied[soulActiveType]=text;saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamanın 2. bölümüne eklendi.");
+}
+function removeSoulFromDescription(){delete soulState.applied[soulActiveType];saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamadan çıkarıldı.");}
+function bindSoulPanel(){
+  $("#soulText").addEventListener("input",()=>saveSoulDraft());
+  $("#btnSoulEdit").onclick=()=>{setSoulLocked(false);$("#soulText").focus();};
+  $("#btnSoulSave").onclick=()=>{saveSoulDraft();setSoulLocked(true);renderSoulPanel();toast("Metin kaydedildi ve kilitlendi.");};
+  $("#btnSoulAI").onclick=generateSoulSuggestion;$("#btnSoulAdd").onclick=applySoulToDescription;$("#btnSoulRemove").onclick=removeSoulFromDescription;
+}
+
 function buildDrop(containerSel, menuSel, list, set, labelSel){
   const grp  = $(containerSel);
   const menu = $(menuSel);
@@ -960,7 +1022,7 @@ function baseBlocks(){
       info = `${m.icon1} ${m.eser}: ${work}\n${m.icon2} ${m.sahip}: ${owner}\n💖 ${m.feel}: ${feelPlain}` + (album ? `\n💽 Albüm: ${album}` : ""); 
   }
 
-  const middleDefault = INTRO[t];
+  const middleDefault = getAppliedSoulText();
   
   const staticBlock = `🔔 Huzur veren, ruhunuzu dinlendiren ve kalbe dokunan paylaşımlarımız için abone olup bildirimleri açmayı unutmayın: 💚
 👉 https://www.youtube.com/channel/UCipCjQD1NXNHy-T6Mf34jZg/?sub_confirmation=1
@@ -1011,9 +1073,9 @@ function baseBlocks(){
 💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕`;
   
   const fixedTags = getDynamicHashtags(t, ownerInput, workInput, feelInput, false);
-  let desc = `${info}\n\n${middleDefault}\n\n${staticBlock}`;
-  if(fixedTags) desc += `\n\n${fixedTags}`; 
-  if(selDesc.size) desc += `\n${[...selDesc].join(" ")}`; 
+  let desc = [info, middleDefault, staticBlock].filter(part => String(part||"").trim()).join("\n\n");
+  const descriptionTags = [fixedTags, [...selDesc].join(" ")].filter(Boolean).join(" ");
+  if(descriptionTags) desc += `\n\n${descriptionTags}`;
   
   return { title, desc };
 }
@@ -1032,8 +1094,7 @@ function shortsBlocks(){
   
   /* Shorts açıklama bilgi bloğunda his ismi emojiden arındırıldı (saf) */
   const infoShort = (t==="Ambiyans Videoları") ? `🍃 Ortam Adı: ${owner}\n🎉 Ambiyans Türü: ${work}\n💚 Atmosfer Hissi: ${feelPlain}` : `${m.icon1} ${m.eser}:  ${work}\n${m.icon2} ${m.sahip}: ${owner}\n💖 ${m.feel}:  ${feelPlain}`;
-  const defaultShortMiddle = `💞 Ruhu dinlendiren en duygusal yansımalar.💝\n📌 Huzur veren paylaşımlar için  @4mevsimsarkilar 'ı takipte kalın.🕊️\n📝 Beğeni ve yorumlarınızla ailemize güç katın.💕\n🎧 Keyifli dinlemeler!🌹`;
-  return { infoShort, defaultShortMiddle };
+  return { infoShort };
 }
 
 function regenerate(){
@@ -1047,7 +1108,7 @@ function regenerate(){
   }
 
   if(shortsMode){
-    const {infoShort, defaultShortMiddle} = shortsBlocks();
+    const {infoShort} = shortsBlocks();
     const t = $("#typeSel").value; 
     const feelInput  = $("#hisSelected").value.trim();
     
@@ -1071,9 +1132,10 @@ function regenerate(){
     
     $("#outTitle").value = titleShort.trim();
 
-    const descTags = [...selDesc]; if(!descTags.includes("#Shorts")) descTags.push("#Shorts");
+    const descTags = [...selDesc];
     const fixed = getDynamicHashtags(t, ownerInput, workInput, feelInput, true);
-    $("#outDesc").value = `${infoShort}\n\n${defaultShortMiddle}\n\n${fixed}\n${descTags.join(" ")}`.trim();
+    const shortSoul = getAppliedSoulText();
+    $("#outDesc").value = [infoShort, shortSoul, fixed, descTags.join(" ")].filter(part=>String(part||"").trim()).join("\n\n");
   }else{
     $("#outTitle").value = b.title; 
     $("#outDesc").value  = b.desc;
@@ -1130,19 +1192,6 @@ function initDrops(){
     buildDrop("#dropTitle","#menuTitle",TITLE_TAGS,selTitle,"#labTitle"); 
     buildDrop("#dropTitleAlt","#menuTitleAlt",TITLE_TAGS,selTitleAlt,"#labTitleAlt"); 
     buildDrop("#dropDesc","#menuDesc",DESC_TAGS,selDesc,"#labDesc"); 
-}
-
-function localAI_generate(){
-  const openers = ["🎵 Ruhunuza dokunan bir ezgi..."]; const middles = ["Bu video, duyguların müziğe dönüştüğü bir anı paylaşıyor."]; const closes = ["Beğeni ve yorumlarınızla bize destek olmayı unutmayın 💖"];
-  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
-  return `${pick(openers)}\n\n${pick(middles)}\n\n${pick(closes)}`;
-}
-
-function applyAItoDesc(){
-  const newMid = ($("#aiQuick").value||"").trim() || localAI_generate();
-  const currentDesc = $("#outDesc").value;
-  $("#outDesc").value = currentDesc + `\n\n${newMid}`; 
-  syncPreview(); toast("Öneri uygulandı");
 }
 
 function addRandomCommentButton(){
@@ -1544,7 +1593,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       });
   }
 
-  $("#typeSel").addEventListener("change",()=>{ labelize(); regenerate(); });
+  $("#typeSel").addEventListener("change",()=>{ saveSoulDraft(soulActiveType); loadSoulForType($("#typeSel").value); labelize(); regenerate(); });
   
   ["owner","work","album"].forEach(id=>{ 
       const el = document.getElementById(id);
@@ -1582,7 +1631,10 @@ document.addEventListener("DOMContentLoaded",()=>{
         titleTagsAlt: [...selTitleAlt],
         descTags: [...selDesc],
         pinKey: $("#pinSelect").value,
-        neoFeels: FEELS_NEO 
+        neoFeels: FEELS_NEO,
+        soulDrafts: soulState.drafts,
+        soulApplied: soulState.applied,
+        soulSources: soulState.sources
       };
       const blob = new Blob([JSON.stringify(state)], {type: "application/json"});
       const a = document.createElement("a");
@@ -1629,6 +1681,11 @@ document.addEventListener("DOMContentLoaded",()=>{
               renderNeo();
           }
           
+          if(st.soulDrafts && typeof st.soulDrafts==="object") soulState.drafts=st.soulDrafts;
+          if(st.soulApplied && typeof st.soulApplied==="object") soulState.applied=st.soulApplied;
+          if(st.soulSources && typeof st.soulSources==="object") soulState.sources=st.soulSources;
+          saveSoulState();
+          loadSoulForType($("#typeSel").value);
           initDrops(); labelize(); regenerate();
           toast("Yedek Başarıyla Yüklendi");
         } catch(err) { toast("Dosya okunamadı!"); }
@@ -1638,11 +1695,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   };
 
   $("#btnHisAra").addEventListener("click", openHisModal);
-  
-  $("#btnAI").onclick = () => { $("#aiModal").classList.add("open"); $("#aiQuick").value = localAI_generate(); };
-  $("#btnClose").onclick = () => { $("#aiModal").classList.remove("open"); };
-  $("#btnNext").onclick = ()=>{ $("#aiQuick").value = localAI_generate(); };
-  $("#btnApply").onclick = ()=>{ applyAItoDesc(); $("#aiModal").classList.remove("open"); };
+  bindSoulPanel();
+  loadSoulForType($("#typeSel").value);
 
   labelize(); regenerate();
 });
