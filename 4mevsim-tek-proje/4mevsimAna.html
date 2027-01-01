@@ -1227,7 +1227,12 @@ function shortsBlocks(){
   
   /* Shorts açıklama bilgi bloğunda his ismi emojiden arındırıldı (saf) */
   const infoShort = (t==="Ambiyans Videoları") ? `🍃 Ortam Adı: ${owner}\n🎉 Ambiyans Türü: ${work}\n💚 Atmosfer Hissi: ${feelPlain}` : `${m.icon1} ${m.eser}:  ${work}\n${m.icon2} ${m.sahip}: ${owner}\n💖 ${m.feel}:  ${feelPlain}`;
-  return { infoShort };
+  // Shorts'a özgü kısa orta bölüm; normal videonun uzun tanıtım bloğundan bağımsızdır.
+  const defaultShortMiddle = `💞 Ruhu dinlendiren en duygusal yansımalar.💝
+📌 Huzur veren paylaşımlar için @4mevsimsarkilar'ı takipte kalın.🕊️
+📝 Beğeni ve yorumlarınızla ailemize güç katın.💕
+🎧 Keyifli dinlemeler!🌹`;
+  return { infoShort, defaultShortMiddle };
 }
 
 function regenerate(){
@@ -1241,7 +1246,7 @@ function regenerate(){
   }
 
   if(shortsMode){
-    const {infoShort} = shortsBlocks();
+    const {infoShort, defaultShortMiddle} = shortsBlocks();
     const t = $("#typeSel").value; 
     const feelInput  = $("#hisSelected").value.trim();
     
@@ -1265,14 +1270,13 @@ function regenerate(){
     
     $("#outTitle").value = titleShort.trim();
 
+    // Seçilmiş başlık/açıklama hashtagleri korunur; Shorts etiketi de açıklamaya eklenir.
     const pickedHashtags = [...new Set([...selTitle, ...selTitleAlt, ...selDesc])];
     const fixedTags = getDynamicHashtags(t, ownerInput, workInput, feelInput, true);
-    const allShortHashtags = [...new Set([...fixedTags.split(/\s+/), ...pickedHashtags])].filter(tag => tag && tag.startsWith("#"));
+    const allShortHashtags = [...new Set([...fixedTags.split(/\s+/), ...pickedHashtags, "#Shorts"])].filter(tag => tag && tag.startsWith("#"));
     const hashtagLine = allShortHashtags.join(" ");
     const shortSoul = getAppliedSoulText();
-    // Shorts açıklamasında da tüm türler için ortak orta bölüm korunur.
-    // Kullanıcının seçtiği açıklama hashtagleri aynen tutulur; seçim kümeleri temizlenmez.
-    $("#outDesc").value = [infoShort, shortSoul, b.staticBlock, hashtagLine].filter(part=>String(part||"").trim()).join("\n\n");
+    $("#outDesc").value = [infoShort, defaultShortMiddle, shortSoul, hashtagLine].filter(part=>String(part||"").trim()).join("\n\n");
   }else{
     $("#outTitle").value = b.title; 
     $("#outDesc").value  = b.desc;
