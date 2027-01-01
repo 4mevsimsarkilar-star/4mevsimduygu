@@ -1167,8 +1167,7 @@ function shortsBlocks(){
   
   /* Shorts açıklama bilgi bloğunda his ismi emojiden arındırıldı (saf) */
   const infoShort = (t==="Ambiyans Videoları") ? `🍃 Ortam Adı: ${owner}\n🎉 Ambiyans Türü: ${work}\n💚 Atmosfer Hissi: ${feelPlain}` : `${m.icon1} ${m.eser}:  ${work}\n${m.icon2} ${m.sahip}: ${owner}\n💖 ${m.feel}:  ${feelPlain}`;
-  const defaultShortMiddle = `💞 Ruhu dinlendiren en duygusal yansımalar.💝\n📌 Huzur veren paylaşımlar için  @4mevsimsarkilar 'ı takipte kalın.🕊️\n📝 Beğeni ve yorumlarınızla ailemize güç katın.💕\n🎧 Keyifli dinlemeler!🌹`;
-  return { infoShort, defaultShortMiddle };
+  return { infoShort };
 }
 
 function regenerate(){
@@ -1182,7 +1181,7 @@ function regenerate(){
   }
 
   if(shortsMode){
-    const {infoShort, defaultShortMiddle} = shortsBlocks();
+    const {infoShort} = shortsBlocks();
     const t = $("#typeSel").value; 
     const feelInput  = $("#hisSelected").value.trim();
     
