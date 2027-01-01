@@ -115,6 +115,15 @@ textarea {
     .drop.open .menu{ display:block; }
     #masterInputPanel{ position:relative; z-index:30; }
     .soul-panel{ margin-top:10px; border-color:rgba(20,184,166,.35); background:linear-gradient(145deg,rgba(17,23,34,.98),rgba(10,18,28,.98)); }
+    .soul-access-overlay{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+    .soul-access-box{width:min(440px,100%);padding:22px;border:1px solid rgba(20,184,166,.45);border-radius:18px;background:#101720;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+    .soul-access-box h3{margin:0 0 8px;color:#e9ecf1;font-size:18px}
+    .soul-access-box p{margin:0 0 14px;color:#a9b3c2;font-size:13px;line-height:1.5}
+    .soul-access-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+    .soul-access-actions button{min-height:40px}
+    .soul-access-delete{background:#431b22!important;border-color:#9f3948!important;color:#fecaca!important}
+    .soul-access-status{min-height:18px;margin-top:10px;color:#a9b3c2;font-size:12px;line-height:1.45}
+    @media(max-width:520px){.soul-access-actions button{flex:1}}
     .soul-heading{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .soul-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .soul-clear-btn{background:rgba(127,29,29,.35)!important;border-color:rgba(239,68,68,.55)!important;color:#fecaca!important}
@@ -562,6 +571,21 @@ textarea {
   </div>
 </div>
 
+<div id="soulAccessModal" class="soul-access-overlay" aria-hidden="true">
+  <div class="soul-access-box" role="dialog" aria-modal="true" aria-labelledby="soulAccessTitle">
+    <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
+    <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
+    <label for="soulAccessInput">NRA erişim kodu</label>
+    <input id="soulAccessInput" type="password" autocomplete="off" placeholder="Erişim kodunu yaz">
+    <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
+    <div class="soul-access-actions">
+      <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
+      <button id="btnSoulAccessCancel" type="button" class="btn">Vazgeç</button>
+      <button id="btnSoulAccessUse" type="button" class="btn-act act-4">Kodu Kullan</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast">Mesaj</div>
 
 <script>
@@ -854,28 +878,106 @@ function loadSoulForType(type){
   $("#soulTypeHint").textContent=hints[soulActiveType]||"İçeriğe özel tanıtım paragrafı.";renderSoulPanel();
 }
 function getSoulAccessCode(){
-  let code="";try{code=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||"";}catch(_){}
-  if(!code){code=(window.prompt("Yapay zekâ bağlantısı için NRA erişim kodunu gir. Kod bu tarayıcı sekmesinde saklanır; site kodlarına yazılmaz.")||"").trim();if(code){try{sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code);}catch(_){}}}
-  return code;
+  return new Promise(resolve=>{
+    const modal=$("#soulAccessModal");
+    const input=$("#soulAccessInput");
+    const status=$("#soulAccessStatus");
+    const useButton=$("#btnSoulAccessUse");
+    const deleteButton=$("#btnSoulAccessDelete");
+    const cancelButton=$("#btnSoulAccessCancel");
+    let savedCode="";
+    try{ savedCode=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
+    input.value=savedCode;
+    status.textContent=savedCode
+      ?"Bu sekmede kayıtlı kod yüklendi. Kullanabilir veya silebilirsin."
+      :"Erişim kodunu gir. Sil düğmesi bu sekmede kayıtlı eski kodu temizler.";
+    modal.style.display="flex";
+    modal.setAttribute("aria-hidden","false");
+
+    const finish=value=>{
+      modal.style.display="none";
+      modal.setAttribute("aria-hidden","true");
+      useButton.onclick=null;
+      deleteButton.onclick=null;
+      cancelButton.onclick=null;
+      modal.onclick=null;
+      input.onkeydown=null;
+      resolve(value);
+    };
+
+    useButton.onclick=()=>{
+      const code=input.value.trim();
+      if(!code){
+        status.textContent="Lütfen NRA erişim kodunu yaz.";
+        input.focus();
+        return;
+      }
+      try{ sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code); }catch(_){}
+      finish(code);
+    };
+
+    deleteButton.onclick=()=>{
+      try{ sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY); }catch(_){}
+      input.value="";
+      status.textContent="Kayıtlı erişim kodu silindi. Yeni kodu yazıp Kodu Kullan düğmesine basabilirsin.";
+      input.focus();
+    };
+
+    cancelButton.onclick=()=>finish("");
+    modal.onclick=event=>{ if(event.target===modal) finish(""); };
+    input.onkeydown=event=>{
+      if(event.key==="Enter"){ event.preventDefault(); useButton.click(); }
+      if(event.key==="Escape"){ event.preventDefault(); cancelButton.click(); }
+    };
+    setTimeout(()=>input.focus(),50);
+  });
 }
 async function generateSoulSuggestion(){
-  const button=$("#btnSoulAI"),code=getSoulAccessCode();if(!code){toast("AI erişim kodu girilmedi.");return;}
-  const type=$("#typeSel").value,existing=$("#soulText").value.trim(),oldLabel=button.textContent;
-  button.disabled=true;button.textContent="⏳ Araştırılıyor...";
+  const button=$("#btnSoulAI");
+  const code=await getSoulAccessCode();
+  if(!code){ toast("AI erişim kodu girilmedi."); return; }
+  const type=$("#typeSel").value;
+  const existing=$("#soulText").value.trim();
+  const oldLabel=button.textContent;
+  button.disabled=true;
+  button.textContent="⏳ Araştırılıyor...";
   $("#soulStatus").textContent="İçerik türüne uygun güvenilir bilgiler araştırılıyor ve paragraf hazırlanıyor.";
   try{
-    const response=await fetch(SOUL_API_URL,{method:"POST",headers:{"Content-Type":"application/json","x-nra-access-code":code},
-      body:JSON.stringify({type,owner:$("#owner").value.trim(),work:$("#work").value.trim(),feel:$("#hisSelected").value.trim(),album:$("#album").value.trim()})});
+    const response=await fetch(SOUL_API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-nra-access-code":code},
+      body:JSON.stringify({
+        type,
+        owner:$("#owner").value.trim(),
+        work:$("#work").value.trim(),
+        feel:$("#hisSelected").value.trim(),
+        album:$("#album").value.trim()
+      })
+    });
     const data=await response.json().catch(()=>({}));
-    if(!response.ok){if(response.status===401){try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);}catch(_){}}throw new Error(data.error||"Yapay zekâ isteği başarısız oldu.");}
-    const suggestion=String(data.text||"").trim();if(!suggestion)throw new Error("Yapay zekâ boş yanıt verdi.");
+    if(!response.ok){
+      if(response.status===401){ try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);}catch(_){} }
+      throw new Error(data.error||"Yapay zekâ isteği başarısız oldu.");
+    }
+    const suggestion=String(data.text||"").trim();
+    if(!suggestion) throw new Error("Yapay zekâ boş yanıt verdi.");
     $("#soulText").value=existing?existing+"\n\n"+suggestion:suggestion;
-    soulState.drafts[type]=$("#soulText").value;soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];saveSoulState();
-    setSoulLocked(true);renderSoulPanel();
-    $("#soulStatus").textContent=existing?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar.":"AI önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
+    soulState.drafts[type]=$("#soulText").value;
+    soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];
+    saveSoulState();
+    setSoulLocked(true);
+    renderSoulPanel();
+    $("#soulStatus").textContent=existing
+      ?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar."
+      :"AI önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
     toast("AI tanıtım paragrafı hazır.");
-  }catch(error){$("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";toast(error.message||"AI bağlantısı kurulamadı.");}
-  finally{button.disabled=false;button.textContent=oldLabel;}
+  }catch(error){
+    $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
+    toast(error.message||"AI bağlantısı kurulamadı.");
+  }finally{
+    button.disabled=false;
+    button.textContent=oldLabel;
+  }
 }
 function applySoulToDescription(){
   const text=$("#soulText").value.trim();if(!text){toast("Önce metni kendin yaz veya Akıllı Öneri Al ile oluştur.");return;}
