@@ -1210,7 +1210,7 @@ function baseBlocks(){
   const descriptionTags = [fixedTags, [...selDesc].join(" ")].filter(Boolean).join(" ");
   if(descriptionTags) desc += `\n\n${descriptionTags}`;
   
-  return { title, desc };
+  return { title, desc, staticBlock };
 }
 
 function shortsBlocks(){
@@ -1268,7 +1268,9 @@ function regenerate(){
     const descTags = [...selDesc];
     const fixed = getDynamicHashtags(t, ownerInput, workInput, feelInput, true);
     const shortSoul = getAppliedSoulText();
-    $("#outDesc").value = [infoShort, shortSoul, fixed, descTags.join(" ")].filter(part=>String(part||"").trim()).join("\n\n");
+    // Shorts açıklamasında da tüm türler için ortak orta bölüm korunur.
+    // Kullanıcının seçtiği açıklama hashtagleri aynen tutulur; seçim kümeleri temizlenmez.
+    $("#outDesc").value = [infoShort, shortSoul, b.staticBlock, fixed, descTags.join(" ")].filter(part=>String(part||"").trim()).join("\n\n");
   }else{
     $("#outTitle").value = b.title; 
     $("#outDesc").value  = b.desc;
