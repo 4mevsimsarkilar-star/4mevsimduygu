@@ -802,7 +802,10 @@ let shortsMode = false;
 
 const SOUL_API_URL = "https://4mevsim-nra-ai.vercel.app/api/soul-description";
 const SOUL_ACCESS_SESSION_KEY = "nra_ai_access_code_session";
-const SOUL_STATE_KEY = "4mevsim_soul_description_v1";
+const SOUL_LEGACY_STATE_KEY = "4mevsim_soul_description_v1";
+const SOUL_STATE_KEY = "4mevsim_soul_description_v2";
+// One-time legacy cleanup: stop older page copies from restoring the old saved paragraph.
+try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
 function loadSoulState(){
   try{
     const saved=JSON.parse(localStorage.getItem(SOUL_STATE_KEY)||"null")||{};
@@ -897,6 +900,7 @@ function bindSoulPanel(){
     soulState.drafts[soulActiveType]=value;
     if(value.trim()) soulState.applied[soulActiveType]=value.trim();
     else delete soulState.applied[soulActiveType];
+    try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
     saveSoulState();
     regenerate();
     renderSoulPanel();
@@ -1645,7 +1649,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(hisBtn) hisBtn.style.display = "none";
       $("#pinSelect").value="default";
       soulState={drafts:{},applied:{},sources:{}};
-      try{localStorage.removeItem(SOUL_STATE_KEY);}catch(_){}
+      try{localStorage.removeItem(SOUL_STATE_KEY);localStorage.removeItem(SOUL_LEGACY_STATE_KEY);}catch(_){}
       saveSoulState();
       loadSoulForType($("#typeSel").value);
       shortsMode=false; regenerate(); initDrops(); if(typeof notifyUnified==='function') notifyUnified(); toast("Temizlendi"); 
