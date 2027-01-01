@@ -1250,7 +1250,7 @@ function regenerate(){
     const feelVal = feelInput || "—";
     const ownerTag = ownerInput ? "#"+ownerInput.split(/\s+/).map(w=>w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1).toLocaleLowerCase('tr-TR')).join("") : "";
     
-    const titleTags = [...selTitle]; 
+    const titleTags = [...new Set([...selTitle, ...selTitleAlt])]; 
     if(!titleTags.includes("#shorts")) titleTags.push("#shorts");
     if(ownerTag && !titleTags.includes(ownerTag)) titleTags.push(ownerTag);
     
@@ -1265,12 +1265,14 @@ function regenerate(){
     
     $("#outTitle").value = titleShort.trim();
 
-    const descTags = [...selDesc];
-    const fixed = getDynamicHashtags(t, ownerInput, workInput, feelInput, true);
+    const pickedHashtags = [...new Set([...selTitle, ...selTitleAlt, ...selDesc])];
+    const fixedTags = getDynamicHashtags(t, ownerInput, workInput, feelInput, true);
+    const allShortHashtags = [...new Set([...fixedTags.split(/\s+/), ...pickedHashtags])].filter(tag => tag && tag.startsWith("#"));
+    const hashtagLine = allShortHashtags.join(" ");
     const shortSoul = getAppliedSoulText();
     // Shorts açıklamasında da tüm türler için ortak orta bölüm korunur.
     // Kullanıcının seçtiği açıklama hashtagleri aynen tutulur; seçim kümeleri temizlenmez.
-    $("#outDesc").value = [infoShort, shortSoul, b.staticBlock, fixed, descTags.join(" ")].filter(part=>String(part||"").trim()).join("\n\n");
+    $("#outDesc").value = [infoShort, shortSoul, b.staticBlock, hashtagLine].filter(part=>String(part||"").trim()).join("\n\n");
   }else{
     $("#outTitle").value = b.title; 
     $("#outDesc").value  = b.desc;
