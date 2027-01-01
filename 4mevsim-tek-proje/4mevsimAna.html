@@ -116,6 +116,9 @@ textarea {
     #masterInputPanel{ position:relative; z-index:30; }
     .soul-panel{ margin-top:10px; border-color:rgba(20,184,166,.35); background:linear-gradient(145deg,rgba(17,23,34,.98),rgba(10,18,28,.98)); }
     .soul-heading{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .soul-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .soul-clear-btn{background:rgba(127,29,29,.35)!important;border-color:rgba(239,68,68,.55)!important;color:#fecaca!important}
+    .soul-clear-btn:hover{background:rgba(153,27,27,.55)!important;border-color:#ef4444!important}
     .soul-heading label{ display:inline-block; padding:4px 10px; border:1px solid rgba(20,184,166,.45); border-radius:7px; background:rgba(20,184,166,.1); color:#8ee9dc; font-weight:700; }
     .soul-heading p{ margin:0 0 10px; }
     .soul-lock-badge{ display:inline-flex; align-items:center; gap:6px; border:1px solid #586174; color:#cbd5e1; background:rgba(100,116,139,.12); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:700; }
@@ -318,7 +321,10 @@ textarea {
         <label id="soulHeading">🎼 İçeriğin Ruhunu Anlat</label>
         <p id="soulTypeHint" class="muted">Şarkının anlamını, duygusunu ve yorumunu anlatan özel tanıtım paragrafı.</p>
       </div>
-      <span id="soulLockBadge" class="soul-lock-badge">🔒 Kilitli</span>
+      <div class="soul-heading-actions">
+        <span id="soulLockBadge" class="soul-lock-badge">🔒 Kilitli</span>
+        <button id="btnSoulClear" type="button" class="btn soul-clear-btn">🗑 Metni Sil</button>
+      </div>
     </div>
     <textarea id="soulText" class="mono lock" rows="4" readonly placeholder="Bu alan boş başlar. Kendin yazmak için Düzenle'ye, yapay zekâdan yardım almak için Akıllı Öneri Al'a bas."></textarea>
     <div class="soul-actions">
@@ -873,8 +879,29 @@ function applySoulToDescription(){
   soulState.drafts[soulActiveType]=text;soulState.applied[soulActiveType]=text;saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamanın 2. bölümüne eklendi.");
 }
 function removeSoulFromDescription(){delete soulState.applied[soulActiveType];saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamadan çıkarıldı.");}
+function clearSoulText(){
+  delete soulState.drafts[soulActiveType];
+  delete soulState.applied[soulActiveType];
+  delete soulState.sources[soulActiveType];
+  try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}
+  $("#soulText").value="";
+  setSoulLocked(true);
+  regenerate();
+  renderSoulPanel();
+  $("#soulStatus").textContent="Bu içerik türünün özel paragrafı, taslağı ve kaynakları kalıcı olarak silindi.";
+  toast("İçeriğin Ruhunu Anlat metni kalıcı olarak silindi.");
+}
 function bindSoulPanel(){
-  $("#soulText").addEventListener("input",()=>saveSoulDraft());
+  $("#soulText").addEventListener("input",()=>{
+    const value=$("#soulText").value;
+    soulState.drafts[soulActiveType]=value;
+    if(value.trim()) soulState.applied[soulActiveType]=value.trim();
+    else delete soulState.applied[soulActiveType];
+    saveSoulState();
+    regenerate();
+    renderSoulPanel();
+  });
+  $("#btnSoulClear").onclick=clearSoulText;
   $("#btnSoulEdit").onclick=()=>{setSoulLocked(false);$("#soulText").focus();};
   $("#btnSoulSave").onclick=()=>{saveSoulDraft();setSoulLocked(true);renderSoulPanel();toast("Metin kaydedildi ve kilitlendi.");};
   $("#btnSoulAI").onclick=generateSoulSuggestion;$("#btnSoulAdd").onclick=applySoulToDescription;$("#btnSoulRemove").onclick=removeSoulFromDescription;
@@ -1616,7 +1643,11 @@ document.addEventListener("DOMContentLoaded",()=>{
       $("#hisSelected").value=""; 
       const hisBtn = document.querySelector(`.input-clear[data-clear="hisSelected"]`);
       if(hisBtn) hisBtn.style.display = "none";
-      $("#pinSelect").value="default"; 
+      $("#pinSelect").value="default";
+      soulState={drafts:{},applied:{},sources:{}};
+      try{localStorage.removeItem(SOUL_STATE_KEY);}catch(_){}
+      saveSoulState();
+      loadSoulForType($("#typeSel").value);
       shortsMode=false; regenerate(); initDrops(); if(typeof notifyUnified==='function') notifyUnified(); toast("Temizlendi"); 
   };
 
