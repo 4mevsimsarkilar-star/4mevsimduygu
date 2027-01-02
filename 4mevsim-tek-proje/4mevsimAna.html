@@ -894,7 +894,15 @@ function loadSoulForType(type){
   };
   $("#soulTypeHint").textContent=hints[soulActiveType]||"İçeriğe özel tanıtım paragrafı.";renderSoulPanel();
 }
-function getSoulAccessCode(){
+function getSoulAccessCode(forcePrompt=false, notice=""){
+  // Kayıtlı erişim kodu varsa her AI tıklamasında pencere açma.
+  // İlk kullanımda veya kod geçersiz bulunduğunda kullanıcıdan yeniden iste.
+  if(!forcePrompt){
+    try{
+      const saved=localStorage.getItem(SOUL_ACCESS_DEVICE_KEY)||sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||"";
+      if(saved.trim()) return Promise.resolve(saved.trim());
+    }catch(_){}
+  }
   return new Promise(resolve=>{
     const modal=$("#soulAccessModal");
     const input=$("#soulAccessInput");
@@ -909,11 +917,11 @@ function getSoulAccessCode(){
     remember.checked=!!deviceCode;
     input.readOnly=false;
     input.value=savedCode;
-    status.textContent=deviceCode
+    status.textContent=notice|| (deviceCode
       ?"Bu cihazda kayıtlı kod yüklendi. Yeniden girmen gerekmiyor."
       :savedCode
         ?"Bu sekmede kayıtlı kod yüklendi. İstersen bu cihazda da hatırlatabilirsin."
-        :"Erişim kodunu gir. Bu cihazda hatırlat seçeneğiyle sonraki ziyaretlerde tekrar sorulmaz.";
+        :"Erişim kodunu gir. Bu cihazda hatırlat seçeneğiyle sonraki ziyaretlerde tekrar sorulmaz.");
     modal.style.display="flex";
     modal.setAttribute("aria-hidden","false");
 
