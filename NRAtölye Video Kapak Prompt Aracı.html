@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NRAtölye PRO • NRA Prompt Aracı V9.0 (Studio)</title>
+<title>NRAtölye PRO • NRA Prompt Aracı V10.0 (Studio)</title>
 
 <style>
 /* ========== v6.8 NRA HİS EVRENİ GÖRSEL TEMASI ========== */
@@ -125,11 +125,30 @@ input[type=text]:focus, select:focus, .auto-expand:focus {
 }
 .icon-stock span { font-size: 13px; color: var(--muted); display: block; margin-bottom: 8px; font-weight: bold; }
 .icon-stock small { font-size: 11px; color: var(--accent); display: block; margin-bottom: 10px; font-style: italic; }
-.icon-category { padding: 10px 0 12px; border-top: 1px solid rgba(148,163,184,.16); }
+.icon-category {
+    display: grid;
+    grid-template-columns: minmax(170px, 28%) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px;
+    padding: 6px 0 8px;
+    border-top: 1px solid rgba(148,163,184,.16);
+}
 .icon-category:first-of-type { border-top: 0; padding-top: 2px; }
-.icon-category-title { margin: 0 0 8px; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .025em; }
-.icon-category .chips-container { gap: 7px; }
-.icon-category .chip { margin: 0; }
+.icon-category-title {
+    margin: 3px 0 0;
+    color: var(--gold);
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 800;
+    letter-spacing: .025em;
+}
+.icon-category-title::after { content: ":"; margin-left: 2px; }
+.icon-category .chips-container { gap: 5px; min-width: 0; align-content: start; }
+.icon-category .chip { margin: 0; padding: 5px 10px; }
+@media (max-width: 640px) {
+    .icon-category { grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); column-gap: 7px; }
+    .icon-category .chip { max-width: 100%; white-space: normal; }
+}
 .chips-container { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .chip {
@@ -343,7 +362,7 @@ input[type=range]::-moz-range-thumb {
         <div class="logo-real">
             <img src="NRAtölyelogo.png" alt="NR" onerror="this.src='https://via.placeholder.com/80/14b8a6/fff?text=NR'">
         </div>
-        <h2>NRAtölye PRO • NRA Prompt Aracı V9.0 (Studio)</h2>
+        <h2>NRAtölye PRO • NRA Prompt Aracı V10.0 (Studio)</h2>
     </header>
 
     <div class="main-card">
@@ -383,13 +402,26 @@ input[type=range]::-moz-range-thumb {
             <span>✨ İlham Verici Simgeler</span>
             <small>💡 Simgelere peş peşe tıklayarak birden fazla simgeyi virgülle birleştirebilirsiniz. Seçtiğiniz simgeler üstteki Simge alanına eklenir.</small>
             <section class="icon-category">
-                <h4 class="icon-category-title">🇹🇷 Anadolu, Kültür ve Maneviyat</h4>
+                <h4 class="icon-category-title">🌿 Doğa, Deniz, Anadolu ve Dört Mevsim Manzaraları</h4>
                 <div class="chips-container">
-                    <button class="chip" onclick="selectIcon('a majestically waving Turkish flag', this)">🇹🇷͜͜͡͡✯  Dalgalanan Türk Bayrağı</button>
+<button class="chip" onclick="selectIcon('a peaceful seaside beach with sand and gentle waves', this)">🏖️ Deniz Kenarı Kumsal</button>
+                    <button class="chip" onclick="selectIcon('a peaceful coastal harbor filled with small wooden fishing boats and rowboats', this)">⛵ Balıkçı Limanı</button>
+                    <button class="chip" onclick="selectIcon('a green oak tree leaf', this)">🍃 Yaprak</button>
+<button class="chip" onclick="selectIcon('a majestically waving Turkish flag', this)">🇹🇷͜͜͡͡✯  Dalgalanan Türk Bayrağı</button>
                     <button class="chip" onclick="selectIcon('a patterned traditional Anatolian kilim rug', this)">🪘 Desenli Kilim</button>
                     <button class="chip" onclick="selectIcon('a rustic Anatolian village neighborhood with old traditional houses', this)">🏘️ Köy Mahallesi</button>
                     <button class="chip" onclick="selectIcon('a majestic beautiful traditional mosque silhouette', this)">🕌 Cami</button>
                     <button class="chip" onclick="selectIcon('a glowing crescent moon', this)">🌙 Hilal</button>
+<button class="chip" onclick="selectIcon('a beautiful single tree artistically divided into four harmonious seasonal sections: spring blossoms, summer greenery, autumn golden leaves and winter snow', this)">🌳 Dört Mevsim Ağacı</button>
+                    <button class="chip" onclick="selectIcon('delicate spring blossoms and fresh green branches glowing in soft morning light', this)">🌷 İlkbahar Çiçekleri</button>
+                    <button class="chip" onclick="selectIcon('a warm golden summer sunset over a peaceful sea with shimmering reflections', this)">🌅 Yaz Gün Batımı</button>
+                    <button class="chip" onclick="selectIcon('golden amber and copper autumn leaves gently falling in a nostalgic breeze', this)">🍁 Sonbahar Yaprakları</button>
+                    <button class="chip" onclick="selectIcon('delicate white snowflakes drifting through a peaceful winter scene', this)">❄️ Kış Kar Taneleri</button>
+                    <button class="chip" onclick="selectIcon('a misty traditional Black Sea highland landscape with wooden yayla houses and rolling green hills', this)">🌫️ Sisli Karadeniz Yaylası</button>
+                    <button class="chip" onclick="selectIcon('glowing raindrops running down an old window with a soft nostalgic view outside', this)">🌧️ Yağmurlu Pencere</button>
+                    <button class="chip" onclick="selectIcon('a deep blue night sky with a luminous crescent moon and delicate stars', this)">🌙 Yıldızlı Gece</button>
+                    <button class="chip" onclick="selectIcon('a beautiful expansive forest landscape with layered green trees, soft atmospheric depth and natural light', this)">🌲 Orman Manzarası</button>
+                    <button class="chip" onclick="selectIcon('a majestic mountain landscape with dramatic peaks, distant ridgelines and a peaceful scenic atmosphere', this)">⛰️ Dağ Manzarası</button>
                 </div>
             </section>
             <section class="icon-category">
@@ -403,14 +435,8 @@ input[type=range]::-moz-range-thumb {
                     <button class="chip" onclick="selectIcon('an antique pocket watch', this)">⏳ Saat</button>
                 </div>
             </section>
-            <section class="icon-category">
-                <h4 class="icon-category-title">🌿 Doğa, Deniz ve Manzara</h4>
-                <div class="chips-container">
-                    <button class="chip" onclick="selectIcon('a peaceful seaside beach with sand and gentle waves', this)">🏖️ Deniz Kenarı Kumsal</button>
-                    <button class="chip" onclick="selectIcon('a peaceful coastal harbor filled with small wooden fishing boats and rowboats', this)">⛵ Balıkçı Limanı</button>
-                    <button class="chip" onclick="selectIcon('a green oak tree leaf', this)">🍃 Yaprak</button>
-                </div>
-            </section>
+            
+            
             <section class="icon-category">
                 <h4 class="icon-category-title">🕊️ Kuşlar ve Efsanevi Canlılar</h4>
                 <div class="chips-container">
@@ -421,16 +447,37 @@ input[type=range]::-moz-range-thumb {
                 </div>
             </section>
             <section class="icon-category">
-                <h4 class="icon-category-title">🎶 Müzik ve Sahne</h4>
+                <h4 class="icon-category-title">🎶 Müzik, Sahne ve Nostalji</h4>
                 <div class="chips-container">
-                    <button class="chip" onclick="selectIcon('a classic vintage gramophone record', this)">🎵 Plak</button>
+<button class="chip" onclick="selectIcon('a classic vintage gramophone record', this)">🎵 Plak</button>
                     <button class="chip" onclick="selectIcon('a professional studio microphone', this)">🎙️ Mikrofon</button>
+                    <button class="chip" onclick="selectIcon('a majestic 3D musical staff starting with a treble clef, spiraling inward into a deep perspective tunnel, notes vanishing into the distance with a glowing motion blur', this)">🎼 Nota Tüneli (3D)</button>
+<button class="chip" onclick="selectIcon('a vintage audio cassette tape with a nostalgic retro label', this)">📼 Müzik Kaseti</button>
+                    <button class="chip" onclick="selectIcon('an authentic vintage reel-to-reel tape recorder with visible spinning reels', this)">🎞️ Makaralı Teyp</button>
+                    <button class="chip" onclick="selectIcon('a classic portable retro cassette player with simple vintage headphones', this)">🎧 Eski Kasetçalar</button>
+                    <button class="chip" onclick="selectIcon('a beautifully designed vintage 45 rpm vinyl record sleeve with retro Turkish music cover art', this)">💿 45lik Plak Zarfı</button>
+                    <button class="chip" onclick="selectIcon('classic padded over-ear headphones in a warm vintage analog style', this)">🎧 Nostaljik Kulaklık</button>
+                    <button class="chip" onclick="selectIcon('an open handwritten music notebook with delicate musical notes on aged paper', this)">📓 El Yazısı Nota Defteri</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🎻 Türk Müziği Enstrümanları</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('an elegant traditional Turkish oud with detailed wooden craftsmanship', this)">🪕 Ud</button>
+                    <button class="chip" onclick="selectIcon('a traditional Turkish kanun zither with fine strings and ornate wooden details', this)">🎼 Kanun</button>
+                    <button class="chip" onclick="selectIcon('a graceful traditional ney flute made of reed with warm natural texture', this)">🎋 Ney</button>
+                    <button class="chip" onclick="selectIcon('a traditional Turkish clarinet with polished metal keys', this)">🎷 Klarnet</button>
+                    <button class="chip" onclick="selectIcon('a traditional Turkish darbuka goblet drum with ornate metallic decoration', this)">🥁 Darbuka</button>
+                    <button class="chip" onclick="selectIcon('a traditional frame bendir drum with a warm natural skin texture', this)">🪘 Bendir</button>
+                    <button class="chip" onclick="selectIcon('a traditional Turkish zurna woodwind instrument with detailed craftsmanship', this)">📯 Zurna</button>
+                    <button class="chip" onclick="selectIcon('a vintage accordion with elegant patterned bellows', this)">🪗 Akordeon</button>
+                
                     <button class="chip" onclick="selectIcon('a traditional Black Sea kemenche instrument', this)">🎻 Kemençe</button>
                     <button class="chip" onclick="selectIcon('a traditional Turkish acoustic baglama saz', this)">🪕 Saz (Bağlama)</button>
                     <button class="chip" onclick="selectIcon('a golden violin silhouette', this)">🎻 Keman</button>
-                    <button class="chip" onclick="selectIcon('a majestic 3D musical staff starting with a treble clef, spiraling inward into a deep perspective tunnel, notes vanishing into the distance with a glowing motion blur', this)">🎼 Nota Tüneli (3D)</button>
-                </div>
+</div>
             </section>
+            
             <section class="icon-category">
                 <h4 class="icon-category-title">📚 Edebiyat ve Görsel Sanat</h4>
                 <div class="chips-container">
@@ -443,6 +490,15 @@ input[type=range]::-moz-range-thumb {
                 <div class="chips-container">
                     <button class="chip" onclick="selectIcon('a red blooming rose covered in fresh water droplets', this)">🌹 Damlalı Kırmızı Gül</button>
                     <button class="chip" onclick="selectIcon('a cluster of delicate glowing red hearts like floating rose petals', this)">💖 Romantik Kalpler</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">💌 Şarkıların Duygusu ve Hatıralar</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('an old handwritten love letter tied with a delicate ribbon on aged paper', this)">💌 El Yazısı Mektup</button>
+                    <button class="chip" onclick="selectIcon('a nostalgic black and white family memory photograph with softly worn edges', this)">📷 Siyah Beyaz Hatıra</button>
+                    <button class="chip" onclick="selectIcon('a poetic silhouette gazing into the distance beside a softly lit window', this)">🪟 Pencere Önünde Hasret</button>
+                    <button class="chip" onclick="selectIcon('a nostalgic old railway platform with a distant departing train at sunset', this)">🚂 Uzaklaşan Tren</button>
                 </div>
             </section>
             <section class="icon-category">
@@ -2021,5 +2077,33 @@ scrollTopBtn.onclick = function() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 </script>
+
+<script>
+// Yazılabilir alanlarda tarayıcının önceki metin önerilerini engelle.
+(function(){
+  const selector='input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="tel"],input[type="number"],textarea:not([readonly])';
+  function disableTextHistory(root){
+    if(root.matches && root.matches('form')) root.setAttribute('autocomplete','off');
+    if(root.querySelectorAll) root.querySelectorAll('form').forEach(f=>f.setAttribute('autocomplete','off'));
+    const fields=[];
+    if(root.matches && root.matches(selector)) fields.push(root);
+    if(root.querySelectorAll) fields.push(...root.querySelectorAll(selector));
+    fields.forEach(el=>{
+      el.setAttribute('autocomplete','off');
+      el.setAttribute('autocorrect','off');
+      el.setAttribute('autocapitalize','off');
+      el.setAttribute('spellcheck','false');
+      el.setAttribute('data-lpignore','true');
+      el.setAttribute('data-1p-ignore','true');
+    });
+  }
+  function init(){
+    disableTextHistory(document);
+    new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)disableTextHistory(n)}))).observe(document.documentElement,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();
+</script>
+
 </body>
 </html>
