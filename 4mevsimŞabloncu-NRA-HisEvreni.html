@@ -193,7 +193,10 @@ textarea {
     .neo-catbtn.active { background:var(--match); border-color:var(--accent-neo); color:#fff; }
     .neo-tools-panel { border:1px solid rgba(148,163,184,.22); border-radius:15px; background:rgba(15,23,34,.72); overflow:hidden; margin:7px 0 3px; }
     .neo-tools-panel[open] { border-color:rgba(148,163,184,.38); }
-    .neo-tools-panel > summary { list-style:none; display:flex; align-items:center; gap:10px; min-height:46px; padding:10px 14px; cursor:pointer; user-select:none; }
+    .neo-tools-panel > summary { list-style:none; display:flex; align-items:center; gap:10px; min-height:46px; padding:10px 14px; cursor:pointer; user-select:none; min-width:0; }
+    .neo-tools-title { flex:1 1 0%; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
+    .neo-tools-subtitle { display:none; }
+    .neo-tools-chevron { flex:0 0 auto; }
     .neo-tools-panel > summary::-webkit-details-marker { display:none; }
     .neo-tools-title { color:var(--text); font-size:13px; font-weight:800; white-space:nowrap; }
     .neo-tools-subtitle { color:var(--muted); font-size:11px; flex:1; }
