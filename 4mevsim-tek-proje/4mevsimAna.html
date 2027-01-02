@@ -123,6 +123,12 @@ textarea {
     .soul-access-actions button{min-height:40px}
     .soul-access-delete{background:#431b22!important;border-color:#9f3948!important;color:#fecaca!important}
     .soul-access-status{min-height:18px;margin-top:10px;color:#a9b3c2;font-size:12px;line-height:1.45}
+    .soul-access-box #soulAccessInput{background:#0f131a!important;color:#e9ecf1!important;color-scheme:dark;-webkit-text-fill-color:#e9ecf1!important;-webkit-text-security:disc!important;}
+    .soul-access-box #soulAccessInput:-webkit-autofill,
+    .soul-access-box #soulAccessInput:-webkit-autofill:hover,
+    .soul-access-box #soulAccessInput:-webkit-autofill:focus,
+    .soul-access-box #soulAccessInput:-webkit-autofill:active{ -webkit-text-fill-color:#e9ecf1!important; -webkit-box-shadow:0 0 0 1000px #0f131a inset!important; box-shadow:0 0 0 1000px #0f131a inset!important; caret-color:#e9ecf1!important; }
+    .soul-access-box #soulAccessInput:-moz-autofill{background:#0f131a!important;color:#e9ecf1!important;}
     @media(max-width:520px){.soul-access-actions button{flex:1}}
     .soul-heading{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .soul-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -306,24 +312,6 @@ textarea {
       </div>
     </div>
 
-    <div style="margin-top:20px; display:flex; flex-direction:column; gap:15px;">
-        <div class="action-row">
-            <button id="btnGen" class="btn-act act-1">🎲 Şablon Oluştur</button>
-            <button id="btnShorts" class="btn-act act-2">🎬 YouTube Shorts Şablonu</button>
-            <button id="btnClearAll" class="btn-act act-3">🧹 Temizle</button>
-            
-            <button type="button" class="btn-act act-6" onclick="requestUnifiedModule('assistant')">🧑‍💻 İçerik Asistanı</button>
-            <button type="button" class="btn-act act-5" onclick="requestUnifiedModule('prompt')">💽 Kapak Prompt Aracı</button> 
-            <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
-            <div class="input-wrap" style="flex:1; min-width:200px;">
-                <input type="text" id="hisSelected" class="input-kutucuk" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
-                <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
-            </div>
-            <input type="hidden" id="feel">
-        </div>
-    </div>
-  </div>
-
   <section class="card soul-panel" id="soulPanel" aria-labelledby="soulHeading">
     <div class="soul-heading">
       <div>
@@ -346,6 +334,25 @@ textarea {
     <div id="soulStatus" class="soul-status" aria-live="polite">Metin henüz açıklamaya eklenmedi. Alan kilitli; içerik türüne göre ayrı ayrı saklanır.</div>
     <div id="soulSources" class="soul-sources" aria-live="polite"></div>
   </section>
+
+    <div style="margin-top:20px; display:flex; flex-direction:column; gap:15px;">
+        <div class="action-row">
+            <button id="btnGen" class="btn-act act-1">🎲 Şablon Oluştur</button>
+            <button id="btnShorts" class="btn-act act-2">🎬 YouTube Shorts Şablonu</button>
+            <button id="btnClearAll" class="btn-act act-3">🧹 Temizle</button>
+            <button type="button" class="btn-act act-6" onclick="requestUnifiedModule('assistant')">🧑‍💻 İçerik Asistanı</button>
+            <button type="button" class="btn-act act-5" onclick="requestUnifiedModule('prompt')">💽 Kapak Prompt Aracı</button>
+            <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
+        </div>
+        <div class="input-wrap" style="width:100%;">
+            <input type="text" id="hisSelected" class="input-kutucuk" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
+            <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
+        </div>
+        <input type="hidden" id="feel">
+    </div>
+  </div>
+
+
 
   <div class="grid3" style="margin-top:10px">
     <div class="card">
@@ -576,7 +583,7 @@ textarea {
     <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
     <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
     <label for="soulAccessInput">NRA erişim kodu</label>
-    <input id="soulAccessInput" type="password" autocomplete="off" placeholder="Erişim kodunu yaz">
+    <input id="soulAccessInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" readonly style="-webkit-text-security:disc" placeholder="Erişim kodunu yaz">
     <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
     <div class="soul-access-actions">
       <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
@@ -839,6 +846,11 @@ function loadSoulState(){
 let soulState=loadSoulState();
 let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videoları";
 function saveSoulState(){try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}}
+
+// AI öneri/metin kutusu her yeni sayfa açılışında boş başlasın.
+// Açıklamaya daha önce eklenmiş metinler (applied) korunur.
+soulState.drafts={};
+saveSoulState();
 function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
 function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
 function renderSoulSources(type=soulActiveType){
@@ -887,7 +899,9 @@ function getSoulAccessCode(){
     const cancelButton=$("#btnSoulAccessCancel");
     let savedCode="";
     try{ savedCode=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
+    input.readOnly=true;
     input.value=savedCode;
+    input.onfocus=event=>{ if(event.isTrusted) input.readOnly=false; };
     status.textContent=savedCode
       ?"Bu sekmede kayıtlı kod yüklendi. Kullanabilir veya silebilirsin."
       :"Erişim kodunu gir. Sil düğmesi bu sekmede kayıtlı eski kodu temizler.";
@@ -902,6 +916,8 @@ function getSoulAccessCode(){
       cancelButton.onclick=null;
       modal.onclick=null;
       input.onkeydown=null;
+      input.onfocus=null;
+      input.readOnly=true;
       resolve(value);
     };
 
@@ -1188,16 +1204,16 @@ function baseBlocks(){
 
 📲 SOSYAL MEDYADA BİZ
    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-📸 Instagram: https://www.instagram.com/4mevsimsarkilari
-📘 Facebook: https://www.facebook.com/4mevsimsarkilari
-🐦 X: https://x.com/4mevsimL
-🎵 TikTok: https://www.tiktok.com/@4mevsimsarkilari
-🚀 NSosyal: https://nsosyal.com/4mevsimsarkilar
+• Instagram: https://www.instagram.com/4mevsimsarkilari
+• Facebook : https://www.facebook.com/4mevsimsarkilari
+• X        : https://x.com/4mevsimL
+• TikTok   : https://www.tiktok.com/@4mevsimsarkilari
+• NSosyal  : https://nsosyal.com/4mevsimsarkilar
 
-💕 ━━━━━━━ OYNATMA LİSTELERİMİZİ KEŞFEDİN ━━━━━━━ 💕
+💕 ━━━━━━━━━━ OYNATMA LİSTELERİMİZİ KEŞFEDİN ━━━━━━━━━━ 💕
 🪶 https://www.youtube.com/@4mevsimsarkilar/playlists
 
-💕 ━━━━━━━━ PODCAST'LERİMİZİ KEŞFEDİN ━━━━━━━━━ 💕
+💕 ━━━━━━━━━━━━ PODCAST'LERİMİZİ KEŞFEDİN ━━━━━━━━━━━━━ 💕
 🪶 https://www.youtube.com/@4mevsimsarkilar/podcasts
 
 📝 Yorumlarınız bizim için çok kıymetli. Beğeni ve yorumlarınız için teşekkür ederiz ❤️❤️
