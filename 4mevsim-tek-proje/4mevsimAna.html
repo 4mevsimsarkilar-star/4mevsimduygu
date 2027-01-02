@@ -863,22 +863,9 @@ saveSoulState();
 function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
 function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
 function renderSoulSources(type=soulActiveType){
-  const box=$("#soulSources");if(!box)return;box.replaceChildren();
-  const entry=String(soulState.searchEntryPoints?.[type]||"");
-  if(entry){
-    const googleBox=document.createElement("div");
-    googleBox.className="soul-google-search-entry";
-    googleBox.innerHTML=entry;
-    box.appendChild(googleBox);
-  }
-  const list=Array.isArray(soulState.sources[type])?soulState.sources[type]:[];
-  if(list.length){
-    const label=document.createElement("span");label.className="muted";label.textContent="Doğrulama kaynakları (metindeki [1], [2] numaralarıyla eşleşir):";box.appendChild(label);
-    list.forEach((source,index)=>{if(!source||typeof source.url!=="string"||!/^https?:\/\//i.test(source.url))return;
-      const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";
-      a.textContent="["+String(index+1)+"] "+String(source.title||source.url).slice(0,90);box.appendChild(a);
-    });
-  }
+  // Kaynaklar API tarafında doğrulama için saklanır; arayüzde numaralı bağlantı listesi gösterilmez.
+  const box=$("#soulSources");
+  if(box) box.replaceChildren();
 }
 function setSoulLocked(locked){
   const field=$("#soulText");if(!field)return;
@@ -985,7 +972,8 @@ function getSoulAccessCode(forcePrompt=false, notice=""){
   });
 }
 function limitSoulSuggestion(value){
-  const clean=String(value||"").replace(/\s+/g," ").trim();
+  // Kaynak numaraları metne taşınmaz; kaynak doğrulaması sunucu tarafında kalır.
+  const clean=String(value||"").replace(/\s*\[(?:\d+\s*,\s*)*\d+\]\s*$/,"").replace(/\s+/g," ").trim();
   if(!clean) return "";
   const sentences=clean.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[clean];
   let result="";
@@ -1054,7 +1042,7 @@ async function generateSoulSuggestion(){
     saveSoulState();
     setSoulLocked(true);
     renderSoulPanel();
-    $("#soulStatus").textContent="Kaynak taraması tamamlandı. Metindeki [1], [2] numaraları aşağıdaki doğrulama bağlantılarıyla eşleşir.";
+    $("#soulStatus").textContent="Kaynak taraması tamamlandı. Tanıtım metni hazır.";
     toast("Araştırılmış, kaynaklı tanıtım paragrafı hazır.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
