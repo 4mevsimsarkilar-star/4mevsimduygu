@@ -956,8 +956,8 @@ async function generateSoulSuggestion(){
   const existing=$("#soulText").value.trim();
   const oldLabel=button.textContent;
   button.disabled=true;
-  button.textContent="⏳ Araştırılıyor...";
-  $("#soulStatus").textContent="İçerik türüne uygun güvenilir bilgiler araştırılıyor ve paragraf hazırlanıyor.";
+  button.textContent="⏳ Gemini hazırlıyor...";
+  $("#soulStatus").textContent="Gemini ücretsiz modeli, girdiğin bilgileri temel alarak tanıtım paragrafı hazırlıyor. İnternet kaynak taraması yapmaz.";
   try{
     const response=await fetch(SOUL_API_URL,{
       method:"POST",
@@ -985,8 +985,8 @@ async function generateSoulSuggestion(){
     renderSoulPanel();
     $("#soulStatus").textContent=existing
       ?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar."
-      :"AI önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
-    toast("AI tanıtım paragrafı hazır.");
+      :"Gemini önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
+    toast("Gemini tanıtım paragrafı hazır.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
     toast(error.message||"AI bağlantısı kurulamadı.");
