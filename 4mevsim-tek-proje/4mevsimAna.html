@@ -1026,7 +1026,7 @@ async function generateSoulSuggestion(){
   const oldLabel=button.textContent;
   button.disabled=true;
   button.textContent="⏳ Kaynaklar araştırılıyor...";
-  $("#soulStatus").textContent="Gemini, sanatçı ve eser bilgilerini Google’da araştırıp kaynakları doğruluyor. Güvenilir kaynak bulamazsa metin üretmeyecek.";
+  $("#soulStatus").textContent="Ücretsiz YouTube kayıtları ve açık kaynaklar taranıyor; eser bilgileri, açıklamalar ve varsa Türkçe söz dökümleri karşılaştırılıyor. Yeterli kanıt bulunamazsa metin üretilmeyecek.";
   try{
     const response=await fetch(SOUL_API_URL,{
       method:"POST",
