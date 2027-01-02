@@ -213,6 +213,8 @@ textarea {
     .neo-tools-content .neo-tools-buttons .neo-actionBtn { width:100%; min-width:0; min-height:44px; height:auto; white-space:normal; line-height:1.25; padding:10px 12px; text-align:center; }
     @media (max-width:520px) { .neo-tools-content { padding:10px; } .neo-tools-content .neo-tools-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .neo-tools-content .neo-tools-buttons .neo-actionBtn { font-size:12px; padding:9px 7px; } }
     .neo-tools-content .neo-actions { margin-top:0 !important; }
+    .neo-tools-toolbar { display:block; width:100%; box-sizing:border-box; padding:8px 10px 10px; margin:7px 0 3px; }
+    .neo-tools-toolbar .neo-tools-buttons { margin:0 !important; }
     .neo-tools-content .neo-actionBtn { min-height:38px; }
     /* Dar panelde araç başlığı taşmasın; açıklama başlığa yer bırakmak için gizli. */
     .neo-tools-panel > summary { display:flex; width:100%; min-width:0; box-sizing:border-box; gap:8px; }
@@ -496,25 +498,17 @@ textarea {
     <div class="neo-category-heading">HİS KATEGORİLERİ <span>Her başlıkta kayıt sayısı gösterilir.</span></div>
     <div class="neo-cats" id="neoCats"></div>
 
-    <details class="neo-tools-panel" open>
-      <summary>
-        <span class="neo-tools-title">Ekleme, favoriler, türev ve dosya işlemleri</span>
-        <span class="neo-tools-chevron" aria-hidden="true">⌄</span>
-      </summary>
-      <div class="neo-tools-content">
-      <div class="neo-actions neo-tools-buttons" style="margin-top:5px;">
+    <div class="neo-tools-panel neo-tools-content neo-tools-toolbar">
+      <div class="neo-actions neo-tools-buttons">
         <button class="neo-actionBtn" onclick="openSubModal('addModal')">➕ Yeni His</button>
         <button class="neo-actionBtn" id="btnFavFilter" onclick="toggleFavFilter()">⭐ Favoriler</button>
         <button class="neo-actionBtn" onclick="showDerivativesMenu()">🌱 Türev Üret</button>
         <button class="neo-actionBtn" style="color:var(--accent-neo)" onclick="pickRandomFeel()">🎲 Rastgele Seç</button>
-  
         <button class="neo-actionBtn" onclick="openFileLoader()">📥 Excel / CSV Yükle</button>
-  
         <button class="neo-actionBtn" onclick="exportXLSX()">📤 Dışa Aktar</button>
         <button class="neo-actionBtn" style="color:var(--danger)" onclick="resetNeoSystem()">🔄 Sistemi Sıfırla</button>
       </div>
-      </div>
-    </details>
+    </div>
 
     <div class="neo-previews">
       <div class="neo-prev"><small>Seçili His (Şablona Aktarılacak)</small>
