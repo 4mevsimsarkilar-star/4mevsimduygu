@@ -700,5 +700,33 @@ if(window.parent && window.parent!==window){
 }
 
 </script>
+
+<script>
+// Yazılabilir alanlarda tarayıcının önceki metin önerilerini engelle.
+(function(){
+  const selector='input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="tel"],input[type="number"],textarea:not([readonly])';
+  function disableTextHistory(root){
+    if(root.matches && root.matches('form')) root.setAttribute('autocomplete','off');
+    if(root.querySelectorAll) root.querySelectorAll('form').forEach(f=>f.setAttribute('autocomplete','off'));
+    const fields=[];
+    if(root.matches && root.matches(selector)) fields.push(root);
+    if(root.querySelectorAll) fields.push(...root.querySelectorAll(selector));
+    fields.forEach(el=>{
+      el.setAttribute('autocomplete','off');
+      el.setAttribute('autocorrect','off');
+      el.setAttribute('autocapitalize','off');
+      el.setAttribute('spellcheck','false');
+      el.setAttribute('data-lpignore','true');
+      el.setAttribute('data-1p-ignore','true');
+    });
+  }
+  function init(){
+    disableTextHistory(document);
+    new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)disableTextHistory(n)}))).observe(document.documentElement,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();
+</script>
+
 </body>
 </html>
