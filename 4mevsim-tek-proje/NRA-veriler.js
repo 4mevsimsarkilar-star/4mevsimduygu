@@ -1,16 +1,8 @@
 const RAW_DATA = {
-  "kalp": [
+  "ask": [
     [
       "💘",
       "Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Kalbin Yankısı"
-    ],
-    [
-      "💗",
-      "İçten Sıcaklık"
     ],
     [
       "💓",
@@ -21,104 +13,28 @@ const RAW_DATA = {
       "Sonsuz Sevgi"
     ],
     [
-      "🩶",
-      "Derin His"
-    ],
-    [
       "🧡",
       "Tutkulu Anlar"
-    ],
-    [
-      "💛",
-      "Neşenin Işığı"
-    ],
-    [
-      "💚",
-      "Ruhun Huzuru"
-    ],
-    [
-      "💙",
-      "Uzakta Bir Özlem"
     ],
     [
       "💜",
       "Romantik Düş"
     ],
     [
-      "🤍",
-      "Saf Duygu"
-    ],
-    [
-      "🖤",
-      "Kırık Hatıra"
-    ],
-    [
-      "💟",
-      "Sonsuz Bağ"
-    ],
-    [
       "💌",
       "Kalpten Mektup"
-    ],
-    [
-      "🩵",
-      "Masum Başlangıç"
-    ],
-    [
-      "🤎",
-      "Sıcak Hatıra"
     ],
     [
       "🫶",
       "Sevda"
     ],
     [
-      "💞",
-      "Birlikte Hisset"
-    ],
-    [
-      "💖",
-      "Kalpten Gelen Türkü"
-    ],
-    [
       "❤️‍🔥",
       "Sevgi Dolu Kalp"
     ],
     [
-      "💬",
-      "İçli Dokunuş"
-    ],
-    [
-      "🕯️",
-      "Özlem"
-    ],
-    [
-      "💥",
-      "Heyecan"
-    ],
-    [
-      "⚡",
-      "Coşkulu"
-    ],
-    [
-      "🌼",
-      "Masumiyet"
-    ],
-    [
       "💫",
       "Kalbe Işık"
-    ],
-    [
-      "💞",
-      "Kalplerin Uyumu"
-    ],
-    [
-      "💗",
-      "Kalpten Dua"
-    ],
-    [
-      "💖",
-      "Kalbe Dokunan Şarkı"
     ],
     [
       "💋",
@@ -141,10 +57,6 @@ const RAW_DATA = {
       "Aşkın Kokusu"
     ],
     [
-      "🌺",
-      "Ruhun Rengi"
-    ],
-    [
       "🌸",
       "Sevda Baharı"
     ],
@@ -153,68 +65,16 @@ const RAW_DATA = {
       "İlk Dokunuş"
     ],
     [
-      "🌼",
-      "Nazik Gülüş"
-    ],
-    [
       "🌻",
       "Güneşli Kalp"
-    ],
-    [
-      "🌞",
-      "Isıtan Bakış"
-    ],
-    [
-      "🌃",
-      "Yalnız Aşk"
-    ],
-    [
-      "🌠",
-      "Dileğin Parıltısı"
-    ],
-    [
-      "🤲",
-      "Umutlu"
-    ],
-    [
-      "🌙",
-      "Huşu"
-    ],
-    [
-      "✨",
-      "Coşku"
     ],
     [
       "💖",
       "Yumuşak Aşk"
     ],
     [
-      "🕋",
-      "Dua Eder Eller"
-    ],
-    [
-      "📿",
-      "Tespih Taneleri"
-    ],
-    [
-      "🧿",
-      "Nazarım Yurdunda"
-    ],
-    [
-      "🔥",
-      "Sıcak Yakınlık"
-    ],
-    [
-      "💟",
-      "Sevgi Zinciri"
-    ],
-    [
       "💌",
       "Kalpten Mesaj"
-    ],
-    [
-      "🫶",
-      "Sonsuz Sarılma"
     ],
     [
       "🧡",
@@ -237,40 +97,8 @@ const RAW_DATA = {
       "Aşkın Kıyısı"
     ],
     [
-      "💝",
-      "Aşkın Yankısı"
-    ],
-    [
-      "💔",
-      "Ayrılık"
-    ],
-    [
       "💘",
       "Derin Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💙",
-      "Derin Duygu"
-    ],
-    [
-      "💝",
-      "Derin Kalbin Yankısı"
-    ],
-    [
-      "💞",
-      "Derin Kalplerin Uyumu"
-    ],
-    [
-      "💗",
-      "Derin Kalpten Dua"
-    ],
-    [
-      "💖",
-      "Derin Kalpten Gelen Türkü"
-    ],
-    [
-      "💚",
-      "Derin Ruhun Huzuru"
     ],
     [
       "💜",
@@ -285,28 +113,12 @@ const RAW_DATA = {
       "Derin Tutkulu Kalp"
     ],
     [
-      "💜",
-      "Dingin Merhamet"
-    ],
-    [
-      "💚",
-      "Doğanın Kalbi"
-    ],
-    [
       "💞",
       "Döngüsel Aşk"
     ],
     [
-      "💖",
-      "Eski Kalpten Gelen Türkü"
-    ],
-    [
       "💘",
       "Ferah Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Ferah Kalbin Yankısı"
     ],
     [
       "❤️",
@@ -317,14 +129,6 @@ const RAW_DATA = {
       "Gizemli Aşkın İlk Kıvılcımı"
     ],
     [
-      "💝",
-      "Gizemli Kalbin Yankısı"
-    ],
-    [
-      "💖",
-      "Gizemli Kalpten Gelen Türkü"
-    ],
-    [
       "❤️",
       "Gizemli Sonsuz Sevgi"
     ],
@@ -333,20 +137,8 @@ const RAW_DATA = {
       "Görkemli Aşkın İlk Kıvılcımı"
     ],
     [
-      "💝",
-      "Görkemli Kalbin Yankısı"
-    ],
-    [
       "❤️",
       "Görkemli Sonsuz Sevgi"
-    ],
-    [
-      "🥀",
-      "Gözü Yaşlı"
-    ],
-    [
-      "💖",
-      "Huzurlu Kalpten Gelen Türkü"
     ],
     [
       "🔥",
@@ -357,24 +149,12 @@ const RAW_DATA = {
       "İçimdeki Yangın"
     ],
     [
-      "💞",
-      "İçten His"
-    ],
-    [
-      "💗",
-      "İçten Sızlayan Türkü"
-    ],
-    [
       "💛",
       "İçtenlik"
     ],
     [
       "💗",
       "İlmek İlmek Sevda"
-    ],
-    [
-      "🥀",
-      "Hayal Kırıklığı"
     ],
     [
       "🧡",
@@ -397,44 +177,16 @@ const RAW_DATA = {
       "Kalbin Nefesi"
     ],
     [
-      "🍂",
-      "Kırgın"
-    ],
-    [
-      "💔",
-      "Kırık Kalp"
-    ],
-    [
       "💘",
       "Kutlu Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Kutlu Kalbin Yankısı"
     ],
     [
       "❤️",
       "Kutlu Sonsuz Sevgi"
     ],
     [
-      "💪",
-      "Kuvvetli Ruh"
-    ],
-    [
-      "🥺",
-      "Masum Bir Bakış"
-    ],
-    [
-      "🩶",
-      "Masum Gülüş"
-    ],
-    [
       "🤍",
       "Masum Sevgi"
-    ],
-    [
-      "💖",
-      "Melankolik Kalpten Gelen Türkü"
     ],
     [
       "💚",
@@ -445,64 +197,20 @@ const RAW_DATA = {
       "Narin Sevda"
     ],
     [
-      "💟",
-      "Nazlı Gölge"
-    ],
-    [
-      "💛",
-      "Neşe"
-    ],
-    [
       "💜",
       "Romantik Ruh"
-    ],
-    [
-      "💜",
-      "Ruhani Aşk"
-    ],
-    [
-      "🧘",
-      "Ruhsal Dinginlik"
     ],
     [
       "🧡",
       "Saf Alçak Gönül"
     ],
     [
-      "💞",
-      "Saf Kalplerin Uyumu"
-    ],
-    [
-      "💗",
-      "Saf Kalpten Dua"
-    ],
-    [
-      "💖",
-      "Saf Kalpten Gelen Türkü"
-    ],
-    [
-      "💚",
-      "Saf Ruhun Huzuru"
-    ],
-    [
       "❤️‍🔥",
       "Saf Tutkulu Kalp"
     ],
     [
-      "🤎",
-      "Saf Yakınlık"
-    ],
-    [
-      "💎",
-      "Saf Duygular"
-    ],
-    [
       "💘",
       "Sakin Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Sakin Kalbin Yankısı"
     ],
     [
       "❤️",
@@ -515,26 +223,6 @@ const RAW_DATA = {
     [
       "💗",
       "Samimiyet"
-    ],
-    [
-      "💖",
-      "Sessiz Aşk"
-    ],
-    [
-      "💞",
-      "Sessiz Bir Dua"
-    ],
-    [
-      "💖",
-      "Sessiz Kalpten Gelen Türkü"
-    ],
-    [
-      "💓",
-      "Sessiz Sevda"
-    ],
-    [
-      "🖤",
-      "Sessiz Tutku"
     ],
     [
       "❤️",
@@ -553,44 +241,12 @@ const RAW_DATA = {
       "Sevgili Duygular"
     ],
     [
-      "🫂",
-      "Sıcak Bir Sarılma"
-    ],
-    [
       "🧡",
       "Sıcak Kalp"
     ],
     [
-      "💬",
-      "Sitem"
-    ],
-    [
-      "🥀",
-      "Solan Ümitler"
-    ],
-    [
       "💘",
       "Sonsuz Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Sonsuz Kalbin Yankısı"
-    ],
-    [
-      "💞",
-      "Sonsuz Kalplerin Uyumu"
-    ],
-    [
-      "💗",
-      "Sonsuz Kalpten Dua"
-    ],
-    [
-      "💖",
-      "Sonsuz Kalpten Gelen Türkü"
-    ],
-    [
-      "💚",
-      "Sonsuz Ruhun Huzuru"
     ],
     [
       "❤️",
@@ -601,10 +257,6 @@ const RAW_DATA = {
       "Sonsuz Tutkulu Kalp"
     ],
     [
-      "❤️",
-      "Tatlı Özlem"
-    ],
-    [
       "🔥",
       "Tutku"
     ],
@@ -613,60 +265,24 @@ const RAW_DATA = {
       "Tutkulu Kalp"
     ],
     [
-      "✨",
-      "Umut Işığı"
-    ],
-    [
       "💑",
       "Umutlu Kalp"
-    ],
-    [
-      "💘",
-      "Uzak Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Uzak Kalbin Yankısı"
-    ],
-    [
-      "💖",
-      "Uzak Kalpten Gelen Türkü"
     ],
     [
       "❤️",
       "Uzak Sonsuz Sevgi"
     ],
     [
-      "💙",
-      "Uzaklık Hissi"
-    ],
-    [
       "💘",
       "Yakın Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Yakın Kalbin Yankısı"
     ],
     [
       "❤️",
       "Yakın Sonsuz Sevgi"
     ],
     [
-      "💖",
-      "Yalnız Kalpten Gelen Türkü"
-    ],
-    [
-      "🧡",
-      "Yumuşak Sarılış"
-    ],
-    [
       "💘",
       "Zarif Aşkın İlk Kıvılcımı"
-    ],
-    [
-      "💝",
-      "Zarif Kalbin Yankısı"
     ],
     [
       "❤️",
@@ -685,10 +301,6 @@ const RAW_DATA = {
       "Kalp Kıvılcımı"
     ],
     [
-      "💗",
-      "Kalbin Sesi"
-    ],
-    [
       "💝",
       "Kalp İzi"
     ],
@@ -699,38 +311,6 @@ const RAW_DATA = {
     [
       "❤️",
       "Aşkı Anlatan"
-    ],
-    [
-      "🧡",
-      "Yakın Arkadaşlık"
-    ],
-    [
-      "💛",
-      "Sıkı Dostluk"
-    ],
-    [
-      "💚",
-      "Huzurlu Duygular"
-    ],
-    [
-      "💙",
-      "Sadık Dostluk"
-    ],
-    [
-      "💜",
-      "Ruhsal Derinlik"
-    ],
-    [
-      "🖤",
-      "Buruk Sevgi"
-    ],
-    [
-      "💖",
-      "Minnettar"
-    ],
-    [
-      "💔",
-      "Buruk Kalp"
     ],
     [
       "💌",
@@ -777,14 +357,6 @@ const RAW_DATA = {
       "Hayranlık"
     ],
     [
-      "🥀",
-      "Kırık Aşk"
-    ],
-    [
-      "❤️‍🩹",
-      "Buruk Aşık"
-    ],
-    [
       "💔",
       "Kırılmış Aşık"
     ],
@@ -793,104 +365,12 @@ const RAW_DATA = {
       "Mutlu Aşk"
     ],
     [
-      "🥀",
-      "Solgun Hatıra"
-    ],
-    [
-      "🥀",
-      "Derin Sessizlik"
-    ],
-    [
-      "🥀",
-      "Mahzun Bakış"
-    ],
-    [
-      "🥀",
-      "Sessiz Çığlık"
-    ],
-    [
-      "🥀",
-      "Gönül Yarası"
-    ],
-    [
-      "⏳",
-      "Bitmeyen Hasret"
-    ],
-    [
-      "📻",
-      "Uzaklardaki Ses"
-    ],
-    [
-      "🌙",
-      "Gece Karası"
-    ],
-    [
-      "🎻",
-      "Eski Bir Şarkı"
-    ],
-    [
-      "🌧️",
-      "Yağmurlu Pencere"
-    ],
-    [
-      "🌅",
-      "Gurbet Akşamı"
-    ],
-    [
-      "🔥",
-      "Sönük Ateş"
-    ],
-    [
-      "⚓",
-      "Sessiz Liman"
-    ],
-    [
-      "🚶",
-      "Yorgun Yolcu"
-    ],
-    [
-      "🎶",
-      "Kırık Plak"
-    ],
-    [
       "🍃",
       "Sevda Yeli"
     ],
     [
-      "🪈",
-      "Dertli Kaval"
-    ],
-    [
-      "🌊",
-      "Efkar Denizi"
-    ],
-    [
-      "🩹",
-      "Gizli Yara"
-    ],
-    [
-      "📸",
-      "Siyah Beyaz Anılar"
-    ],
-    [
       "🏰",
       "Gönül Sarayı"
-    ],
-    [
-      "🛑",
-      "Son Durak"
-    ],
-    [
-      "💕",
-      "Ruh İkizi"
-    ],
-    [
-      "💔",
-      "Kalbi Kırılmış"
-    ],
-    [
-      "🔥",
-      "Yanan Hatıralar"
     ],
     [
       "❤️",
@@ -901,11 +381,961 @@ const RAW_DATA = {
       "Romantik Aşkı Anlatan"
     ],
     [
+      "🌾",
+      "Toprağın Sevdası"
+    ],
+    [
+      "🌀",
+      "Gönülde Devir"
+    ],
+    [
+      "🧿",
+      "Gözümün Nuru"
+    ],
+    [
+      "🧿",
+      "Gözüm園nuru"
+    ],
+    [
+      "🎖️",
+      "Kahraman Kalp"
+    ],
+    [
+      "🎤",
+      "Kalbe Fısıltı"
+    ],
+    [
+      "🎧",
+      "Kalp Atışı"
+    ],
+    [
+      "🥁",
+      "Kalp Atışı Ritmi"
+    ],
+    [
+      "🪙",
+      "Huzurlu Gönül Egzisi"
+    ],
+    [
+      "🌺",
+      "Romantik"
+    ],
+    [
+      "📌",
+      "Sabit Aşk"
+    ],
+    [
+      "🌺",
+      "Romantik Bahar"
+    ],
+    [
+      "🌓",
+      "Dingin Aşk"
+    ],
+    [
+      "🫠",
+      "Erir Gibi"
+    ],
+    [
+      "🌸",
+      "Gönül Çiçeği"
+    ],
+    [
+      "💚",
+      "Huzurlu Kalp"
+    ],
+    [
+      "🩵",
+      "İlk Aşk"
+    ],
+    [
+      "🌌",
+      "Kalbin Ufku"
+    ],
+    [
+      "🧭",
+      "Yol Bulan Kalp"
+    ],
+    [
+      "📖",
+      "Romantik Hatıra"
+    ]
+  ],
+  "ozlem": [
+    [
+      "💙",
+      "Uzakta Bir Özlem"
+    ],
+    [
+      "🕯️",
+      "Özlem"
+    ],
+    [
+      "🌃",
+      "Yalnız Aşk"
+    ],
+    [
+      "💔",
+      "Ayrılık"
+    ],
+    [
+      "❤️",
+      "Tatlı Özlem"
+    ],
+    [
+      "💘",
+      "Uzak Aşkın İlk Kıvılcımı"
+    ],
+    [
+      "💙",
+      "Uzaklık Hissi"
+    ],
+    [
+      "⏳",
+      "Bitmeyen Hasret"
+    ],
+    [
+      "🌅",
+      "Gurbet Akşamı"
+    ],
+    [
+      "🌅",
+      "Sıla Hasreti"
+    ],
+    [
+      "🏡",
+      "Evin Yolu"
+    ],
+    [
+      "🚂",
+      "Sılaya Giden Tren"
+    ],
+    [
+      "🕊️",
+      "Barışa Özlem"
+    ],
+    [
+      "🪶",
+      "Hasretli"
+    ],
+    [
+      "🎧",
+      "Dünyadan Uzak"
+    ],
+    [
+      "🌧️",
+      "Yağmura Karışan Özlem"
+    ],
+    [
+      "🎇",
+      "Kavuşma"
+    ],
+    [
+      "🌒",
+      "Yalnızlık"
+    ],
+    [
+      "🚗",
+      "Yola Düşen Hayal"
+    ],
+    [
+      "🚗",
+      "Yolculuk"
+    ],
+    [
+      "🛰️",
+      "Uzak"
+    ],
+    [
+      "🍂",
+      "Sonbahar Sılaya"
+    ],
+    [
+      "🧷",
+      "Hasret"
+    ],
+    [
+      "🌫️",
+      "Uzaklık"
+    ],
+    [
+      "🥀",
+      "Romantik Hasret"
+    ]
+  ],
+  "huzun": [
+    [
+      "🖤",
+      "Kırık Hatıra"
+    ],
+    [
+      "🥀",
+      "Gözü Yaşlı"
+    ],
+    [
+      "🥀",
+      "Hayal Kırıklığı"
+    ],
+    [
+      "🍂",
+      "Kırgın"
+    ],
+    [
+      "💔",
+      "Kırık Kalp"
+    ],
+    [
+      "💬",
+      "Sitem"
+    ],
+    [
+      "🥀",
+      "Solan Ümitler"
+    ],
+    [
+      "🖤",
+      "Buruk Sevgi"
+    ],
+    [
+      "💔",
+      "Buruk Kalp"
+    ],
+    [
+      "🥀",
+      "Kırık Aşk"
+    ],
+    [
+      "❤️‍🩹",
+      "Buruk Aşık"
+    ],
+    [
+      "🥀",
+      "Solgun Hatıra"
+    ],
+    [
+      "🥀",
+      "Mahzun Bakış"
+    ],
+    [
+      "🥀",
+      "Gönül Yarası"
+    ],
+    [
+      "🔥",
+      "Sönük Ateş"
+    ],
+    [
+      "🚶",
+      "Yorgun Yolcu"
+    ],
+    [
+      "🌊",
+      "Efkar Denizi"
+    ],
+    [
+      "🩹",
+      "Gizli Yara"
+    ],
+    [
+      "💔",
+      "Kalbi Kırılmış"
+    ],
+    [
+      "🎵",
+      "Karanlıkta Akış"
+    ],
+    [
+      "🎼",
+      "Sözsüz Hüzün"
+    ],
+    [
+      "🌑",
+      "Karanlık Huzur"
+    ],
+    [
+      "💎",
+      "Karanlık İçindeki Işık"
+    ],
+    [
+      "🪞",
+      "İnce Sızı"
+    ],
+    [
+      "🌧️",
+      "Hüzün"
+    ],
+    [
+      "🌊",
+      "Melankoli"
+    ],
+    [
+      "🌇",
+      "Günbatımının Solgunluğu"
+    ],
+    [
+      "🎭",
+      "Dramatik"
+    ],
+    [
+      "🩶",
+      "Duygusal Çöküş"
+    ],
+    [
+      "💬",
+      "İçli"
+    ],
+    [
+      "🍂",
+      "Melankolik"
+    ],
+    [
+      "🪫",
+      "Yorgun Kalp"
+    ]
+  ],
+  "neshe": [
+    [
+      "💛",
+      "Neşenin Işığı"
+    ],
+    [
+      "💥",
+      "Heyecan"
+    ],
+    [
+      "⚡",
+      "Coşkulu"
+    ],
+    [
+      "🌼",
+      "Nazik Gülüş"
+    ],
+    [
+      "🤲",
+      "Umutlu"
+    ],
+    [
+      "✨",
+      "Coşku"
+    ],
+    [
+      "🩶",
+      "Masum Gülüş"
+    ],
+    [
+      "💛",
+      "Neşe"
+    ],
+    [
+      "💖",
+      "Minnettar"
+    ],
+    [
+      "🎵",
+      "Hareketli Ruh"
+    ],
+    [
+      "⚡",
+      "Yükselen Enerji"
+    ],
+    [
+      "💫",
+      "Derin Coşku"
+    ],
+    [
+      "⚡",
+      "Canlı Enerji"
+    ],
+    [
+      "⚡",
+      "Canlı Enerjik"
+    ],
+    [
+      "🤲",
+      "Derin Umutlu"
+    ],
+    [
+      "☀️",
+      "Neşeli Anlar"
+    ],
+    [
+      "🤲",
+      "Saf Umutlu"
+    ],
+    [
+      "🤲",
+      "Sonsuz Umutlu"
+    ],
+    [
+      "🌻",
+      "Pozitif Gün"
+    ],
+    [
+      "🌞",
+      "Neşeli Sabah"
+    ],
+    [
+      "🍀",
+      "Şanslı An"
+    ],
+    [
+      "🌻",
+      "Açan Gülüş"
+    ],
+    [
+      "🌞",
+      "Gülümseyen Gökyüzü"
+    ],
+    [
+      "🍃",
+      "Rüzgarın Dansı"
+    ],
+    [
+      "🕺",
+      "Dans Et"
+    ],
+    [
+      "🚀",
+      "Enerjik Başlangıç"
+    ],
+    [
+      "🎆",
+      "Heyecanlı"
+    ],
+    [
       "🌠",
-      "Gizemli Dileğin Parıltısı"
+      "Işıltılı Duygular"
+    ],
+    [
+      "🌻",
+      "Pozitif"
+    ]
+  ],
+  "huzur": [
+    [
+      "💚",
+      "Ruhun Huzuru"
+    ],
+    [
+      "💚",
+      "Derin Ruhun Huzuru"
+    ],
+    [
+      "💜",
+      "Dingin Merhamet"
+    ],
+    [
+      "🧘",
+      "Ruhsal Dinginlik"
+    ],
+    [
+      "💚",
+      "Saf Ruhun Huzuru"
+    ],
+    [
+      "💚",
+      "Sonsuz Ruhun Huzuru"
+    ],
+    [
+      "💚",
+      "Huzurlu Duygular"
+    ],
+    [
+      "💜",
+      "Ruhsal Derinlik"
+    ],
+    [
+      "🕊️",
+      "Barış Ve Huzur"
+    ],
+    [
+      "🎸",
+      "Ritmik Huzur"
+    ],
+    [
+      "🕊️",
+      "Huzur"
+    ],
+    [
+      "🌬️",
+      "Ferah Nefes"
+    ],
+    [
+      "🕊️",
+      "İçsel Huzur"
+    ],
+    [
+      "🌾",
+      "Derin Toprağın Nefesi"
+    ],
+    [
+      "🌾",
+      "Saf Toprağın Nefesi"
+    ],
+    [
+      "🌾",
+      "Sonsuz Toprağın Nefesi"
+    ],
+    [
+      "🌾",
+      "Toprağın Nefesi"
+    ],
+    [
+      "🪹",
+      "Derin Sükûnet"
+    ],
+    [
+      "🪷",
+      "Sükunet Çiçeği"
+    ],
+    [
+      "📺",
+      "Huzurlu Anlar"
+    ],
+    [
+      "💎",
+      "Parlayan Huzur"
+    ],
+    [
+      "🛋️",
+      "Rahat"
+    ],
+    [
+      "🍁",
+      "Sakin"
+    ],
+    [
+      "💤",
+      "Uykulu"
+    ],
+    [
+      "🎧",
+      "Derin Huzur"
+    ],
+    [
+      "🌋",
+      "Derin Uyku"
+    ],
+    [
+      "🎨",
+      "Dinginlik"
+    ],
+    [
+      "🌬️",
+      "Ferah"
+    ],
+    [
+      "🌤️",
+      "Ferahlık"
+    ],
+    [
+      "🌊",
+      "Huzurlu"
+    ],
+    [
+      "🧴",
+      "Nefes"
+    ],
+    [
+      "🧘",
+      "Sakinleştirici"
+    ],
+    [
+      "🧣",
+      "Şefkat"
+    ],
+    [
+      "🪿",
+      "Yumuşak Kanat"
+    ]
+  ],
+  "umut": [
+    [
+      "🩵",
+      "Masum Başlangıç"
+    ],
+    [
+      "✨",
+      "Umut Işığı"
+    ],
+    [
+      "🧭",
+      "Yönümü Bulurum"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Derin Şafakta Umut"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Özgür Ufuk"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Saf Şafakta Umut"
+    ],
+    [
+      "🕌",
+      "Selâmla Uyanış"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Sonsuz Şafakta Umut"
+    ],
+    [
+      "🪶",
+      "Umut Taşıyan Selam"
+    ],
+    [
+      "🌠",
+      "Düşlerin Ufku"
+    ],
+    [
+      "🌒",
+      "Dingin Ufuk"
+    ],
+    [
+      "🌠",
+      "Işıklı Gökyüzü"
+    ],
+    [
+      "💡",
+      "İlhamın Işığı"
+    ],
+    [
+      "🌠",
+      "Loş Ufuk"
+    ],
+    [
+      "🏮",
+      "Sıcak Işık"
+    ],
+    [
+      "🔭",
+      "Ufuk"
+    ],
+    [
+      "💭",
+      "Yumuşak Hayal"
+    ],
+    [
+      "🪩",
+      "Parıltılı Düş"
+    ],
+    [
+      "🎼",
+      "Ahenkli Düş"
+    ],
+    [
+      "🌱",
+      "Tazelenen Hayat"
+    ],
+    [
+      "🌅",
+      "Yeni Işığa Uyanış"
+    ],
+    [
+      "🌄",
+      "Yeni Başlangıç"
+    ],
+    [
+      "🌤️",
+      "Aydınlık Zaman"
+    ],
+    [
+      "🌱",
+      "Filizlenen Umut"
+    ],
+    [
+      "🌄",
+      "İlk Işık"
+    ],
+    [
+      "🌄",
+      "Şafakta Umut"
+    ],
+    [
+      "🌤️",
+      "Aydınlık"
+    ],
+    [
+      "🧠",
+      "Düş"
+    ],
+    [
+      "🌠",
+      "Düşlerin Umudu"
+    ],
+    [
+      "🪄",
+      "Hayal"
+    ],
+    [
+      "📝",
+      "Hayal Et"
+    ],
+    [
+      "💡",
+      "İlham Veren"
+    ],
+    [
+      "🏜️",
+      "Serin Ufuk"
+    ],
+    [
+      "🌠",
+      "Umut"
+    ]
+  ],
+  "maneviyat": [
+    [
+      "💗",
+      "Kalpten Dua"
+    ],
+    [
+      "🌙",
+      "Huşu"
+    ],
+    [
+      "🕋",
+      "Dua Eder Eller"
+    ],
+    [
+      "📿",
+      "Tespih Taneleri"
+    ],
+    [
+      "💗",
+      "Derin Kalpten Dua"
+    ],
+    [
+      "💜",
+      "Ruhani Aşk"
+    ],
+    [
+      "💗",
+      "Saf Kalpten Dua"
+    ],
+    [
+      "💞",
+      "Sessiz Bir Dua"
+    ],
+    [
+      "💗",
+      "Sonsuz Kalpten Dua"
+    ],
+    [
+      "🕯️",
+      "Gurbet Duaları"
+    ],
+    [
+      "🪖",
+      "Nöbette Sessiz Dua"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Ezanın Sesi"
+    ],
+    [
+      "🕌",
+      "Ezanla Uyanış"
+    ],
+    [
+      "🤲",
+      "Kardeşliğin Duası"
+    ],
+    [
+      "🕋",
+      "Kıbleye Duran Yurt"
+    ],
+    [
+      "🧭",
+      "Kutlu Yolda"
+    ],
+    [
+      "🧭",
+      "Kutlu Yön"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Manevi Huzur"
+    ],
+    [
+      "🎻",
+      "Tellerde Dua"
+    ],
+    [
+      "🎷",
+      "Ruhani Hava"
+    ],
+    [
+      "🎷",
+      "Ruhani Nefes"
+    ],
+    [
+      "🎵",
+      "Ruhun Gıdası"
+    ],
+    [
+      "🏖️",
+      "Kıyıda Dua"
+    ],
+    [
+      "🌙",
+      "Ruhani Sessizlik"
+    ],
+    [
+      "🧿",
+      "Göz Değmesin"
+    ],
+    [
+      "🌿",
+      "Otların Duası"
+    ]
+  ],
+  "dostluk": [
+    [
+      "💟",
+      "Sonsuz Bağ"
+    ],
+    [
+      "💞",
+      "Birlikte Hisset"
+    ],
+    [
+      "💞",
+      "Kalplerin Uyumu"
+    ],
+    [
+      "🔥",
+      "Sıcak Yakınlık"
+    ],
+    [
+      "💟",
+      "Sevgi Zinciri"
+    ],
+    [
+      "🫶",
+      "Sonsuz Sarılma"
+    ],
+    [
+      "💞",
+      "Derin Kalplerin Uyumu"
+    ],
+    [
+      "💞",
+      "Saf Kalplerin Uyumu"
+    ],
+    [
+      "🤎",
+      "Saf Yakınlık"
+    ],
+    [
+      "🫂",
+      "Sıcak Bir Sarılma"
+    ],
+    [
+      "💞",
+      "Sonsuz Kalplerin Uyumu"
+    ],
+    [
+      "🧡",
+      "Yumuşak Sarılış"
+    ],
+    [
+      "🧡",
+      "Yakın Arkadaşlık"
+    ],
+    [
+      "💛",
+      "Sıkı Dostluk"
+    ],
+    [
+      "💙",
+      "Sadık Dostluk"
+    ],
+    [
+      "💕",
+      "Ruh İkizi"
+    ],
+    [
+      "🌉",
+      "Köprüde Buluşma"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Derin Nesilden Nesile"
+    ],
+    [
+      "🎗️",
+      "Nesilden Nesile"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Saf Nesilden Nesile"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Sonsuz Nesilden Nesile"
+    ],
+    [
+      "🌸",
+      "Nezaketli"
     ]
   ],
   "vatan": [
+    [
+      "💖",
+      "Kalpten Gelen Türkü"
+    ],
+    [
+      "🧿",
+      "Nazarım Yurdunda"
+    ],
+    [
+      "💖",
+      "Derin Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Eski Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Gizemli Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Huzurlu Kalpten Gelen Türkü"
+    ],
+    [
+      "💗",
+      "İçten Sızlayan Türkü"
+    ],
+    [
+      "💖",
+      "Melankolik Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Saf Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Sessiz Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Sonsuz Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Uzak Kalpten Gelen Türkü"
+    ],
+    [
+      "💖",
+      "Yalnız Kalpten Gelen Türkü"
+    ],
     [
       "🇹🇷͜͜͡͡✯",
       "Vatan Sevdalısı"
@@ -923,14 +1353,6 @@ const RAW_DATA = {
       "Türk’ün Kalbi"
     ],
     [
-      "🌅",
-      "Sıla Hasreti"
-    ],
-    [
-      "🕯️",
-      "Gurbet Duaları"
-    ],
-    [
       "🌊",
       "Mavi Vatan Dalgası"
     ],
@@ -943,22 +1365,6 @@ const RAW_DATA = {
       "Anadolu Güneşi"
     ],
     [
-      "🌉",
-      "Köprüde Buluşma"
-    ],
-    [
-      "🏡",
-      "Evin Yolu"
-    ],
-    [
-      "🚂",
-      "Sılaya Giden Tren"
-    ],
-    [
-      "🧭",
-      "Yönümü Bulurum"
-    ],
-    [
       "🥁",
       "Mehter Yankısı"
     ],
@@ -967,36 +1373,12 @@ const RAW_DATA = {
       "Anadolu Esintisi"
     ],
     [
-      "🕌",
-      "Minare Gölgesi"
-    ],
-    [
-      "🎇",
-      "Bağımsızlık Ateşi"
-    ],
-    [
-      "🌄",
-      "Dağların Gururu"
-    ],
-    [
-      "🌾",
-      "Toprağın Sevdası"
-    ],
-    [
       "🎗️",
       "Ecdadın İzleri"
     ],
     [
-      "🕰️",
-      "Asırların Sesi"
-    ],
-    [
       "🌌",
       "Yıldızlı Hudut"
-    ],
-    [
-      "🌙",
-      "Gece Nöbeti"
     ],
     [
       "🧣",
@@ -1015,44 +1397,12 @@ const RAW_DATA = {
       "Toprağa Selam"
     ],
     [
-      "🌾",
-      "Harman Vakti"
-    ],
-    [
       "🏔️",
       "Zirvede Hilal"
     ],
     [
-      "🌀",
-      "Gönülde Devir"
-    ],
-    [
       "🧭",
       "Hudut Çizgisi"
-    ],
-    [
-      "⚓",
-      "Sahilde Nöbet"
-    ],
-    [
-      "🛡️",
-      "Yüreğin Zırhı"
-    ],
-    [
-      "🪙",
-      "Hatıra Lirası"
-    ],
-    [
-      "🛤️",
-      "Demiryolu Ninnisi"
-    ],
-    [
-      "🪆",
-      "Sandığın Sırları"
-    ],
-    [
-      "🧿",
-      "Gözümün Nuru"
     ],
     [
       "🌠",
@@ -1071,28 +1421,12 @@ const RAW_DATA = {
       "Kapım Memleket"
     ],
     [
-      "📯",
-      "Zafer Melodisi"
-    ],
-    [
       "🎺",
       "Mehter Rüzgarı"
     ],
     [
-      "🪖",
-      "Nöbette Sessiz Dua"
-    ],
-    [
       "🎖️",
       "Emanet Ruhu"
-    ],
-    [
-      "🩶",
-      "Sessiz Fedakârlık"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Al Bayrağın Gölgesi"
     ],
     [
       "🇹🇷͜͜͡͡✯",
@@ -1135,14 +1469,6 @@ const RAW_DATA = {
       "Atilla'nın Torunu"
     ],
     [
-      "🕊️",
-      "Barış Ve Huzur"
-    ],
-    [
-      "🕊️",
-      "Barışa Özlem"
-    ],
-    [
       "🇹🇷͜͜͡͡✯",
       "Bozkır Işığı"
     ],
@@ -1167,10 +1493,6 @@ const RAW_DATA = {
       "Cennet Vatan"
     ],
     [
-      "⚔️",
-      "Cesaretin Sesi"
-    ],
-    [
       "🏔️",
       "Derin Anadolu Nefesi"
     ],
@@ -1184,23 +1506,11 @@ const RAW_DATA = {
     ],
     [
       "🇹🇷͜͜͡͡✯",
-      "Derin Nesilden Nesile"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Derin Şafakta Umut"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
       "Derin Şehrin Hilali"
     ],
     [
       "🇹🇷͜͜͡͡✯",
       "Derin Toros Nefesi"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Derin Uğurla Yürüyüş"
     ],
     [
       "🇹🇷",
@@ -1209,14 +1519,6 @@ const RAW_DATA = {
     [
       "🇹🇷͜͜͡͡✯",
       "Ecdadın İzinde"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Ezanın Sesi"
-    ],
-    [
-      "🕌",
-      "Ezanla Uyanış"
     ],
     [
       "🏔️",
@@ -1256,10 +1558,6 @@ const RAW_DATA = {
     ],
     [
       "🇹🇷͜͜͡͡✯",
-      "Göklerdeki Hürriyet"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
       "Görkemli Anadolu Nefesi"
     ],
     [
@@ -1271,16 +1569,8 @@ const RAW_DATA = {
       "Görkemli Vatan Sevdası"
     ],
     [
-      "🧿",
-      "Gözüm園nuru"
-    ],
-    [
       "🇹🇷͜͜͡͡✯",
       "Güçlü Donanma"
-    ],
-    [
-      "🪶",
-      "Hasretli"
     ],
     [
       "🇹🇷͜͜͡͡✯",
@@ -1299,28 +1589,8 @@ const RAW_DATA = {
       "Hudut Türküsü"
     ],
     [
-      "🦅",
-      "Hürriyet Kanatları"
-    ],
-    [
       "🇹🇷͜͜͡͡✯",
       "Kadim Ecdadın İzinde"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Kadim Miras"
-    ],
-    [
-      "🎖️",
-      "Kahraman Kalp"
-    ],
-    [
-      "🤲",
-      "Kardeşliğin Duası"
-    ],
-    [
-      "🕋",
-      "Kıbleye Duran Yurt"
     ],
     [
       "🏔️",
@@ -1335,20 +1605,8 @@ const RAW_DATA = {
       "Kutlu Vatan Sevdası"
     ],
     [
-      "🧭",
-      "Kutlu Yolda"
-    ],
-    [
-      "🧭",
-      "Kutlu Yön"
-    ],
-    [
       "🇹🇷͜͜͡͡✯",
       "Kutlu Yurt"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Manevi Huzur"
     ],
     [
       "🇹🇷͜͜͡͡✯",
@@ -1371,40 +1629,8 @@ const RAW_DATA = {
       "Milli Nefes"
     ],
     [
-      "🎗️",
-      "Nesilden Nesile"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Nöbet Başında"
-    ],
-    [
-      "🛡️",
-      "Nöbet Vakti"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Özgür Ufuk"
-    ],
-    [
-      "🕊️",
-      "Özgürlüğün Kalbi"
-    ],
-    [
-      "🪁",
-      "Özgürlük"
-    ],
-    [
       "🌠",
       "Saf Hilale Dilek"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Saf Nesilden Nesile"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Saf Şafakta Umut"
     ],
     [
       "🇹🇷͜͜͡͡✯",
@@ -1413,10 +1639,6 @@ const RAW_DATA = {
     [
       "🇹🇷͜͜͡͡✯",
       "Saf Toros Nefesi"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Saf Uğurla Yürüyüş"
     ],
     [
       "🌊",
@@ -1433,10 +1655,6 @@ const RAW_DATA = {
     [
       "🇹🇷",
       "Sakin Vatan Sevdası"
-    ],
-    [
-      "🕌",
-      "Selâmla Uyanış"
     ],
     [
       "🏔️",
@@ -1456,23 +1674,11 @@ const RAW_DATA = {
     ],
     [
       "🇹🇷͜͜͡͡✯",
-      "Sonsuz Nesilden Nesile"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Sonsuz Şafakta Umut"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
       "Sonsuz Şehrin Hilali"
     ],
     [
       "🇹🇷͜͜͡͡✯",
       "Sonsuz Toros Nefesi"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Sonsuz Uğurla Yürüyüş"
     ],
     [
       "🇹🇷͜͜͡͡✯",
@@ -1485,10 +1691,6 @@ const RAW_DATA = {
     [
       "🗼",
       "Şehrin Hilali"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Tarihin İzinde"
     ],
     [
       "🌾",
@@ -1509,18 +1711,6 @@ const RAW_DATA = {
     [
       "🏞️",
       "Uçsuz Bucaksız Yurt"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Uğurla Yürüyüş"
-    ],
-    [
-      "🪶",
-      "Umut Taşıyan Selam"
-    ],
-    [
-      "🇹🇷͜͜͡͡✯",
-      "Unutulmaz Kahramanlar"
     ],
     [
       "🏔️",
@@ -1583,14 +1773,6 @@ const RAW_DATA = {
       "Yürekten Anadolu"
     ],
     [
-      "🏹",
-      "Zafere İnanç"
-    ],
-    [
-      "🕰️",
-      "Zamanın Tanığı"
-    ],
-    [
       "🏔️",
       "Zarif Anadolu Nefesi"
     ],
@@ -1601,24 +1783,180 @@ const RAW_DATA = {
     [
       "🇹🇷͜͜͡͡✯",
       "Zarif Vatan Sevdası"
+    ],
+    [
+      "🪗",
+      "Anadolu Ezgisi"
+    ],
+    [
+      "🛶",
+      "Irmakta Türkü"
+    ],
+    [
+      "💝",
+      "Anaya Yazılmış Türkü"
+    ],
+    [
+      "💞",
+      "Gurbetten Yükselen Türkü"
+    ],
+    [
+      "💖",
+      "Hatırada Kalan Türkü"
+    ],
+    [
+      "💝",
+      "Kalpten Yazılmış Türkü"
+    ],
+    [
+      "💬",
+      "Türkünün Dilinde"
+    ],
+    [
+      "💔",
+      "Yaralı Sevda Türküsü"
+    ],
+    [
+      "🐺",
+      "Bozkurt Ruhu"
+    ],
+    [
+      "🌙",
+      "Hilalin Gölgesi"
+    ],
+    [
+      "🇹🇷",
+      "Vatan Sevdası"
+    ],
+    [
+      "🌾",
+      "Arpa Türküsü"
+    ],
+    [
+      "🌾",
+      "Bozkır Nefesi"
     ]
   ],
   "muzik": [
+    [
+      "💝",
+      "Kalbin Yankısı"
+    ],
+    [
+      "💖",
+      "Kalbe Dokunan Şarkı"
+    ],
+    [
+      "💝",
+      "Aşkın Yankısı"
+    ],
+    [
+      "💝",
+      "Derin Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Ferah Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Gizemli Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Görkemli Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Kutlu Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Sakin Kalbin Yankısı"
+    ],
+    [
+      "💖",
+      "Sessiz Aşk"
+    ],
+    [
+      "💓",
+      "Sessiz Sevda"
+    ],
+    [
+      "🖤",
+      "Sessiz Tutku"
+    ],
+    [
+      "💝",
+      "Sonsuz Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Uzak Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Yakın Kalbin Yankısı"
+    ],
+    [
+      "💝",
+      "Zarif Kalbin Yankısı"
+    ],
+    [
+      "💗",
+      "Kalbin Sesi"
+    ],
+    [
+      "🥀",
+      "Derin Sessizlik"
+    ],
+    [
+      "🥀",
+      "Sessiz Çığlık"
+    ],
+    [
+      "📻",
+      "Uzaklardaki Ses"
+    ],
+    [
+      "🎻",
+      "Eski Bir Şarkı"
+    ],
+    [
+      "⚓",
+      "Sessiz Liman"
+    ],
+    [
+      "🎶",
+      "Kırık Plak"
+    ],
+    [
+      "🪈",
+      "Dertli Kaval"
+    ],
+    [
+      "🕰️",
+      "Asırların Sesi"
+    ],
+    [
+      "🛤️",
+      "Demiryolu Ninnisi"
+    ],
+    [
+      "📯",
+      "Zafer Melodisi"
+    ],
+    [
+      "🩶",
+      "Sessiz Fedakârlık"
+    ],
     [
       "🎧",
       "Sonsuz Yankı"
     ],
     [
-      "🎶",
-      "Gecenin Sözleri"
-    ],
-    [
       "🎹",
       "Pürüzsüz Nota"
-    ],
-    [
-      "🪗",
-      "Anadolu Ezgisi"
     ],
     [
       "🎺",
@@ -1649,14 +1987,6 @@ const RAW_DATA = {
       "Ruhun Şarkısı"
     ],
     [
-      "🎵",
-      "Karanlıkta Akış"
-    ],
-    [
-      "🎻",
-      "Tellerde Dua"
-    ],
-    [
       "🎶",
       "Duygu Yüklü Nağme"
     ],
@@ -1673,24 +2003,12 @@ const RAW_DATA = {
       "Ruhumu Dinlendiren Şarkı"
     ],
     [
-      "🎷",
-      "Ruhani Hava"
-    ],
-    [
       "🎹",
       "Piyanonun Nefesi"
     ],
     [
       "📻",
       "Nostalji Frekansı"
-    ],
-    [
-      "🎸",
-      "Ritmik Huzur"
-    ],
-    [
-      "🪕",
-      "Kamp Ateşi Hissi"
     ],
     [
       "💓",
@@ -1753,24 +2071,12 @@ const RAW_DATA = {
       "Yavaş Tını"
     ],
     [
-      "🎤",
-      "Kalbe Fısıltı"
-    ],
-    [
-      "🛶",
-      "Irmakta Türkü"
-    ],
-    [
       "🪕",
       "Sazın Yarası"
     ],
     [
       "🎼",
       "Akustik Esinti"
-    ],
-    [
-      "💝",
-      "Anaya Yazılmış Türkü"
     ],
     [
       "🎻",
@@ -1805,14 +2111,6 @@ const RAW_DATA = {
       "Doğal Ses"
     ],
     [
-      "🎵",
-      "Duygulu"
-    ],
-    [
-      "🎧",
-      "Dünyadan Uzak"
-    ],
-    [
       "🎶",
       "Esintili Nağme"
     ],
@@ -1842,15 +2140,7 @@ const RAW_DATA = {
     ],
     [
       "🎧",
-      "Gece Rüyası"
-    ],
-    [
-      "🎧",
       "Gece Yarısı Dinletisi"
-    ],
-    [
-      "🎸",
-      "Gecenin Müziği"
     ],
     [
       "🎸",
@@ -1889,20 +2179,8 @@ const RAW_DATA = {
       "Görkemli Rock Ruhu"
     ],
     [
-      "💞",
-      "Gurbetten Yükselen Türkü"
-    ],
-    [
       "🎵",
       "Hafif Tını"
-    ],
-    [
-      "🎵",
-      "Hareketli Ruh"
-    ],
-    [
-      "💖",
-      "Hatırada Kalan Türkü"
     ],
     [
       "🎶",
@@ -1926,23 +2204,11 @@ const RAW_DATA = {
     ],
     [
       "🎧",
-      "Kalp Atışı"
-    ],
-    [
-      "🥁",
-      "Kalp Atışı Ritmi"
-    ],
-    [
-      "🎧",
       "Kalp Frekansı"
     ],
     [
       "🎶",
       "Kalpten Dökülen Ezgi"
-    ],
-    [
-      "💝",
-      "Kalpten Yazılmış Türkü"
     ],
     [
       "🎻",
@@ -1985,10 +2251,6 @@ const RAW_DATA = {
       "Müzik Hissi"
     ],
     [
-      "📻",
-      "Nostalji"
-    ],
-    [
       "🎹",
       "Piyano Melankolisi"
     ],
@@ -1998,31 +2260,15 @@ const RAW_DATA = {
     ],
     [
       "🎸",
-      "Ritmin Sıcaklığı"
-    ],
-    [
-      "🎸",
       "Rock Ruhu"
-    ],
-    [
-      "🎷",
-      "Ruhani Nefes"
     ],
     [
       "🎼",
       "Ruhu Dinlendiren Tını"
     ],
     [
-      "🎵",
-      "Ruhun Gıdası"
-    ],
-    [
       "🎧",
       "Ruhun Melodisi"
-    ],
-    [
-      "🎷",
-      "Rüzgârın Nefesi"
     ],
     [
       "🎤",
@@ -2085,16 +2331,8 @@ const RAW_DATA = {
       "Sonsuz Rock Ruhu"
     ],
     [
-      "🎼",
-      "Sözsüz Hüzün"
-    ],
-    [
       "🎧",
       "Şehir Radyosu"
-    ],
-    [
-      "💬",
-      "Türkünün Dilinde"
     ],
     [
       "🎻",
@@ -2125,10 +2363,6 @@ const RAW_DATA = {
       "Yalın Ses"
     ],
     [
-      "💔",
-      "Yaralı Sevda Türküsü"
-    ],
-    [
       "🎸",
       "Yumuşak Ezgi"
     ],
@@ -2157,190 +2391,20 @@ const RAW_DATA = {
       "Zarif Sanat"
     ],
     [
-      "🪙",
-      "Huzurlu Gönül Egzisi"
-    ],
-    [
       "💓",
       "Huzurlu Kalp Ritimleri"
-    ]
-  ],
-  "atmosfer": [
+    ],
     [
       "🌌",
       "Sessizliğin Evreni"
-    ],
-    [
-      "🌙",
-      "Geceyle Sohbet"
-    ],
-    [
-      "🌛",
-      "Loş Gökyüzü"
-    ],
-    [
-      "🎇",
-      "Kristal Parıltı"
-    ],
-    [
-      "🌜",
-      "Yumuşak Gece"
-    ],
-    [
-      "🕊️",
-      "Huzur"
-    ],
-    [
-      "🌧️",
-      "Yağmura Karışan Özlem"
-    ],
-    [
-      "🌪️",
-      "Fırtınalı Ruh"
-    ],
-    [
-      "🌬️",
-      "Ferah Nefes"
-    ],
-    [
-      "🌩️",
-      "Gök Gürültüsü"
-    ],
-    [
-      "🌦️",
-      "Yağmur Sonrası"
-    ],
-    [
-      "🍷",
-      "Doygun Hava"
     ],
     [
       "🌇",
       "Akşam Sessizliği"
     ],
     [
-      "🛋️",
-      "Rahat Atmosfer"
-    ],
-    [
-      "🪐",
-      "Uzamsal Denge"
-    ],
-    [
-      "🌊",
-      "Huzurun Kıyısı"
-    ],
-    [
-      "💫",
-      "Büyülü Alan"
-    ],
-    [
-      "🎇",
-      "Kavuşma"
-    ],
-    [
       "🌃",
       "Sessiz Şehir"
-    ],
-    [
-      "🌒",
-      "Yalnızlık"
-    ],
-    [
-      "⚡",
-      "Yükselen Enerji"
-    ],
-    [
-      "🌠",
-      "Düşlerin Ufku"
-    ],
-    [
-      "🌫️",
-      "Belirsiz Duygu"
-    ],
-    [
-      "🌁",
-      "Sisli Köprü"
-    ],
-    [
-      "🌖",
-      "Dolunayın Işığı"
-    ],
-    [
-      "🌘",
-      "Azalan Gece"
-    ],
-    [
-      "🎆",
-      "Göksel Parıltı"
-    ],
-    [
-      "🌑",
-      "Karanlık Huzur"
-    ],
-    [
-      "🌊",
-      "Dalga Selamı"
-    ],
-    [
-      "🏖️",
-      "Kıyıda Dua"
-    ],
-    [
-      "🌲",
-      "Ormanın Andı"
-    ],
-    [
-      "🌫️",
-      "Sisli Yayla"
-    ],
-    [
-      "🌧️",
-      "Yağmurla Yemin"
-    ],
-    [
-      "🌙",
-      "Gece Nefesi"
-    ],
-    [
-      "🌇",
-      "Akşam Alacası"
-    ],
-    [
-      "🌙",
-      "Ruhani Sessizlik"
-    ],
-    [
-      "💫",
-      "Derin Coşku"
-    ],
-    [
-      "🕊️",
-      "İçsel Huzur"
-    ],
-    [
-      "🌤️",
-      "Açan Gökyüzü"
-    ],
-    [
-      "🌟",
-      "Ahşap Sıcaklığı"
-    ],
-    [
-      "☀️",
-      "Altın Günbatımı"
-    ],
-    [
-      "🌃",
-      "Ay Işığı"
-    ],
-    [
-      "🌙",
-      "Ayın Gölgesi"
-    ],
-    [
-      "🐺",
-      "Bozkurt Ruhu"
     ],
     [
       "🔔",
@@ -2351,14 +2415,6 @@ const RAW_DATA = {
       "Çan Tınısı"
     ],
     [
-      "🏕️",
-      "Çiseli Hava"
-    ],
-    [
-      "🏔️",
-      "Dağ Esintisi"
-    ],
-    [
       "🌇",
       "Derin Akşam Sessizliği"
     ],
@@ -2367,28 +2423,302 @@ const RAW_DATA = {
       "Derin Akustik Esinti"
     ],
     [
-      "🌙",
-      "Derin Geceyle Sohbet"
-    ],
-    [
-      "🌊",
-      "Derin Huzurun Kıyısı"
-    ],
-    [
       "🌌",
       "Derin Sessizliğin Evreni"
     ],
     [
-      "🌾",
-      "Derin Toprağın Nefesi"
-    ],
-    [
-      "🌒",
-      "Dingin Ufuk"
-    ],
-    [
       "🏞️",
       "Doğanın Yankısı"
+    ],
+    [
+      "🌌",
+      "Ferah Sessizliğin Evreni"
+    ],
+    [
+      "🌌",
+      "Gizemli Sessizliğin Evreni"
+    ],
+    [
+      "🌌",
+      "Görkemli Sessizliğin Evreni"
+    ],
+    [
+      "🌾",
+      "Kırlangıç Tınısı"
+    ],
+    [
+      "🌬️",
+      "Kozmik Sessizlik"
+    ],
+    [
+      "🌌",
+      "Kutlu Sessizliğin Evreni"
+    ],
+    [
+      "🕯️",
+      "Loş Sessizlik"
+    ],
+    [
+      "🌛",
+      "Rüzgârın Sesi"
+    ],
+    [
+      "🌇",
+      "Saf Akşam Sessizliği"
+    ],
+    [
+      "🌌",
+      "Sakin Sessizliğin Evreni"
+    ],
+    [
+      "🪐",
+      "Sessiz Rıhtım"
+    ],
+    [
+      "🌇",
+      "Sonsuz Akşam Sessizliği"
+    ],
+    [
+      "🌌",
+      "Sonsuz Sessizliğin Evreni"
+    ],
+    [
+      "🌊",
+      "Sonsuz Sessizlik"
+    ],
+    [
+      "🌌",
+      "Uzak Sessizliğin Evreni"
+    ],
+    [
+      "🌌",
+      "Yakın Sessizliğin Evreni"
+    ],
+    [
+      "🌌",
+      "Zarif Sessizliğin Evreni"
+    ],
+    [
+      "🌫️",
+      "Buharın Sessizliği"
+    ],
+    [
+      "🪷",
+      "Sessiz Dinginlik"
+    ],
+    [
+      "🌾",
+      "Anların Sessizliği"
+    ],
+    [
+      "🔔",
+      "Kalbimin Zili"
+    ],
+    [
+      "🪶",
+      "Sessiz Sükunet"
+    ],
+    [
+      "🌾",
+      "Toprağın Şarkısı"
+    ],
+    [
+      "❄️",
+      "Kışın Sessizliği"
+    ],
+    [
+      "🏔️",
+      "Dağların Sesi"
+    ],
+    [
+      "❄️",
+      "Derin Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Ferah Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Gizemli Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Görkemli Kışın Sessizliği"
+    ],
+    [
+      "☀️",
+      "Güneşin Sesi"
+    ],
+    [
+      "❄️",
+      "Kutlu Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Sakin Kışın Sessizliği"
+    ],
+    [
+      "🌅",
+      "Sessiz Gün Doğumu"
+    ],
+    [
+      "🍂",
+      "Sessiz Hüzün"
+    ],
+    [
+      "❄️",
+      "Sonsuz Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Uzak Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Yakın Kışın Sessizliği"
+    ],
+    [
+      "❄️",
+      "Zarif Kışın Sessizliği"
+    ],
+    [
+      "🪨",
+      "Ağır Sessizlik"
+    ],
+    [
+      "🎧",
+      "Birlikte Sessizlik"
+    ],
+    [
+      "🪄",
+      "Işıltılı Melodi"
+    ],
+    [
+      "🎧",
+      "Kalp Atışı (müzik)"
+    ],
+    [
+      "🎵",
+      "Kalpten Melodi"
+    ],
+    [
+      "🎧",
+      "Keyifli Dinlemeler"
+    ],
+    [
+      "✨",
+      "Parlayan Melodi"
+    ],
+    [
+      "🎹",
+      "Piyanonun Sesi"
+    ],
+    [
+      "🌊",
+      "Rayların Sesi"
+    ],
+    [
+      "🪘",
+      "Ritim Ve Kalp"
+    ],
+    [
+      "🎬",
+      "Sahnede Duygu"
+    ],
+    [
+      "🪫",
+      "Sessiz Özlem"
+    ],
+    [
+      "⛰️",
+      "Sessiz Zirve"
+    ],
+    [
+      "🪙",
+      "Telin Tınısı"
+    ],
+    [
+      "📡",
+      "Uzak Yankı"
+    ]
+  ],
+  "doga": [
+    [
+      "🌞",
+      "Isıtan Bakış"
+    ],
+    [
+      "🥺",
+      "Masum Bir Bakış"
+    ],
+    [
+      "🌧️",
+      "Yağmurlu Pencere"
+    ],
+    [
+      "🌄",
+      "Dağların Gururu"
+    ],
+    [
+      "🌾",
+      "Harman Vakti"
+    ],
+    [
+      "🪕",
+      "Kamp Ateşi Hissi"
+    ],
+    [
+      "🎷",
+      "Rüzgârın Nefesi"
+    ],
+    [
+      "🌛",
+      "Loş Gökyüzü"
+    ],
+    [
+      "🌩️",
+      "Gök Gürültüsü"
+    ],
+    [
+      "🌦️",
+      "Yağmur Sonrası"
+    ],
+    [
+      "🌊",
+      "Huzurun Kıyısı"
+    ],
+    [
+      "🌖",
+      "Dolunayın Işığı"
+    ],
+    [
+      "🌊",
+      "Dalga Selamı"
+    ],
+    [
+      "🌫️",
+      "Sisli Yayla"
+    ],
+    [
+      "🌤️",
+      "Açan Gökyüzü"
+    ],
+    [
+      "☀️",
+      "Altın Günbatımı"
+    ],
+    [
+      "🌃",
+      "Ay Işığı"
+    ],
+    [
+      "🏔️",
+      "Dağ Esintisi"
+    ],
+    [
+      "🌊",
+      "Derin Huzurun Kıyısı"
     ],
     [
       "🍃",
@@ -2403,20 +2733,1010 @@ const RAW_DATA = {
       "Esintili Gece"
     ],
     [
-      "🌙",
-      "Ferah Geceyle Sohbet"
-    ],
-    [
       "🌊",
       "Ferah Huzurun Kıyısı"
     ],
     [
-      "🌌",
-      "Ferah Sessizliğin Evreni"
+      "🌊",
+      "Gizemli Huzurun Kıyısı"
+    ],
+    [
+      "🌊",
+      "Görkemli Huzurun Kıyısı"
+    ],
+    [
+      "🫧",
+      "Hafif Rüzgar"
+    ],
+    [
+      "🌞",
+      "Ilık Güneş"
+    ],
+    [
+      "👣",
+      "Kıyı Esintisi"
+    ],
+    [
+      "🏝️",
+      "Kıyı Sükuneti"
+    ],
+    [
+      "🌊",
+      "Kutlu Huzurun Kıyısı"
+    ],
+    [
+      "🎐",
+      "Rüzgar Gibi"
+    ],
+    [
+      "🌿",
+      "Rüzgârla Fısıltı"
+    ],
+    [
+      "🌊",
+      "Sakin Huzurun Kıyısı"
+    ],
+    [
+      "🏜️",
+      "Sonsuz Çöl"
+    ],
+    [
+      "🌊",
+      "Sonsuz Huzurun Kıyısı"
+    ],
+    [
+      "🌊",
+      "Uzak Huzurun Kıyısı"
+    ],
+    [
+      "🌊",
+      "Yakın Huzurun Kıyısı"
+    ],
+    [
+      "🛋️",
+      "Yıldız Tozu"
+    ],
+    [
+      "🌊",
+      "Zarif Huzurun Kıyısı"
+    ],
+    [
+      "🪨",
+      "Taşın Nabzı"
+    ],
+    [
+      "💧",
+      "Serin Akış"
+    ],
+    [
+      "🫧",
+      "Yumuşak Esinti"
+    ],
+    [
+      "🪵",
+      "Doğal Huzur"
+    ],
+    [
+      "✨",
+      "Yıldızlı Huzur"
+    ],
+    [
+      "🌹",
+      "Gül Kokusu"
+    ],
+    [
+      "🪵",
+      "Odun Çatırdısı"
+    ],
+    [
+      "🪵",
+      "Derin Doğal Huzur"
+    ],
+    [
+      "💫",
+      "Duyusal Akış"
+    ],
+    [
+      "🪵",
+      "Ferah Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Gizemli Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Görkemli Doğal Huzur"
+    ],
+    [
+      "🔮",
+      "İpek Esinti"
+    ],
+    [
+      "🪵",
+      "Kutlu Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Sakin Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Sonsuz Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Uzak Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Yakın Doğal Huzur"
+    ],
+    [
+      "🪵",
+      "Zarif Doğal Huzur"
+    ],
+    [
+      "🌸",
+      "Baharın Nefesi"
+    ],
+    [
+      "🏖️",
+      "Yazın Sıcaklığı"
+    ],
+    [
+      "🍂",
+      "Sonbahar Hüznü"
+    ],
+    [
+      "☀️",
+      "Güneşli Huzur"
+    ],
+    [
+      "🌿",
+      "Taze Esinti"
+    ],
+    [
+      "🌳",
+      "Doğal Denge"
+    ],
+    [
+      "🍃",
+      "Serin Rüzgar"
+    ],
+    [
+      "🍁",
+      "Sakin Doğa"
+    ],
+    [
+      "🍇",
+      "Bağbozumu Şenliği"
+    ],
+    [
+      "🌸",
+      "Badem Çiçeği"
+    ],
+    [
+      "🌵",
+      "Yayla Sertliği"
+    ],
+    [
+      "🌻",
+      "Ayçiçek Bakışı"
+    ],
+    [
+      "🍂",
+      "Altın Gün"
+    ],
+    [
+      "🌸",
+      "Bahar"
+    ],
+    [
+      "🌙",
+      "Bahar Esintisi"
+    ],
+    [
+      "🌱",
+      "Canlanan Toprak"
+    ],
+    [
+      "🌼",
+      "Çiçek Kokusu"
+    ],
+    [
+      "🍂",
+      "Derin Altın Gün"
+    ],
+    [
+      "🌸",
+      "Derin Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Derin Sonbahar Hüznü"
+    ],
+    [
+      "🌱",
+      "Derin Taze Toprak"
+    ],
+    [
+      "🌸",
+      "Ferah Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Ferah Sonbahar Hüznü"
+    ],
+    [
+      "🌸",
+      "Gizemli Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Gizemli Sonbahar Hüznü"
+    ],
+    [
+      "🌸",
+      "Görkemli Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Görkemli Sonbahar Hüznü"
+    ],
+    [
+      "🌼",
+      "Gün Dönümü"
+    ],
+    [
+      "🍁",
+      "Huzurlu Yaprak"
+    ],
+    [
+      "🍃",
+      "Ilık Rüzgar"
+    ],
+    [
+      "❄️",
+      "Kış"
+    ],
+    [
+      "🌄",
+      "Kış Güneşi"
+    ],
+    [
+      "🌸",
+      "Kutlu Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Kutlu Sonbahar Hüznü"
+    ],
+    [
+      "🌺",
+      "Mevsimsel Denge"
+    ],
+    [
+      "🍂",
+      "Saf Altın Gün"
+    ],
+    [
+      "🌱",
+      "Saf Taze Toprak"
+    ],
+    [
+      "🌿",
+      "Sakin Bahar"
+    ],
+    [
+      "🌸",
+      "Sakin Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Sakin Sonbahar Hüznü"
+    ],
+    [
+      "🌻",
+      "Serin Rüzgâr"
+    ],
+    [
+      "🍂",
+      "Sonbahar"
+    ],
+    [
+      "🍂",
+      "Sonsuz Altın Gün"
+    ],
+    [
+      "🌸",
+      "Sonsuz Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Sonsuz Sonbahar Hüznü"
+    ],
+    [
+      "🌱",
+      "Sonsuz Taze Toprak"
+    ],
+    [
+      "🌤️",
+      "Şafak Işığı"
+    ],
+    [
+      "🌱",
+      "Taze Toprak"
+    ],
+    [
+      "🌸",
+      "Uzak Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Uzak Sonbahar Hüznü"
+    ],
+    [
+      "🌸",
+      "Yakın Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Yakın Sonbahar Hüznü"
+    ],
+    [
+      "🌴",
+      "Yaz Akşamı"
+    ],
+    [
+      "⛈️",
+      "Yaz Yağmuru"
+    ],
+    [
+      "🌸",
+      "Zarif Baharın Nefesi"
+    ],
+    [
+      "🍂",
+      "Zarif Sonbahar Hüznü"
+    ],
+    [
+      "🌊",
+      "Dalga Hissi"
+    ],
+    [
+      "🏞️",
+      "Doğa Hissi"
+    ],
+    [
+      "🌿",
+      "Doğadan Gelen Sükunet"
+    ],
+    [
+      "🌳",
+      "Doğal"
+    ],
+    [
+      "〰️",
+      "Esinti Gibi"
+    ],
+    [
+      "🌇",
+      "Günbatımı"
+    ],
+    [
+      "🌥️",
+      "Huzurlu Bulut"
+    ],
+    [
+      "🪷",
+      "İç Akış"
+    ],
+    [
+      "🫙",
+      "İçsel Akış"
+    ],
+    [
+      "🌱",
+      "İlkbahar"
+    ],
+    [
+      "🍃",
+      "Serbest Rüzgar"
+    ],
+    [
+      "🌬️",
+      "Serin Esinti"
+    ],
+    [
+      "🌧️",
+      "Yağmurlu"
+    ],
+    [
+      "🌧️",
+      "Yağmurlu Akşam"
+    ],
+    [
+      "🏖️",
+      "Yaz"
+    ]
+  ],
+  "duyu": [
+    [
+      "💗",
+      "İçten Sıcaklık"
+    ],
+    [
+      "💬",
+      "İçli Dokunuş"
+    ],
+    [
+      "🌠",
+      "Dileğin Parıltısı"
+    ],
+    [
+      "🌠",
+      "Gizemli Dileğin Parıltısı"
+    ],
+    [
+      "🎸",
+      "Ritmin Sıcaklığı"
+    ],
+    [
+      "🎇",
+      "Kristal Parıltı"
+    ],
+    [
+      "🍷",
+      "Doygun Hava"
+    ],
+    [
+      "🎆",
+      "Göksel Parıltı"
+    ],
+    [
+      "🌟",
+      "Ahşap Sıcaklığı"
     ],
     [
       "💦",
       "Ferahlık Damlası"
+    ],
+    [
+      "🔥",
+      "Sıcak"
+    ],
+    [
+      "🧵",
+      "Sıcak Dokunun İzleri"
+    ],
+    [
+      "🪞",
+      "Işıltılı Yansıma"
+    ],
+    [
+      "🪶",
+      "Ruhun Tüyü"
+    ],
+    [
+      "💠",
+      "Kırılgan Parıltı"
+    ],
+    [
+      "🔥",
+      "Kor Ateşin Teması"
+    ],
+    [
+      "🎨",
+      "Renklerin Sırrı"
+    ],
+    [
+      "🧊",
+      "Soğuk Dokunuş"
+    ],
+    [
+      "🌟",
+      "Işıltı"
+    ],
+    [
+      "🫧",
+      "Hafiflik"
+    ],
+    [
+      "🪄",
+      "Masalsı Dokunuş"
+    ],
+    [
+      "🎨",
+      "Zarif Renk"
+    ],
+    [
+      "🖼️",
+      "Zarif Çerçeve"
+    ],
+    [
+      "💎",
+      "Saflık"
+    ],
+    [
+      "💍",
+      "Saf Parıltı"
+    ],
+    [
+      "🪩",
+      "Parlayan Doku"
+    ],
+    [
+      "🪺",
+      "Korunaklı His"
+    ],
+    [
+      "🧣",
+      "Sıcak Kumaş"
+    ],
+    [
+      "💠",
+      "Nazik Parıltı"
+    ],
+    [
+      "💫",
+      "Pürüzsüz Huzur"
+    ],
+    [
+      "🧴",
+      "Sıcak Nefes"
+    ],
+    [
+      "🩶",
+      "Hafif Serinlik"
+    ],
+    [
+      "💧",
+      "Damla Hissi"
+    ],
+    [
+      "🌫️",
+      "Sisli Serinlik"
+    ],
+    [
+      "🌾",
+      "Taneli Doku"
+    ],
+    [
+      "🫓",
+      "Sacın Sıcaklığı"
+    ],
+    [
+      "🫖",
+      "Çayın Buharı"
+    ],
+    [
+      "🧂",
+      "Tuz Ekmek"
+    ],
+    [
+      "🍯",
+      "Balın Huzuru"
+    ],
+    [
+      "🧵",
+      "Kilim Deseni"
+    ],
+    [
+      "🌟",
+      "Derin Ahşap Sıcaklığı"
+    ],
+    [
+      "🪶",
+      "Derin Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Derin Saf Parıltı"
+    ],
+    [
+      "🪶",
+      "Ferah Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Ferah Saf Parıltı"
+    ],
+    [
+      "🪶",
+      "Gizemli Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Gizemli Saf Parıltı"
+    ],
+    [
+      "🪶",
+      "Görkemli Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Görkemli Saf Parıltı"
+    ],
+    [
+      "🫧",
+      "Hafiflik Hissi"
+    ],
+    [
+      "🪵",
+      "Huzurlu Doku"
+    ],
+    [
+      "🌟",
+      "Işıltılı Doku"
+    ],
+    [
+      "🔮",
+      "Kadife Gece"
+    ],
+    [
+      "🎨",
+      "Keten Nefes"
+    ],
+    [
+      "🪶",
+      "Kutlu Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Kutlu Saf Parıltı"
+    ],
+    [
+      "🖼️",
+      "Mat Sükûnet"
+    ],
+    [
+      "💎",
+      "Parlak Duygu"
+    ],
+    [
+      "🖼️",
+      "Porselen Duruş"
+    ],
+    [
+      "🌟",
+      "Saf Ahşap Sıcaklığı"
+    ],
+    [
+      "💎",
+      "Saf Dokunuş"
+    ],
+    [
+      "🪶",
+      "Sakin Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Sakin Saf Parıltı"
+    ],
+    [
+      "💍",
+      "Saten İz"
+    ],
+    [
+      "🌟",
+      "Sonsuz Ahşap Sıcaklığı"
+    ],
+    [
+      "🪶",
+      "Sonsuz Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Sonsuz Saf Parıltı"
+    ],
+    [
+      "🔮",
+      "Tül Soluk"
+    ],
+    [
+      "🪶",
+      "Uzak Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Uzak Saf Parıltı"
+    ],
+    [
+      "🪶",
+      "Yakın Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Yakın Saf Parıltı"
+    ],
+    [
+      "🪶",
+      "Yumuşak Doku"
+    ],
+    [
+      "🪶",
+      "Zarif Nazik Dokunuş"
+    ],
+    [
+      "💎",
+      "Zarif Saf Parıltı"
+    ],
+    [
+      "🌤️",
+      "Parlak Gün"
+    ],
+    [
+      "🧊",
+      "Soğuk"
+    ],
+    [
+      "🌟",
+      "Işıltılı"
+    ],
+    [
+      "🍷",
+      "Derin Doygun"
+    ],
+    [
+      "🍷",
+      "Doygun"
+    ],
+    [
+      "🍷",
+      "Gizemli Doygun"
+    ],
+    [
+      "🫧",
+      "Hafif Köpük"
+    ],
+    [
+      "🫓",
+      "Loş Sıcaklık"
+    ],
+    [
+      "🫴",
+      "Nazik Dokunuş"
+    ],
+    [
+      "🌟",
+      "Parlak Anlar"
+    ],
+    [
+      "💖",
+      "Sıcak Duygular"
+    ],
+    [
+      "🍷",
+      "Sonsuz Doygun"
+    ],
+    [
+      "🍷",
+      "Zarif Doygun"
+    ]
+  ],
+  "hatira": [
+    [
+      "🤎",
+      "Sıcak Hatıra"
+    ],
+    [
+      "💚",
+      "Doğanın Kalbi"
+    ],
+    [
+      "📸",
+      "Siyah Beyaz Anılar"
+    ],
+    [
+      "🔥",
+      "Yanan Hatıralar"
+    ],
+    [
+      "🪙",
+      "Hatıra Lirası"
+    ],
+    [
+      "🪆",
+      "Sandığın Sırları"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Kadim Miras"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Tarihin İzinde"
+    ],
+    [
+      "🕰️",
+      "Zamanın Tanığı"
+    ],
+    [
+      "📻",
+      "Nostalji"
+    ],
+    [
+      "🌲",
+      "Ormanın Andı"
+    ],
+    [
+      "🌳",
+      "Ormanın Derinliği"
+    ],
+    [
+      "🧊",
+      "Donmuş Hatıra"
+    ],
+    [
+      "🥣",
+      "Çorbanın Buharı"
+    ],
+    [
+      "🥛",
+      "Ayranın Serini"
+    ],
+    [
+      "🌅",
+      "Anı"
+    ],
+    [
+      "🥛",
+      "Derin Ayranın Serini"
+    ],
+    [
+      "🥣",
+      "Gizemli Çorbanın Buharı"
+    ],
+    [
+      "🧊",
+      "Kadim Donmuş Hatıra"
+    ],
+    [
+      "🌅",
+      "Gizemli Anı"
+    ],
+    [
+      "🌾",
+      "Hasat Zamanı"
+    ],
+    [
+      "🌼",
+      "Anıların Baharı"
+    ],
+    [
+      "🌸",
+      "Çiçek Zamanı"
+    ],
+    [
+      "🍂",
+      "Dökülen Anılar"
+    ],
+    [
+      "📜",
+      "Anı Dolu"
+    ],
+    [
+      "🌾",
+      "Doğanın Nefesi"
+    ],
+    [
+      "📖",
+      "Hatıra"
+    ],
+    [
+      "🎑",
+      "Kamp Anı"
+    ],
+    [
+      "🌅",
+      "Nostaljik"
+    ],
+    [
+      "🌧️",
+      "Yağmurlu Ormanın Gizemi"
+    ],
+    [
+      "📖",
+      "Derin Hatıra"
+    ],
+    [
+      "📖",
+      "Gizemli Hatıra"
+    ],
+    [
+      "📖",
+      "Huzurlu Hatıra"
+    ]
+  ],
+  "mekan": [
+    [
+      "💟",
+      "Nazlı Gölge"
+    ],
+    [
+      "🌙",
+      "Gece Karası"
+    ],
+    [
+      "🛑",
+      "Son Durak"
+    ],
+    [
+      "🕌",
+      "Minare Gölgesi"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Al Bayrağın Gölgesi"
+    ],
+    [
+      "🎶",
+      "Gecenin Sözleri"
+    ],
+    [
+      "🎧",
+      "Gece Rüyası"
+    ],
+    [
+      "🎸",
+      "Gecenin Müziği"
+    ],
+    [
+      "🌙",
+      "Geceyle Sohbet"
+    ],
+    [
+      "🌜",
+      "Yumuşak Gece"
+    ],
+    [
+      "🌪️",
+      "Fırtınalı Ruh"
+    ],
+    [
+      "🛋️",
+      "Rahat Atmosfer"
+    ],
+    [
+      "🪐",
+      "Uzamsal Denge"
+    ],
+    [
+      "💫",
+      "Büyülü Alan"
+    ],
+    [
+      "🌁",
+      "Sisli Köprü"
+    ],
+    [
+      "🌘",
+      "Azalan Gece"
+    ],
+    [
+      "🌙",
+      "Gece Nefesi"
+    ],
+    [
+      "🌇",
+      "Akşam Alacası"
+    ],
+    [
+      "🌙",
+      "Ayın Gölgesi"
+    ],
+    [
+      "🏕️",
+      "Çiseli Hava"
+    ],
+    [
+      "🌙",
+      "Derin Geceyle Sohbet"
+    ],
+    [
+      "🌙",
+      "Ferah Geceyle Sohbet"
     ],
     [
       "⛈️",
@@ -2443,128 +3763,16 @@ const RAW_DATA = {
       "Gizemli Geceyle Sohbet"
     ],
     [
-      "🌊",
-      "Gizemli Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Gizemli Sessizliğin Evreni"
-    ],
-    [
       "🌙",
       "Görkemli Geceyle Sohbet"
-    ],
-    [
-      "🌊",
-      "Görkemli Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Görkemli Sessizliğin Evreni"
-    ],
-    [
-      "🫧",
-      "Hafif Rüzgar"
-    ],
-    [
-      "🌙",
-      "Hilalin Gölgesi"
-    ],
-    [
-      "🌞",
-      "Ilık Güneş"
-    ],
-    [
-      "🌠",
-      "Işıklı Gökyüzü"
-    ],
-    [
-      "💡",
-      "İlhamın Işığı"
-    ],
-    [
-      "🌾",
-      "Kırlangıç Tınısı"
-    ],
-    [
-      "👣",
-      "Kıyı Esintisi"
-    ],
-    [
-      "🏝️",
-      "Kıyı Sükuneti"
-    ],
-    [
-      "🌬️",
-      "Kozmik Sessizlik"
     ],
     [
       "🌙",
       "Kutlu Geceyle Sohbet"
     ],
     [
-      "🌊",
-      "Kutlu Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Kutlu Sessizliğin Evreni"
-    ],
-    [
-      "🕯️",
-      "Loş Sessizlik"
-    ],
-    [
-      "🌠",
-      "Loş Ufuk"
-    ],
-    [
-      "🌳",
-      "Ormanın Derinliği"
-    ],
-    [
-      "🎐",
-      "Rüzgar Gibi"
-    ],
-    [
-      "🌛",
-      "Rüzgârın Sesi"
-    ],
-    [
-      "🌿",
-      "Rüzgârla Fısıltı"
-    ],
-    [
-      "🌇",
-      "Saf Akşam Sessizliği"
-    ],
-    [
-      "🌾",
-      "Saf Toprağın Nefesi"
-    ],
-    [
       "🌙",
       "Sakin Geceyle Sohbet"
-    ],
-    [
-      "🌊",
-      "Sakin Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Sakin Sessizliğin Evreni"
-    ],
-    [
-      "🪐",
-      "Sessiz Rıhtım"
-    ],
-    [
-      "🔥",
-      "Sıcak"
-    ],
-    [
-      "🏮",
-      "Sıcak Işık"
     ],
     [
       "🌫️",
@@ -2575,32 +3783,8 @@ const RAW_DATA = {
       "Sisli Şehir"
     ],
     [
-      "🌇",
-      "Sonsuz Akşam Sessizliği"
-    ],
-    [
-      "🏜️",
-      "Sonsuz Çöl"
-    ],
-    [
       "🌙",
       "Sonsuz Geceyle Sohbet"
-    ],
-    [
-      "🌊",
-      "Sonsuz Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Sonsuz Sessizliğin Evreni"
-    ],
-    [
-      "🌊",
-      "Sonsuz Sessizlik"
-    ],
-    [
-      "🌾",
-      "Sonsuz Toprağın Nefesi"
     ],
     [
       "🏙️",
@@ -2611,664 +3795,36 @@ const RAW_DATA = {
       "Şehirli"
     ],
     [
-      "🌾",
-      "Toprağın Nefesi"
-    ],
-    [
-      "🔭",
-      "Ufuk"
-    ],
-    [
       "🌙",
       "Uzak Geceyle Sohbet"
-    ],
-    [
-      "🌊",
-      "Uzak Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Uzak Sessizliğin Evreni"
-    ],
-    [
-      "🇹🇷",
-      "Vatan Sevdası"
     ],
     [
       "🌙",
       "Yakın Geceyle Sohbet"
     ],
     [
-      "🌊",
-      "Yakın Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Yakın Sessizliğin Evreni"
-    ],
-    [
-      "🛋️",
-      "Yıldız Tozu"
-    ],
-    [
-      "🚗",
-      "Yola Düşen Hayal"
-    ],
-    [
-      "🚗",
-      "Yolculuk"
-    ],
-    [
       "🌙",
       "Zarif Geceyle Sohbet"
-    ],
-    [
-      "🌊",
-      "Zarif Huzurun Kıyısı"
-    ],
-    [
-      "🌌",
-      "Zarif Sessizliğin Evreni"
-    ]
-  ],
-  "doku": [
-    [
-      "🧵",
-      "Sıcak Dokunun İzleri"
-    ],
-    [
-      "🪹",
-      "Derin Sükûnet"
-    ],
-    [
-      "🦅",
-      "Özgürlüğün Kanatları"
-    ],
-    [
-      "🪞",
-      "Işıltılı Yansıma"
-    ],
-    [
-      "🪶",
-      "Ruhun Tüyü"
-    ],
-    [
-      "🌫️",
-      "Buharın Sessizliği"
-    ],
-    [
-      "💠",
-      "Kırılgan Parıltı"
-    ],
-    [
-      "💎",
-      "Karanlık İçindeki Işık"
-    ],
-    [
-      "🧊",
-      "Donmuş Hatıra"
-    ],
-    [
-      "🔥",
-      "Kor Ateşin Teması"
-    ],
-    [
-      "🪨",
-      "Taşın Nabzı"
-    ],
-    [
-      "💧",
-      "Serin Akış"
-    ],
-    [
-      "🫧",
-      "Yumuşak Esinti"
-    ],
-    [
-      "🎨",
-      "Renklerin Sırrı"
-    ],
-    [
-      "🪵",
-      "Doğal Huzur"
-    ],
-    [
-      "🧊",
-      "Soğuk Dokunuş"
-    ],
-    [
-      "🌟",
-      "Işıltı"
-    ],
-    [
-      "🫧",
-      "Hafiflik"
-    ],
-    [
-      "🪄",
-      "Masalsı Dokunuş"
     ],
     [
       "🔮",
       "Büyülü"
     ],
     [
-      "🎨",
-      "Zarif Renk"
-    ],
-    [
-      "🖼️",
-      "Zarif Çerçeve"
-    ],
-    [
-      "💎",
-      "Saflık"
-    ],
-    [
-      "💍",
-      "Saf Parıltı"
-    ],
-    [
-      "🪶",
-      "Nazik His"
-    ],
-    [
-      "🪩",
-      "Parlayan Doku"
-    ],
-    [
-      "🪺",
-      "Korunaklı His"
-    ],
-    [
-      "🧣",
-      "Sıcak Kumaş"
-    ],
-    [
-      "🪞",
-      "İnce Sızı"
-    ],
-    [
-      "💠",
-      "Nazik Parıltı"
-    ],
-    [
-      "💫",
-      "Pürüzsüz Huzur"
-    ],
-    [
-      "🪷",
-      "Sessiz Dinginlik"
-    ],
-    [
-      "💭",
-      "Yumuşak Hayal"
-    ],
-    [
-      "🧴",
-      "Sıcak Nefes"
-    ],
-    [
-      "🩶",
-      "Hafif Serinlik"
-    ],
-    [
-      "🪞",
-      "Ruh Aynası"
-    ],
-    [
-      "🪩",
-      "Parıltılı Düş"
-    ],
-    [
-      "🪷",
-      "Sükunet Çiçeği"
-    ],
-    [
-      "✨",
-      "Yıldızlı Huzur"
-    ],
-    [
-      "💧",
-      "Damla Hissi"
-    ],
-    [
-      "🌫️",
-      "Sisli Serinlik"
-    ],
-    [
-      "🌾",
-      "Taneli Doku"
-    ],
-    [
-      "🫓",
-      "Sacın Sıcaklığı"
-    ],
-    [
-      "🫖",
-      "Çayın Buharı"
-    ],
-    [
-      "🥣",
-      "Çorbanın Buharı"
-    ],
-    [
-      "🥛",
-      "Ayranın Serini"
-    ],
-    [
-      "🧂",
-      "Tuz Ekmek"
-    ],
-    [
-      "🍯",
-      "Balın Huzuru"
-    ],
-    [
-      "🧵",
-      "Kilim Deseni"
-    ],
-    [
-      "🌹",
-      "Gül Kokusu"
-    ],
-    [
-      "🪵",
-      "Odun Çatırdısı"
-    ],
-    [
-      "🎼",
-      "Ahenkli Düş"
-    ],
-    [
-      "🌅",
-      "Anı"
-    ],
-    [
-      "🌾",
-      "Anların Sessizliği"
-    ],
-    [
-      "🍉",
-      "Azim"
-    ],
-    [
-      "⚡",
-      "Canlı Enerji"
-    ],
-    [
-      "⚡",
-      "Canlı Enerjik"
-    ],
-    [
-      "🌟",
-      "Derin Ahşap Sıcaklığı"
-    ],
-    [
-      "🥛",
-      "Derin Ayranın Serini"
-    ],
-    [
-      "🪵",
-      "Derin Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Derin Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Derin Saf Parıltı"
-    ],
-    [
-      "🤲",
-      "Derin Umutlu"
-    ],
-    [
-      "💫",
-      "Duyusal Akış"
-    ],
-    [
-      "🪵",
-      "Ferah Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Ferah Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Ferah Saf Parıltı"
-    ],
-    [
-      "🥣",
-      "Gizemli Çorbanın Buharı"
-    ],
-    [
-      "🪵",
-      "Gizemli Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Gizemli Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Gizemli Saf Parıltı"
-    ],
-    [
-      "🪵",
-      "Görkemli Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Görkemli Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Görkemli Saf Parıltı"
-    ],
-    [
-      "🧿",
-      "Göz Değmesin"
-    ],
-    [
       "🪄",
       "Hafif Büyü"
-    ],
-    [
-      "🫧",
-      "Hafiflik Hissi"
-    ],
-    [
-      "📺",
-      "Huzurlu Anlar"
-    ],
-    [
-      "🪵",
-      "Huzurlu Doku"
-    ],
-    [
-      "🌧️",
-      "Hüzün"
-    ],
-    [
-      "🌟",
-      "Işıltılı Doku"
     ],
     [
       "💫",
       "Işıltılı Hava"
     ],
     [
-      "🔮",
-      "İpek Esinti"
-    ],
-    [
-      "🔮",
-      "Kadife Gece"
-    ],
-    [
-      "🧊",
-      "Kadim Donmuş Hatıra"
-    ],
-    [
-      "🔔",
-      "Kalbimin Zili"
-    ],
-    [
-      "🎨",
-      "Keten Nefes"
-    ],
-    [
-      "🪵",
-      "Kutlu Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Kutlu Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Kutlu Saf Parıltı"
-    ],
-    [
-      "🖼️",
-      "Mat Sükûnet"
-    ],
-    [
-      "🌊",
-      "Melankoli"
-    ],
-    [
-      "☀️",
-      "Neşeli Anlar"
-    ],
-    [
-      "💎",
-      "Parlak Duygu"
-    ],
-    [
-      "💎",
-      "Parlayan Huzur"
-    ],
-    [
-      "🖼️",
-      "Porselen Duruş"
-    ],
-    [
-      "🛋️",
-      "Rahat"
-    ],
-    [
-      "🌺",
-      "Romantik"
-    ],
-    [
-      "📌",
-      "Sabit Aşk"
-    ],
-    [
-      "🌟",
-      "Saf Ahşap Sıcaklığı"
-    ],
-    [
-      "💎",
-      "Saf Dokunuş"
-    ],
-    [
-      "🤲",
-      "Saf Umutlu"
-    ],
-    [
-      "🍁",
-      "Sakin"
-    ],
-    [
-      "🪵",
-      "Sakin Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Sakin Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Sakin Saf Parıltı"
-    ],
-    [
-      "💍",
-      "Saten İz"
-    ],
-    [
-      "🪶",
-      "Sessiz Sükunet"
-    ],
-    [
-      "🌟",
-      "Sonsuz Ahşap Sıcaklığı"
-    ],
-    [
-      "🪵",
-      "Sonsuz Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Sonsuz Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Sonsuz Saf Parıltı"
-    ],
-    [
-      "🤲",
-      "Sonsuz Umutlu"
-    ],
-    [
-      "💫",
-      "Sözsüz Anlam"
-    ],
-    [
       "🫧",
       "Şeffaf Hava"
     ],
     [
-      "🌾",
-      "Toprağın Şarkısı"
-    ],
-    [
-      "🔮",
-      "Tül Soluk"
-    ],
-    [
-      "💤",
-      "Uykulu"
-    ],
-    [
-      "🛰️",
-      "Uzak"
-    ],
-    [
-      "🪵",
-      "Uzak Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Uzak Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Uzak Saf Parıltı"
-    ],
-    [
-      "🪵",
-      "Yakın Doğal Huzur"
-    ],
-    [
-      "🪶",
-      "Yakın Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Yakın Saf Parıltı"
-    ],
-    [
-      "🪶",
-      "Yumuşak Doku"
-    ],
-    [
-      "🪵",
-      "Zarif Doğal Huzur"
-    ],
-    [
-      "💎",
-      "Zarif His"
-    ],
-    [
-      "🪶",
-      "Zarif Nazik Dokunuş"
-    ],
-    [
-      "💎",
-      "Zarif Saf Parıltı"
-    ],
-    [
-      "🌅",
-      "Gizemli Anı"
-    ]
-  ],
-  "mevsim": [
-    [
-      "🌸",
-      "Baharın Nefesi"
-    ],
-    [
-      "🌱",
-      "Tazelenen Hayat"
-    ],
-    [
-      "🏖️",
-      "Yazın Sıcaklığı"
-    ],
-    [
-      "❄️",
-      "Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Sonbahar Hüznü"
-    ],
-    [
-      "🌅",
-      "Yeni Işığa Uyanış"
-    ],
-    [
-      "🌇",
-      "Günbatımının Solgunluğu"
-    ],
-    [
-      "🌄",
-      "Yeni Başlangıç"
-    ],
-    [
-      "☀️",
-      "Güneşli Huzur"
-    ],
-    [
       "🌤️",
       "Sabahın Umudu"
-    ],
-    [
-      "🌻",
-      "Pozitif Gün"
-    ],
-    [
-      "🌾",
-      "Hasat Zamanı"
-    ],
-    [
-      "🌿",
-      "Taze Esinti"
-    ],
-    [
-      "🌳",
-      "Doğal Denge"
-    ],
-    [
-      "🌺",
-      "Romantik Bahar"
-    ],
-    [
-      "🍃",
-      "Serin Rüzgar"
-    ],
-    [
-      "🌞",
-      "Neşeli Sabah"
-    ],
-    [
-      "🍁",
-      "Sakin Doğa"
     ],
     [
       "🌄",
@@ -3283,454 +3839,20 @@ const RAW_DATA = {
       "Nefes Alan Dünya"
     ],
     [
-      "🍀",
-      "Şanslı An"
-    ],
-    [
-      "🌤️",
-      "Aydınlık Zaman"
-    ],
-    [
-      "🍇",
-      "Bağbozumu Şenliği"
-    ],
-    [
-      "🌸",
-      "Badem Çiçeği"
-    ],
-    [
-      "🌵",
-      "Yayla Sertliği"
-    ],
-    [
-      "🌿",
-      "Otların Duası"
-    ],
-    [
-      "🌾",
-      "Arpa Türküsü"
-    ],
-    [
-      "🌻",
-      "Ayçiçek Bakışı"
-    ],
-    [
-      "🍂",
-      "Sonbahar Sılaya"
-    ],
-    [
       "🌳",
       "Çınarın Gölgesi"
-    ],
-    [
-      "🌾",
-      "Bozkır Nefesi"
-    ],
-    [
-      "🌼",
-      "Anıların Baharı"
-    ],
-    [
-      "🌻",
-      "Açan Gülüş"
-    ],
-    [
-      "🍂",
-      "Altın Gün"
-    ],
-    [
-      "🌸",
-      "Bahar"
-    ],
-    [
-      "🌙",
-      "Bahar Esintisi"
-    ],
-    [
-      "🌱",
-      "Canlanan Toprak"
-    ],
-    [
-      "🌼",
-      "Çiçek Kokusu"
-    ],
-    [
-      "🌸",
-      "Çiçek Zamanı"
-    ],
-    [
-      "🏔️",
-      "Dağların Sesi"
-    ],
-    [
-      "🍂",
-      "Derin Altın Gün"
-    ],
-    [
-      "🌸",
-      "Derin Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Derin Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Derin Sonbahar Hüznü"
-    ],
-    [
-      "🌱",
-      "Derin Taze Toprak"
-    ],
-    [
-      "🍂",
-      "Dökülen Anılar"
-    ],
-    [
-      "🌸",
-      "Ferah Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Ferah Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Ferah Sonbahar Hüznü"
-    ],
-    [
-      "🌱",
-      "Filizlenen Umut"
-    ],
-    [
-      "🌸",
-      "Gizemli Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Gizemli Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Gizemli Sonbahar Hüznü"
-    ],
-    [
-      "🌸",
-      "Görkemli Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Görkemli Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Görkemli Sonbahar Hüznü"
-    ],
-    [
-      "🌞",
-      "Gülümseyen Gökyüzü"
-    ],
-    [
-      "🌼",
-      "Gün Dönümü"
-    ],
-    [
-      "☀️",
-      "Güneşin Sesi"
-    ],
-    [
-      "🍁",
-      "Huzurlu Yaprak"
-    ],
-    [
-      "🍃",
-      "Ilık Rüzgar"
-    ],
-    [
-      "🌄",
-      "İlk Işık"
-    ],
-    [
-      "❄️",
-      "Kış"
-    ],
-    [
-      "🌄",
-      "Kış Güneşi"
-    ],
-    [
-      "🌸",
-      "Kutlu Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Kutlu Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Kutlu Sonbahar Hüznü"
-    ],
-    [
-      "🌺",
-      "Mevsimsel Denge"
-    ],
-    [
-      "🌤️",
-      "Parlak Gün"
-    ],
-    [
-      "🍃",
-      "Rüzgarın Dansı"
-    ],
-    [
-      "🍂",
-      "Saf Altın Gün"
-    ],
-    [
-      "🌱",
-      "Saf Taze Toprak"
-    ],
-    [
-      "🌿",
-      "Sakin Bahar"
-    ],
-    [
-      "🌸",
-      "Sakin Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Sakin Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Sakin Sonbahar Hüznü"
-    ],
-    [
-      "🌻",
-      "Serin Rüzgâr"
-    ],
-    [
-      "🌅",
-      "Sessiz Gün Doğumu"
-    ],
-    [
-      "🍂",
-      "Sessiz Hüzün"
-    ],
-    [
-      "🧊",
-      "Soğuk"
-    ],
-    [
-      "🍂",
-      "Sonbahar"
-    ],
-    [
-      "🍂",
-      "Sonsuz Altın Gün"
-    ],
-    [
-      "🌸",
-      "Sonsuz Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Sonsuz Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Sonsuz Sonbahar Hüznü"
-    ],
-    [
-      "🌱",
-      "Sonsuz Taze Toprak"
-    ],
-    [
-      "🌤️",
-      "Şafak Işığı"
-    ],
-    [
-      "🌄",
-      "Şafakta Umut"
-    ],
-    [
-      "🌱",
-      "Taze Toprak"
-    ],
-    [
-      "🌸",
-      "Uzak Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Uzak Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Uzak Sonbahar Hüznü"
-    ],
-    [
-      "🌸",
-      "Yakın Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Yakın Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Yakın Sonbahar Hüznü"
-    ],
-    [
-      "🌴",
-      "Yaz Akşamı"
-    ],
-    [
-      "⛈️",
-      "Yaz Yağmuru"
-    ],
-    [
-      "🌸",
-      "Zarif Baharın Nefesi"
-    ],
-    [
-      "❄️",
-      "Zarif Kışın Sessizliği"
-    ],
-    [
-      "🍂",
-      "Zarif Sonbahar Hüznü"
-    ]
-  ],
-  "genel": [
-    [
-      "🌟",
-      "Işıltılı"
     ],
     [
       "💫",
       "Büyülü Hisler"
     ],
     [
-      "🪨",
-      "Ağır Sessizlik"
-    ],
-    [
-      "📜",
-      "Anı Dolu"
-    ],
-    [
       "👑",
       "Asil Hava"
     ],
     [
-      "🌤️",
-      "Aydınlık"
-    ],
-    [
-      "🎧",
-      "Birlikte Sessizlik"
-    ],
-    [
-      "🌊",
-      "Dalga Hissi"
-    ],
-    [
-      "🕺",
-      "Dans Et"
-    ],
-    [
-      "⏳",
-      "Değeri An"
-    ],
-    [
-      "🌌",
-      "Derin"
-    ],
-    [
-      "🍷",
-      "Derin Doygun"
-    ],
-    [
-      "🎧",
-      "Derin Huzur"
-    ],
-    [
       "🪼",
       "Derin Mavi"
-    ],
-    [
-      "🌋",
-      "Derin Uyku"
-    ],
-    [
-      "🎨",
-      "Dinginlik"
-    ],
-    [
-      "🌓",
-      "Dingin Aşk"
-    ],
-    [
-      "🏞️",
-      "Doğa Hissi"
-    ],
-    [
-      "🌿",
-      "Doğadan Gelen Sükunet"
-    ],
-    [
-      "🌳",
-      "Doğal"
-    ],
-    [
-      "🌾",
-      "Doğanın Nefesi"
-    ],
-    [
-      "🍷",
-      "Doygun"
-    ],
-    [
-      "🎭",
-      "Dramatik"
-    ],
-    [
-      "🩶",
-      "Duygusal Çöküş"
-    ],
-    [
-      "🫀",
-      "Duygusal Derinlik"
-    ],
-    [
-      "🧠",
-      "Düş"
-    ],
-    [
-      "🌠",
-      "Düşlerin Umudu"
-    ],
-    [
-      "🚀",
-      "Enerjik Başlangıç"
-    ],
-    [
-      "🫠",
-      "Erir Gibi"
-    ],
-    [
-      "〰️",
-      "Esinti Gibi"
-    ],
-    [
-      "🌬️",
-      "Ferah"
-    ],
-    [
-      "🌤️",
-      "Ferahlık"
     ],
     [
       "🌃",
@@ -3741,180 +3863,8 @@ const RAW_DATA = {
       "Gizemli"
     ],
     [
-      "🍷",
-      "Gizemli Doygun"
-    ],
-    [
-      "🌸",
-      "Gönül Çiçeği"
-    ],
-    [
-      "💪",
-      "Güçlü His"
-    ],
-    [
-      "🌇",
-      "Günbatımı"
-    ],
-    [
-      "🫧",
-      "Hafif"
-    ],
-    [
-      "🌘",
-      "Hafif Kararı"
-    ],
-    [
-      "🫧",
-      "Hafif Köpük"
-    ],
-    [
-      "🧷",
-      "Hasret"
-    ],
-    [
-      "🪶",
-      "Hassasiyet"
-    ],
-    [
-      "📖",
-      "Hatıra"
-    ],
-    [
-      "🪄",
-      "Hayal"
-    ],
-    [
-      "📝",
-      "Hayal Et"
-    ],
-    [
-      "🎆",
-      "Heyecanlı"
-    ],
-    [
-      "🌊",
-      "Huzurlu"
-    ],
-    [
-      "🌥️",
-      "Huzurlu Bulut"
-    ],
-    [
-      "💚",
-      "Huzurlu Kalp"
-    ],
-    [
-      "🌠",
-      "Işıltılı Duygular"
-    ],
-    [
-      "🪄",
-      "Işıltılı Melodi"
-    ],
-    [
-      "🪷",
-      "İç Akış"
-    ],
-    [
-      "💬",
-      "İçli"
-    ],
-    [
-      "🫙",
-      "İçsel Akış"
-    ],
-    [
-      "💡",
-      "İlham Veren"
-    ],
-    [
-      "🩵",
-      "İlk Aşk"
-    ],
-    [
-      "🌱",
-      "İlkbahar"
-    ],
-    [
-      "🌌",
-      "Kalbin Ufku"
-    ],
-    [
-      "🎧",
-      "Kalp Atışı (müzik)"
-    ],
-    [
-      "🎵",
-      "Kalpten Melodi"
-    ],
-    [
-      "🎑",
-      "Kamp Anı"
-    ],
-    [
-      "🍉",
-      "Cesur"
-    ],
-    [
-      "🎧",
-      "Keyifli Dinlemeler"
-    ],
-    [
-      "🫓",
-      "Loş Sıcaklık"
-    ],
-    [
       "🪄",
       "Masalsı"
-    ],
-    [
-      "🍂",
-      "Melankolik"
-    ],
-    [
-      "🫴",
-      "Nazik Dokunuş"
-    ],
-    [
-      "🧴",
-      "Nefes"
-    ],
-    [
-      "🌸",
-      "Nezaketli"
-    ],
-    [
-      "🌅",
-      "Nostaljik"
-    ],
-    [
-      "🕊️",
-      "Özgür"
-    ],
-    [
-      "🌟",
-      "Parlak Anlar"
-    ],
-    [
-      "✨",
-      "Parlayan Melodi"
-    ],
-    [
-      "🎹",
-      "Piyanonun Sesi"
-    ],
-    [
-      "🌻",
-      "Pozitif"
-    ],
-    [
-      "🌊",
-      "Rayların Sesi"
-    ],
-    [
-      "🪘",
-      "Ritim Ve Kalp"
     ],
     [
       "🌅",
@@ -3929,130 +3879,196 @@ const RAW_DATA = {
       "Sabahın Işığı"
     ],
     [
-      "🎬",
-      "Sahnede Duygu"
-    ],
-    [
-      "🧘",
-      "Sakinleştirici"
-    ],
-    [
-      "🍃",
-      "Serbest Rüzgar"
-    ],
-    [
-      "🌬️",
-      "Serin Esinti"
-    ],
-    [
-      "🏜️",
-      "Serin Ufuk"
-    ],
-    [
-      "🪫",
-      "Sessiz Özlem"
-    ],
-    [
-      "⛰️",
-      "Sessiz Zirve"
-    ],
-    [
-      "💖",
-      "Sıcak Duygular"
-    ],
-    [
-      "🍷",
-      "Sonsuz Doygun"
-    ],
-    [
-      "🧣",
-      "Şefkat"
-    ],
-    [
-      "🪙",
-      "Telin Tınısı"
-    ],
-    [
-      "🌠",
-      "Umut"
-    ],
-    [
-      "📡",
-      "Uzak Yankı"
-    ],
-    [
-      "🌫️",
-      "Uzaklık"
-    ],
-    [
       "🪐",
       "Uzamsal"
     ],
     [
-      "🌧️",
-      "Yağmurlu"
+      "🌿",
+      "Huzurlu Akşam"
+    ]
+  ],
+  "gucluk": [
+    [
+      "💪",
+      "Kuvvetli Ruh"
+    ],
+    [
+      "🎇",
+      "Bağımsızlık Ateşi"
+    ],
+    [
+      "🌙",
+      "Gece Nöbeti"
+    ],
+    [
+      "⚓",
+      "Sahilde Nöbet"
+    ],
+    [
+      "🛡️",
+      "Yüreğin Zırhı"
+    ],
+    [
+      "⚔️",
+      "Cesaretin Sesi"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Derin Uğurla Yürüyüş"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Göklerdeki Hürriyet"
+    ],
+    [
+      "🦅",
+      "Hürriyet Kanatları"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Nöbet Başında"
+    ],
+    [
+      "🛡️",
+      "Nöbet Vakti"
+    ],
+    [
+      "🕊️",
+      "Özgürlüğün Kalbi"
+    ],
+    [
+      "🪁",
+      "Özgürlük"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Saf Uğurla Yürüyüş"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Sonsuz Uğurla Yürüyüş"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Uğurla Yürüyüş"
+    ],
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Unutulmaz Kahramanlar"
+    ],
+    [
+      "🏹",
+      "Zafere İnanç"
     ],
     [
       "🌧️",
-      "Yağmurlu Akşam"
+      "Yağmurla Yemin"
     ],
     [
-      "🏖️",
-      "Yaz"
+      "🦅",
+      "Özgürlüğün Kanatları"
+    ],
+    [
+      "🍉",
+      "Azim"
+    ],
+    [
+      "💪",
+      "Güçlü His"
+    ],
+    [
+      "🍉",
+      "Cesur"
+    ],
+    [
+      "🕊️",
+      "Özgür"
+    ]
+  ],
+  "duygu": [
+    [
+      "🩶",
+      "Derin His"
+    ],
+    [
+      "🤍",
+      "Saf Duygu"
+    ],
+    [
+      "🌼",
+      "Masumiyet"
+    ],
+    [
+      "🌺",
+      "Ruhun Rengi"
+    ],
+    [
+      "💙",
+      "Derin Duygu"
+    ],
+    [
+      "💞",
+      "İçten His"
+    ],
+    [
+      "💎",
+      "Saf Duygular"
+    ],
+    [
+      "🎵",
+      "Duygulu"
+    ],
+    [
+      "🌫️",
+      "Belirsiz Duygu"
+    ],
+    [
+      "🪶",
+      "Nazik His"
+    ],
+    [
+      "🪞",
+      "Ruh Aynası"
+    ],
+    [
+      "💫",
+      "Sözsüz Anlam"
+    ],
+    [
+      "💎",
+      "Zarif His"
+    ],
+    [
+      "⏳",
+      "Değeri An"
+    ],
+    [
+      "🌌",
+      "Derin"
+    ],
+    [
+      "🫀",
+      "Duygusal Derinlik"
+    ],
+    [
+      "🫧",
+      "Hafif"
+    ],
+    [
+      "🌘",
+      "Hafif Kararı"
+    ],
+    [
+      "🪶",
+      "Hassasiyet"
     ],
     [
       "🌋",
       "Yoğun"
     ],
     [
-      "🧭",
-      "Yol Bulan Kalp"
-    ],
-    [
-      "🪫",
-      "Yorgun Kalp"
-    ],
-    [
-      "🪿",
-      "Yumuşak Kanat"
-    ],
-    [
       "🎨",
       "Zarif"
-    ],
-    [
-      "🍷",
-      "Zarif Doygun"
-    ],
-    [
-      "🥀",
-      "Romantik Hasret"
-    ],
-    [
-      "🌧️",
-      "Yağmurlu Ormanın Gizemi"
-    ],
-    [
-      "📖",
-      "Derin Hatıra"
-    ],
-    [
-      "📖",
-      "Gizemli Hatıra"
-    ],
-    [
-      "📖",
-      "Huzurlu Hatıra"
-    ],
-    [
-      "📖",
-      "Romantik Hatıra"
-    ]
-  ],
-  "ambiyans": [
-    [
-      "🌿",
-      "Huzurlu Akşam"
     ]
   ]
 };
