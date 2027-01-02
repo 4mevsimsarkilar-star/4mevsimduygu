@@ -848,6 +848,11 @@ let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videolar�
 function saveSoulState(){
   try{ localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState)); }catch(_){}
 }
+
+// AI öneri/metin kutusu her yeni sayfa açılışında boş başlasın.
+// Açıklamaya daha önce eklenmiş metinler (applied) korunur.
+soulState.drafts={};
+saveSoulState();
 function saveSoulDraft(type=soulActiveType){
   const field=$("#soulText");
   if(!field) return;
