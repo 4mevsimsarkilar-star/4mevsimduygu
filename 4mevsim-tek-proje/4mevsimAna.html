@@ -642,7 +642,7 @@ const DESC_TAGS=[
   "#Uyku","#Odaklanma","#NostaljikRadyoŞarkıları","#DoğaSesleri","#Şiir","#VatanŞarkıları","#Soundtrack","#Sözler","#Şarkı","#TasavvufMüziği",
   "#Shorts","#Arabesk","#TelevizyonOdasıŞarkıları","#Televizyon","#DamarŞarkılar","#DikeyVideolar","#Radyo","#Öykü","#Hikaye","#SesliÖyküler",
   "#Kitaplık","#Türkiye","#AskeriMüzik","#THM","#TSM","#Türkü","#TürkHalkMüziği","#TürkSanatMüziği","#TürkFolkMüziği","#RelaxingMusic",
-  "#Nostalji","#DuygusalŞarkılar","#TürkçeŞarkılar","#UnutulmayanŞarkılar","#AşkaÖzlem","#MüzikKeyfi","#CanlıPerformanslar",
+  "#RuhumuDinlendirenŞarkılar","#CanlıPerformanslar","#TürkçeŞarkılar","#Nostalji","#UnutulmayanŞarkılar","#AşkaÖzlem","#MüzikKeyfi","#KalbeDokunanŞarkılar","#DuygusalŞarkılar","#Pop","#yerlişarkılar","#yabancışarkılar",
   "#ŞiirDinle","#ŞiirSokakta","#SesliŞiir","#DuygusalŞiirler","#Edebiyat","#FonMüziği","#HüzünlüŞiirler","#GeceyeBirŞiir","#ŞiirHerYerde",
   "#SesliKitap","#SesliÖykü","#HikayeDinle","#KitapDinle","#SesliKütüphane","#SafDuygular","#HuzurluDinleti",
   "#Film","#Sinema","#FilmSahneleri","#AnlamlıSahneler","#GününMesajı",
@@ -664,24 +664,9 @@ function getDynamicHashtags(type, owner, work, feel, isShorts) {
         return "#" + str.split(/\\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
     };
     const cleanFeel = feel ? feel.replace(/[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]/gu, '').trim() : "";
-    const standardDescriptionTags = [
-      "#RuhumuDinlendirenŞarkılar",
-      "#CanlıPerformanslar",
-      "#TürkçeŞarkılar",
-      "#Nostalji",
-      "#UnutulmayanŞarkılar",
-      "#AşkaÖzlem",
-      "#MüzikKeyfi",
-      "#KalbeDokunanŞarkılar",
-      "#DuygusalŞarkılar",
-      "#Pop",
-      "#yerlişarkılar",
-      "#yabancışarkılar"
-    ];
-    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(cleanFeel), ...standardDescriptionTags].filter(Boolean);
+    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(cleanFeel)].filter(Boolean);
     return [...new Set(tags)].join(" ");
-}
-const PIN_DEFAULT =
+}const PIN_DEFAULT =
 `💬 Yorumlarınızla yalnız olmadığımızı hissediyor, daha iyisini yapmak için motive oluyoruz
 💖 Beğeni ve yorumlarınız bizim için çok kıymetli, desteğiniz için teşekkür ederiz 
 🎶 Ruhunuza iyi gelen videolar için abone olmayı, bildirimleri açamayı unutmayın
