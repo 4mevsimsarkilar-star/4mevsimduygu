@@ -123,6 +123,12 @@ textarea {
     .soul-access-actions button{min-height:40px}
     .soul-access-delete{background:#431b22!important;border-color:#9f3948!important;color:#fecaca!important}
     .soul-access-status{min-height:18px;margin-top:10px;color:#a9b3c2;font-size:12px;line-height:1.45}
+    .soul-access-box #soulAccessInput{background:#0f131a!important;color:#e9ecf1!important;color-scheme:dark;-webkit-text-fill-color:#e9ecf1!important;}
+    .soul-access-box #soulAccessInput:-webkit-autofill,
+    .soul-access-box #soulAccessInput:-webkit-autofill:hover,
+    .soul-access-box #soulAccessInput:-webkit-autofill:focus,
+    .soul-access-box #soulAccessInput:-webkit-autofill:active{ -webkit-text-fill-color:#e9ecf1!important; -webkit-box-shadow:0 0 0 1000px #0f131a inset!important; box-shadow:0 0 0 1000px #0f131a inset!important; caret-color:#e9ecf1!important; }
+    .soul-access-box #soulAccessInput:-moz-autofill{background:#0f131a!important;color:#e9ecf1!important;}
     @media(max-width:520px){.soul-access-actions button{flex:1}}
     .soul-heading{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .soul-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -568,7 +574,7 @@ textarea {
     <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
     <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
     <label for="soulAccessInput">NRA erişim kodu</label>
-    <input id="soulAccessInput" type="password" autocomplete="off" placeholder="Erişim kodunu yaz">
+    <input id="soulAccessInput" name="nra-access-code" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" readonly placeholder="Erişim kodunu yaz">
     <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
     <div class="soul-access-actions">
       <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
@@ -914,7 +920,9 @@ function getSoulAccessCode(){
     const cancelButton=$("#btnSoulAccessCancel");
     let savedCode="";
     try{ savedCode=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
+    input.readOnly=true;
     input.value=savedCode;
+    input.onfocus=event=>{ if(event.isTrusted) input.readOnly=false; };
     status.textContent=savedCode
       ?"Bu sekmede kayıtlı kod yüklendi. Kullanabilir veya silebilirsin."
       :"Erişim kodunu gir. Sil düğmesi bu sekmede kayıtlı eski kodu temizler.";
@@ -929,6 +937,8 @@ function getSoulAccessCode(){
       cancelButton.onclick=null;
       modal.onclick=null;
       input.onkeydown=null;
+      input.onfocus=null;
+      input.readOnly=true;
       resolve(value);
     };
 
