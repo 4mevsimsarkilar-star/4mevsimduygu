@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>4mevsimŞabloncu • NRA His Evreni V10.0</title>
   
-  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v3"></script>
+  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v4"></script>
 
   <style>
 /* KONTROL PANELİ RENKLİ VE EŞİT BOYUTLU BUTONLAR */
@@ -200,6 +200,9 @@ textarea {
     .neo-tools-chevron { color:var(--accent-neo); font-size:19px; line-height:1; transition:transform .2s; }
     .neo-tools-panel[open] .neo-tools-chevron { transform:rotate(180deg); }
     .neo-tools-content { border-top:1px solid rgba(148,163,184,.16); padding:12px 14px; }
+    .neo-tools-content .neo-tools-buttons { display:grid !important; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; }
+    .neo-tools-content .neo-tools-buttons .neo-actionBtn { width:100%; min-width:0; min-height:44px; height:auto; white-space:normal; line-height:1.25; padding:10px 12px; text-align:center; }
+    @media (max-width:520px) { .neo-tools-content { padding:10px; } .neo-tools-content .neo-tools-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .neo-tools-content .neo-tools-buttons .neo-actionBtn { font-size:12px; padding:9px 7px; } }
     .neo-tools-content .neo-actions { margin-top:0 !important; }
     .neo-tools-content .neo-actionBtn { min-height:38px; }
     .neo-category-heading { color:var(--muted); font-size:11px; letter-spacing:.09em; font-weight:800; margin:2px 0 -5px; }
@@ -467,14 +470,14 @@ textarea {
     <div class="neo-category-heading">HİS KATEGORİLERİ <span>Her başlıkta kayıt sayısı gösterilir.</span></div>
     <div class="neo-cats" id="neoCats"></div>
 
-    <details class="neo-tools-panel">
+    <details class="neo-tools-panel" open>
       <summary>
         <span class="neo-tools-title">⚙️ His Evreni Araçları</span>
         <span class="neo-tools-subtitle">Ekleme, favoriler, türev ve dosya işlemleri</span>
         <span class="neo-tools-chevron" aria-hidden="true">⌄</span>
       </summary>
       <div class="neo-tools-content">
-      <div class="neo-actions" style="margin-top:5px;">
+      <div class="neo-actions neo-tools-buttons" style="margin-top:5px;">
         <button class="neo-actionBtn" onclick="openSubModal('addModal')">➕ Yeni His</button>
         <button class="neo-actionBtn" id="btnFavFilter" onclick="toggleFavFilter()">⭐ Favoriler</button>
         <button class="neo-actionBtn" onclick="showDerivativesMenu()">🌱 Türev Üret</button>
