@@ -239,7 +239,7 @@ module.exports=async function(req,res){
  const key=crypto.createHash('sha256').update([input.type,input.owner,input.work,input.album,input.feel].join('|').toLocaleLowerCase('tr-TR')).digest('hex');
  const old=cache.get(key);if(old&&Date.now()-old.at<old.ttl)return reply(res,old.status,{...old.payload,cached:true});
  if(limited(req))return reply(res,429,{error:'Ücretsiz araştırma sınırına ulaşıldı. Birkaç dakika sonra yeniden dene.'});
- const geminiKey=process.env.GEMINI_API_KEY||'';if(!geminiKey)return reply(res,503,{error:'Gemini API anahtarı sunucuda tanımlı değil.'});
+ const geminiKey=process.env.GEMINI_API_KEY||'';if(!geminiKey)console.error('Gemini API key missing; using editable fallback options.');
  try{
 
   const owner=input.owner,work=input.work||input.album;
@@ -298,7 +298,7 @@ module.exports=async function(req,res){
   ].filter(Boolean).join('\n')).join('\n\n---\n\n');
   const prompt=answerPrompt(input,evidence);
   let raw='',model=MODEL,answer=null;
-  try{raw=await geminiText(prompt,geminiKey);answer=parseJson(raw);}catch(e){console.error('Gemini text-only fallback',e.status||'',clean(e.message,180));}
+  if(geminiKey){try{raw=await geminiText(prompt,geminiKey);answer=parseJson(raw);}catch(e){console.error('Gemini text-only fallback',e.status||'',clean(e.message,180));}}
   if(!answer||!answer.text||answer.abstain===true){
    try{raw=await openRouterFree(prompt);answer=parseJson(raw);model='openrouter/free';}catch(e){console.error('OpenRouter free fallback',clean(e.message,180));}
   }
