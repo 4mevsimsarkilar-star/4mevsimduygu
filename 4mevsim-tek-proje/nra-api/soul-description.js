@@ -19,12 +19,12 @@ async function transcript(track){if(!track?.baseUrl)return '';try{const x=await 
 async function youtubeDetails(v){try{const html=await fetchText('https://www.youtube.com/watch?v='+encodeURIComponent(v.id),18000);const p=extractObject(html,'ytInitialPlayerResponse'),d=p?.videoDetails||{},tracks=p?.captions?.playerCaptionsTracklistRenderer?.captionTracks||[],t=tracks.find(x=>String(x.languageCode||'').toLowerCase().startsWith('tr'))||tracks[0];return{id:v.id,title:clean(d.title||v.title,180),channel:clean(d.author||v.channel,120),description:clean(d.shortDescription||v.snippet,1700),transcript:t?await transcript(t):'',url:'https://www.youtube.com/watch?v='+v.id};}catch(_){return{id:v.id,title:v.title,channel:v.channel,description:clean(v.snippet,1000),transcript:'',url:'https://www.youtube.com/watch?v='+v.id};}}
 async function searchWiki(name){try{const u='https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(name)+'&srlimit=3&format=json&origin=*';const j=await fetch(u,{headers:{'User-Agent':'4mevsimNRA/1.0'},signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null);return(j?.query?.search||[]).filter(x=>norm(x.title).includes(norm(name))&&x.snippet).slice(0,1).map(x=>({title:x.title+' — Türkçe Vikipedi',channel:'Türkçe Vikipedi',url:'https://tr.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),description:clean(x.snippet.replace(/<[^>]+>/g,' '),650),transcript:''}));}catch(_){return[];}}
 function coreWorkTitle(value){
- let s=clean(value,180).split(/\\s*[|｜]\\s*/)[0].trim();
- return s.replace(/^[\\s"'“”‘’🌙🎵🎶💚🪙✨🎧🎼]+|[\\s"'“”‘’🌙🎵🎶💚🪙✨🎧🎼]+$/g,'').trim();
+ let s=clean(value,180).split(/\s*[|｜]\s*/)[0].trim();
+ return s.replace(/^[\s"'“”‘’🌙🎵🎶💚🪙✨🎧🎼]+|[\s"'“”‘’🌙🎵🎶💚🪙✨🎧🎼]+$/g,'').trim();
 }
 function titleOnly(value,owner){
  let s=coreWorkTitle(value),o=clean(owner,120);
- if(o&&s.toLocaleLowerCase('tr-TR').startsWith(o.toLocaleLowerCase('tr-TR')))s=s.slice(o.length).replace(/^[\\s–—:|]+/,'').trim();
+ if(o&&s.toLocaleLowerCase('tr-TR').startsWith(o.toLocaleLowerCase('tr-TR')))s=s.slice(o.length).replace(/^[\s–—:|]+/,'').trim();
  return s||coreWorkTitle(value);
 }
 function score(v,owner,work){
