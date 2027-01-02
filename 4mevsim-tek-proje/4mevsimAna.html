@@ -849,7 +849,7 @@ try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
 function loadSoulState(){
   try{
     const saved=JSON.parse(localStorage.getItem(SOUL_STATE_KEY)||"null")||{};
-    return {drafts:saved.drafts&&typeof saved.drafts==="object"?saved.drafts:{},applied:saved.applied&&typeof saved.applied==="object"?saved.applied:{},sources:saved.sources&&typeof saved.sources==="object"?saved.sources:{}};
+    return {drafts:saved.drafts&&typeof saved.drafts==="object"?saved.drafts:{},applied:saved.applied&&typeof saved.applied==="object"?saved.applied:{},sources:saved.sources&&typeof saved.sources==="object"?saved.sources:{},searchEntryPoints:saved.searchEntryPoints&&typeof saved.searchEntryPoints==="object"?saved.searchEntryPoints:{}};
   }catch(_){return {drafts:{},applied:{},sources:{}};}
 }
 let soulState=loadSoulState();
@@ -864,12 +864,21 @@ function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field)
 function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
 function renderSoulSources(type=soulActiveType){
   const box=$("#soulSources");if(!box)return;box.replaceChildren();
+  const entry=String(soulState.searchEntryPoints?.[type]||"");
+  if(entry){
+    const googleBox=document.createElement("div");
+    googleBox.className="soul-google-search-entry";
+    googleBox.innerHTML=entry;
+    box.appendChild(googleBox);
+  }
   const list=Array.isArray(soulState.sources[type])?soulState.sources[type]:[];
-  list.forEach(source=>{if(!source||typeof source.url!=="string"||!/^https?:\/\//i.test(source.url))return;
-    const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";
-    a.textContent=String(source.title||source.url).slice(0,90);box.appendChild(a);
-  });
-  if(list.length){const label=document.createElement("span");label.className="muted";label.textContent="Araştırma kaynakları:";box.prepend(label);}
+  if(list.length){
+    const label=document.createElement("span");label.className="muted";label.textContent="Doğrulama kaynakları (metindeki [1], [2] numaralarıyla eşleşir):";box.appendChild(label);
+    list.forEach((source,index)=>{if(!source||typeof source.url!=="string"||!/^https?:\/\//i.test(source.url))return;
+      const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";
+      a.textContent="["+String(index+1)+"] "+String(source.title||source.url).slice(0,90);box.appendChild(a);
+    });
+  }
 }
 function setSoulLocked(locked){
   const field=$("#soulText");if(!field)return;
@@ -1017,8 +1026,8 @@ async function generateSoulSuggestion(){
   const existing=$("#soulText").value.trim();
   const oldLabel=button.textContent;
   button.disabled=true;
-  button.textContent="⏳ Gemini hazırlıyor...";
-  $("#soulStatus").textContent="Gemini ücretsiz modeli, girdiğin bilgileri temel alarak tanıtım paragrafı hazırlıyor. İnternet kaynak taraması yapmaz.";
+  button.textContent="⏳ Kaynaklar araştırılıyor...";
+  $("#soulStatus").textContent="Gemini, sanatçı ve eser bilgilerini Google’da araştırıp kaynakları doğruluyor. Güvenilir kaynak bulamazsa metin üretmeyecek.";
   try{
     const response=await fetch(SOUL_API_URL,{
       method:"POST",
@@ -1041,13 +1050,15 @@ async function generateSoulSuggestion(){
     $("#soulText").value=existing?existing+"\n\n"+suggestion:suggestion;
     soulState.drafts[type]=$("#soulText").value;
     soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];
+    soulState.searchEntryPoints=soulState.searchEntryPoints||{};
+    soulState.searchEntryPoints[type]=String(data.searchEntryPoint||"");
     saveSoulState();
     setSoulLocked(true);
     renderSoulPanel();
     $("#soulStatus").textContent=existing
       ?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar."
-      :"Gemini önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
-    toast("Gemini tanıtım paragrafı hazır.");
+       :"Kaynak taraması tamamlandı. Metindeki kaynak numaralarını aşağıdaki bağlantılardan açıp kontrol edebilirsin.";
+    toast("Araştırılmış, kaynaklı tanıtım paragrafı hazır.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
     toast(error.message||"AI bağlantısı kurulamadı.");
