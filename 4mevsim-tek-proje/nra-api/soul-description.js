@@ -247,7 +247,11 @@ module.exports=async function(req,res){
    (x.kind==='archive'&&x.description.length>=300)
   );
   const informative=sources.filter(x=>(x.description||'').length>=100 || (x.transcript||'').length>=120);
-  const independentCount=new Set(sources.map(x=>x.domain)).size;
+  // YouTube'daki farklı kanallar bağımsız kaynak sayılır; yalnızca alan adı saymak tüm YouTube kayıtlarını tek kaynağa indiriyordu.
+  const independentCount=new Set(sources.map(x=>{
+   const host=String(x.domain||'').replace(/^www\\./,'');
+   return (host==='youtube.com'||host==='youtu.be') ? 'youtube-channel:'+norm(x.channel) : host;
+  }).filter(Boolean)).size;
   const hasContentEvidence=deepSources.length>=1;
   const enoughEvidence= (hasContentEvidence&&independentCount>=2&&informative.length>=2) ||
    (videos.length>=2&&videos.some(x=>(x.transcript||'').length>=350||(x.description||'').length>=650)) ||
