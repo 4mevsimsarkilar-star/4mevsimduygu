@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>4mevsimŞabloncu • NRA His Evreni V9.0</title>
+  <title>4mevsimŞabloncu • NRA His Evreni V10.0</title>
   
-  <script src="NRA-veriler.js"></script>
+  <script src="NRA-veriler.js?v=20270102-v10"></script>
 
   <style>
 /* KONTROL PANELİ RENKLİ VE EŞİT BOYUTLU BUTONLAR */
@@ -223,7 +223,17 @@ textarea {
         box-shadow: 0 4px 15px rgba(78, 169, 255, 0.4); transition: 0.2s ease;
     }
     #poolScrollTop:hover { transform: translateY(-3px); filter: brightness(1.1); }
-  </style>
+  
+/* === BİRLEŞİK UYGULAMA: ilk veri paneli diğer panellerle birlikte kayar === */
+#masterInputPanel{box-shadow:0 18px 38px rgba(0,0,0,.60),0 0 0 1px rgba(78,169,255,.06);backdrop-filter:blur(14px) saturate(135%);}
+#globalScrollTop{display:none;position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid #3b82f6;background:#0b1220;color:#60a5fa;font-size:20px;font-weight:900;cursor:pointer;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.45);align-items:center;justify-content:center;}
+#globalScrollTop:hover{transform:translateY(-2px);filter:brightness(1.15);}
+
+  
+/* His kutusunda parola yöneticisi / otomatik doldurma önerilerini ve beyaz autofill rengini engelle */
+#hisSelected{background-color:#0f131a!important;color:#e9ecf1!important;color-scheme:dark;-webkit-text-fill-color:#e9ecf1!important;}
+#hisSelected:-webkit-autofill,#hisSelected:-webkit-autofill:hover,#hisSelected:-webkit-autofill:focus,#hisSelected:-webkit-autofill:active{ -webkit-text-fill-color:#e9ecf1!important; -webkit-box-shadow:0 0 0 1000px #0f131a inset!important; box-shadow:0 0 0 1000px #0f131a inset!important; caret-color:#e9ecf1!important; }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -236,7 +246,7 @@ textarea {
       </div>
       <h1>
         <span>4mevsimşabloncu • NRAtölye</span>
-        <span>V9.0 • Videolarınıza Bilgi Girmenin En Kolay Yolu</span>
+        <span>V10.0 • Videolarınıza Bilgi Girmenin En Kolay Yolu</span>
       </h1>
     </div>
     <div class="actions">
@@ -277,7 +287,7 @@ textarea {
       <div>
         <label id="lblAlbum">Albüm / Playlist</label>
         <div class="input-wrap">
-          <input id="album" placeholder="örn: https://www.youtube.com/playlist?list=...">
+          <input id="album" type="url" name="playlist_url_manual_entry" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="örn: https://www.youtube.com/playlist?list=...">
           <button type="button" class="input-clear" data-clear="album">✕</button>
         </div>
       </div>
@@ -310,7 +320,7 @@ textarea {
     <div class="soul-heading">
       <div>
         <label id="soulHeading">🎼 İçeriğin Ruhunu Anlat</label>
-        <p id="soulTypeHint" class="muted">Şarkının anlamını, duygusunu ve yorumunu anlatan özel tanıtım paragrafı.</p>
+        <p id="soulTypeHint" class="muted">Kısa ve öz tanıtım: en fazla 2 cümle, 200 karakter.</p>
       </div>
       <div class="soul-heading-actions">
         <span id="soulLockBadge" class="soul-lock-badge">🔒 Kilitli</span>
@@ -320,6 +330,7 @@ textarea {
     <textarea id="soulText" class="mono lock" rows="4" readonly placeholder="Bu alan boş başlar. Kendin yazmak için Düzenle'ye, yapay zekâdan yardım almak için Akıllı Öneri Al'a bas."></textarea>
     <div class="soul-actions">
       <button id="btnSoulAI" type="button" class="btn-act act-4">✨ Akıllı Öneri Al</button>
+      <button id="btnSoulCopy" type="button" class="btn">📋 Kopyala</button>
       <button id="btnSoulEdit" type="button" class="btn">✏️ Düzenle</button>
       <button id="btnSoulSave" type="button" class="btn" style="display:none">🔒 Kaydet ve Kilitle</button>
       <button id="btnSoulAdd" type="button" class="btn" style="background:#135e59;border-color:#0d9488;color:#5eead4">➕ Açıklamanın 2. Bölümüne Ekle</button>
@@ -334,15 +345,18 @@ textarea {
             <button id="btnGen" class="btn-act act-1">🎲 Şablon Oluştur</button>
             <button id="btnShorts" class="btn-act act-2">🎬 YouTube Shorts Şablonu</button>
             <button id="btnClearAll" class="btn-act act-3">🧹 Temizle</button>
+            <button type="button" class="btn-act act-6" onclick="requestUnifiedModule('assistant')">🧑‍💻 İçerik Asistanı</button>
+            <button type="button" class="btn-act act-5" onclick="requestUnifiedModule('prompt')">💽 Kapak Prompt Aracı</button>
             <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
         </div>
         <div class="input-wrap" style="width:100%;">
-            <input type="text" id="hisSelected" class="input-kutucuk" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
+            <textarea id="hisSelected" name="feeling_text_entry" class="input-kutucuk" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();" style="height:42px;min-height:42px;max-height:42px;resize:none;overflow-y:hidden;"></textarea>
             <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
         </div>
         <input type="hidden" id="feel">
     </div>
   </div>
+
 
 
   <div class="grid3" style="margin-top:10px">
@@ -358,7 +372,7 @@ textarea {
     </div>
     <div class="card">
       <label id="headDesc">Açıklama</label>
-      <textarea id="outDesc" class="mono" readonly></textarea>
+      <textarea id="outDesc" class="mono" readonly autocomplete="off" data-form-type="other"></textarea>
       <div class="foot editbar">
         <button class="btn" data-edit="outDesc">✏️ Düzenle</button>
         <button class="btn" data-lock="outDesc" style="display:none">🔒 Kilitle</button>
@@ -572,9 +586,13 @@ textarea {
 <div id="soulAccessModal" class="soul-access-overlay" aria-hidden="true">
   <div class="soul-access-box" role="dialog" aria-modal="true" aria-labelledby="soulAccessTitle">
     <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
-    <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
+    <p>Erişim kodunu yalnızca bu cihazda saklamak için aşağıdaki seçeneği işaretle. OpenRouter API anahtarını buraya yazma.</p>
     <label for="soulAccessInput">NRA erişim kodu</label>
-    <input id="soulAccessInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" readonly style="-webkit-text-security:disc" placeholder="Erişim kodunu yaz">
+    <input id="soulAccessInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="Erişim kodunu yaz" style="-webkit-text-security:disc;">
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;text-transform:none;letter-spacing:0;color:#dbeafe;font-size:13px;">
+      <input id="soulRememberDevice" type="checkbox" style="width:17px;height:17px;margin:0;accent-color:#22c55e;">
+      Bu cihazda beni hatırla
+    </label>
     <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
     <div class="soul-access-actions">
       <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
@@ -625,7 +643,7 @@ const DESC_TAGS=[
   "#Uyku","#Odaklanma","#NostaljikRadyoŞarkıları","#DoğaSesleri","#Şiir","#VatanŞarkıları","#Soundtrack","#Sözler","#Şarkı","#TasavvufMüziği",
   "#Shorts","#Arabesk","#TelevizyonOdasıŞarkıları","#Televizyon","#DamarŞarkılar","#DikeyVideolar","#Radyo","#Öykü","#Hikaye","#SesliÖyküler",
   "#Kitaplık","#Türkiye","#AskeriMüzik","#THM","#TSM","#Türkü","#TürkHalkMüziği","#TürkSanatMüziği","#TürkFolkMüziği","#RelaxingMusic",
-  "#Nostalji","#DuygusalŞarkılar","#TürkçeŞarkılar","#UnutulmayanŞarkılar","#AşkaÖzlem","#MüzikKeyfi","#CanlıPerformanslar",
+  "#RuhumuDinlendirenŞarkılar","#CanlıPerformanslar","#TürkçeŞarkılar","#Nostalji","#UnutulmayanŞarkılar","#AşkaÖzlem","#MüzikKeyfi","#KalbeDokunanŞarkılar","#DuygusalŞarkılar","#Pop","#yerlişarkılar","#yabancışarkılar",
   "#ŞiirDinle","#ŞiirSokakta","#SesliŞiir","#DuygusalŞiirler","#Edebiyat","#FonMüziği","#HüzünlüŞiirler","#GeceyeBirŞiir","#ŞiirHerYerde",
   "#SesliKitap","#SesliÖykü","#HikayeDinle","#KitapDinle","#SesliKütüphane","#SafDuygular","#HuzurluDinleti",
   "#Film","#Sinema","#FilmSahneleri","#AnlamlıSahneler","#GününMesajı",
@@ -642,20 +660,17 @@ const TYPE_MAP={
 
 
 function getDynamicHashtags(type, owner, work, feel, isShorts) {
-    const toTag = (str) => {
-        if (!str || str === "—") return "";
-        return "#" + str.split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
+    const stripEmoji = (value) => String(value || "").replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, "").trim();
+    const toTag = (value, isFeeling = false) => {
+        const clean = stripEmoji(value).replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+        if (!clean || clean === "—") return "";
+        // Emoji dışında anlamsız/kısaltma artığı gibi kalan "mlk h" metinlerini hashtag yapma.
+        if (isFeeling && !/[aeıioöuü]/i.test(clean)) return "";
+        return "#" + clean.split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
     };
-    const cleanFeel = feel ? feel.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim() : "";
-    const tags = [
-      "#4mevsimşarkılar",
-      toTag(owner),
-      toTag(work),
-      toTag(cleanFeel)
-    ].filter(Boolean);
+    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(feel, true)].filter(Boolean);
     return [...new Set(tags)].join(" ");
 }
-
 const PIN_DEFAULT =
 `💬 Yorumlarınızla yalnız olmadığımızı hissediyor, daha iyisini yapmak için motive oluyoruz
 💖 Beğeni ve yorumlarınız bizim için çok kıymetli, desteğiniz için teşekkür ederiz 
@@ -828,66 +843,64 @@ const selDesc  = new Set();
 let shortsMode = false;
 
 const SOUL_API_URL = "https://4mevsim-nra-ai.vercel.app/api/soul-description";
+function encodeSoulAccessHeader(value){const bytes=new TextEncoder().encode(String(value||''));return 'utf8:'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
 const SOUL_ACCESS_SESSION_KEY = "nra_ai_access_code_session";
+const SOUL_ACCESS_DEVICE_KEY = "nra_ai_access_code_device";
 const SOUL_LEGACY_STATE_KEY = "4mevsim_soul_description_v1";
-const SOUL_STATE_KEY = "4mevsim_soul_description_v2";
+const SOUL_STATE_KEY = "4mevsim_soul_description_v3";
 // One-time legacy cleanup: stop older page copies from restoring the old saved paragraph.
 try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
 function loadSoulState(){
   try{
     const saved=JSON.parse(localStorage.getItem(SOUL_STATE_KEY)||"null")||{};
-    return {
-      drafts: saved.drafts && typeof saved.drafts==="object" ? saved.drafts : {},
-      applied: saved.applied && typeof saved.applied==="object" ? saved.applied : {},
-      sources: saved.sources && typeof saved.sources==="object" ? saved.sources : {}
-    };
-  }catch(_){ return {drafts:{},applied:{},sources:{}}; }
+    return {drafts:saved.drafts&&typeof saved.drafts==="object"?saved.drafts:{},applied:saved.applied&&typeof saved.applied==="object"?saved.applied:{},sources:saved.sources&&typeof saved.sources==="object"?saved.sources:{},searchEntryPoints:saved.searchEntryPoints&&typeof saved.searchEntryPoints==="object"?saved.searchEntryPoints:{}};
+  }catch(_){return {drafts:{},applied:{},sources:{},searchEntryPoints:{}};}
 }
 let soulState=loadSoulState();
 let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videoları";
-function saveSoulState(){
-  try{ localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState)); }catch(_){}
-}
+function saveSoulState(){try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}}
+
+// AI önerileri geçici metindir: sayfa her açıldığında açıklama bağlantısı sıfırlanır.
+// Yalnızca o anki oturumda "Açıklamanın 2. Bölümüne Ekle" ile eklenebilir.
+soulState.applied={};
+try{
+  localStorage.removeItem(SOUL_LEGACY_STATE_KEY);
+  localStorage.removeItem("4mevsim_soul_description_v1");
+  localStorage.removeItem("4mevsim_soul_description_v2");
+  saveSoulState();
+}catch(_){}
 
 // AI öneri/metin kutusu her yeni sayfa açılışında boş başlasın.
-// Açıklamaya daha önce eklenmiş metinler (applied) korunur.
 soulState.drafts={};
 saveSoulState();
-function saveSoulDraft(type=soulActiveType){
+function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
+function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
+// Normal yenileme ve tarayıcı geri-yüklemesinde eski AI paragrafını açıklamaya döndürme.
+window.addEventListener("pageshow",()=>{
+  soulState.drafts={};
+  soulState.applied={};
+  soulState.sources={};
+  soulState.searchEntryPoints={};
   const field=$("#soulText");
-  if(!field) return;
-  soulState.drafts[type]=field.value;
-  saveSoulState();
-}
-function getAppliedSoulText(){
-  return String(soulState.applied[$("#typeSel").value]||"").trim();
-}
+  if(field) field.value="";
+  try{
+    localStorage.removeItem(SOUL_LEGACY_STATE_KEY);
+    localStorage.removeItem("4mevsim_soul_description_v1");
+    localStorage.removeItem("4mevsim_soul_description_v2");
+    saveSoulState();
+  }catch(_){}
+  setSoulLocked(true);
+  if(typeof regenerate==="function") regenerate();
+  renderSoulPanel();
+});
 function renderSoulSources(type=soulActiveType){
+  // Kaynaklar API tarafında doğrulama için saklanır; arayüzde numaralı bağlantı listesi gösterilmez.
   const box=$("#soulSources");
-  if(!box) return;
-  box.replaceChildren();
-  const list=Array.isArray(soulState.sources[type])?soulState.sources[type]:[];
-  list.forEach(source=>{
-    if(!source||typeof source.url!=="string"||!/^https?:\/\//i.test(source.url)) return;
-    const link=document.createElement("a");
-    link.href=source.url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent=String(source.title||source.url).slice(0,90);
-    box.appendChild(link);
-  });
-  if(list.length){
-    const label=document.createElement("span");
-    label.className="muted";
-    label.textContent="Araştırma kaynakları:";
-    box.prepend(label);
-  }
+  if(box) box.replaceChildren();
 }
 function setSoulLocked(locked){
-  const field=$("#soulText");
-  if(!field) return;
-  field.readOnly=locked;
-  field.classList.toggle("lock",locked);
+  const field=$("#soulText");if(!field)return;
+  field.readOnly=locked;field.classList.toggle("lock",locked);
   $("#btnSoulEdit").style.display=locked?"inline-flex":"none";
   $("#btnSoulSave").style.display=locked?"none":"inline-flex";
   $("#soulLockBadge").textContent=locked?"🔒 Kilitli":"✏️ Düzenlenebilir";
@@ -897,14 +910,12 @@ function renderSoulPanel(){
   $("#btnSoulRemove").style.display=applied?"inline-flex":"none";
   $("#btnSoulAdd").textContent=applied?"✅ 2. Bölümü Güncelle":"➕ Açıklamanın 2. Bölümüne Ekle";
   $("#soulStatus").textContent=applied
-    ?"Bu içerik türünün özel paragrafı açıklamanın 2. bölümünde. Değişiklikleri yansıtmak için yeniden ekle."
-    :"Metin henüz açıklamaya eklenmedi. Alan kilitli; her içerik türü için ayrı saklanır.";
+    ?"Bu içerik türünün özel paragrafı açıklamaya elle eklendi. Kutudaki metni silersen açıklamadan da çıkar."
+    :"Öneri yalnızca bu kutuda tutulur; açıklamaya otomatik eklenmez. Kopyala düğmesi sadece kutudaki metni alır.";
   renderSoulSources();
 }
 function loadSoulForType(type){
-  soulActiveType=type||$("#typeSel").value;
-  $("#soulText").value=String(soulState.drafts[soulActiveType]||"");
-  setSoulLocked(true);
+  soulActiveType=type||$("#typeSel").value;$("#soulText").value=String(soulState.drafts[soulActiveType]||"");setSoulLocked(true);
   const hints={
     "Şarkı Videoları":"Şarkının anlamını, duygusunu ve sanatçının yorumunu anlatan özel tanıtım paragrafı.",
     "Şiir Videoları":"Şiirin anlamını, imgelerini ve şairin anlatımını tanıtan özel paragraf.",
@@ -912,25 +923,36 @@ function loadSoulForType(type){
     "Film Videoları":"Filmin hikâyesini, temasını ve sinematik etkisini tanıtan özel paragraf.",
     "Ambiyans Videoları":"Ortamın sesini, atmosferini ve hissettirdiği duyguyu anlatan özel paragraf."
   };
-  $("#soulTypeHint").textContent=hints[soulActiveType]||"İçeriğe özel tanıtım paragrafı.";
-  renderSoulPanel();
+  $("#soulTypeHint").textContent=hints[soulActiveType]||"İçeriğe özel tanıtım paragrafı.";renderSoulPanel();
 }
-function getSoulAccessCode(){
+function getSoulAccessCode(forcePrompt=false, notice=""){
+  // Kayıtlı erişim kodu varsa her AI tıklamasında pencere açma.
+  // İlk kullanımda veya kod geçersiz bulunduğunda kullanıcıdan yeniden iste.
+  if(!forcePrompt){
+    try{
+      const saved=localStorage.getItem(SOUL_ACCESS_DEVICE_KEY)||sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||"";
+      if(saved.trim()) return Promise.resolve(saved.trim());
+    }catch(_){}
+  }
   return new Promise(resolve=>{
     const modal=$("#soulAccessModal");
     const input=$("#soulAccessInput");
     const status=$("#soulAccessStatus");
+    const remember=$("#soulRememberDevice");
     const useButton=$("#btnSoulAccessUse");
     const deleteButton=$("#btnSoulAccessDelete");
     const cancelButton=$("#btnSoulAccessCancel");
-    let savedCode="";
-    try{ savedCode=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
-    input.readOnly=true;
+    let savedCode="",deviceCode="";
+    try{ deviceCode=localStorage.getItem(SOUL_ACCESS_DEVICE_KEY)||""; }catch(_){}
+    try{ savedCode=deviceCode||sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
+    remember.checked=!!deviceCode;
+    input.readOnly=false;
     input.value=savedCode;
-    input.onfocus=event=>{ if(event.isTrusted) input.readOnly=false; };
-    status.textContent=savedCode
-      ?"Bu sekmede kayıtlı kod yüklendi. Kullanabilir veya silebilirsin."
-      :"Erişim kodunu gir. Sil düğmesi bu sekmede kayıtlı eski kodu temizler.";
+    status.textContent=notice|| (deviceCode
+      ?"Bu cihazda kayıtlı kod yüklendi. Yeniden girmen gerekmiyor."
+      :savedCode
+        ?"Bu sekmede kayıtlı kod yüklendi. İstersen bu cihazda da hatırlatabilirsin."
+        :"Erişim kodunu gir. Bu cihazda hatırlat seçeneğiyle sonraki ziyaretlerde tekrar sorulmaz.");
     modal.style.display="flex";
     modal.setAttribute("aria-hidden","false");
 
@@ -942,8 +964,6 @@ function getSoulAccessCode(){
       cancelButton.onclick=null;
       modal.onclick=null;
       input.onkeydown=null;
-      input.onfocus=null;
-      input.readOnly=true;
       resolve(value);
     };
 
@@ -954,14 +974,22 @@ function getSoulAccessCode(){
         input.focus();
         return;
       }
-      try{ sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code); }catch(_){}
+      try{
+        sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code);
+        if(remember.checked) localStorage.setItem(SOUL_ACCESS_DEVICE_KEY,code);
+        else localStorage.removeItem(SOUL_ACCESS_DEVICE_KEY);
+      }catch(_){}
       finish(code);
     };
 
     deleteButton.onclick=()=>{
-      try{ sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY); }catch(_){}
+      try{
+        sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);
+        localStorage.removeItem(SOUL_ACCESS_DEVICE_KEY);
+      }catch(_){}
+      remember.checked=false;
       input.value="";
-      status.textContent="Kayıtlı erişim kodu silindi. Yeni kodu yazıp Kodu Kullan düğmesine basabilirsin.";
+      status.textContent="Kayıtlı erişim kodu bu cihazdan silindi. Yeni kodu yazıp Kodu Kullan düğmesine basabilirsin.";
       input.focus();
     };
 
@@ -974,20 +1002,54 @@ function getSoulAccessCode(){
     setTimeout(()=>input.focus(),50);
   });
 }
+function limitSoulSuggestion(value){
+  // Kaynak numaraları metne taşınmaz; kaynak doğrulaması sunucu tarafında kalır.
+  const clean=String(value||"").replace(/\s*\[(?:\d+\s*,\s*)*\d+\]\s*$/,"").replace(/\s+/g," ").trim();
+  if(!clean) return "";
+  const sentences=clean.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[clean];
+  let result="";
+  for(const raw of sentences.slice(0,2)){
+    const sentence=raw.trim();
+    if(!sentence) continue;
+    const candidate=result?result+" "+sentence:sentence;
+    if(candidate.length<=200){ result=candidate; continue; }
+    if(!result){
+      let short=sentence.slice(0,197);
+      const lastSpace=short.lastIndexOf(" ");
+      if(lastSpace>140) short=short.slice(0,lastSpace);
+      result=short.replace(/[ ,;:–-]+$/,"")+"…";
+    }
+    break;
+  }
+  return result.slice(0,200).trim();
+}
 async function generateSoulSuggestion(){
   const button=$("#btnSoulAI");
+  const type=$("#typeSel").value;
+  // Şarkı videosunda sanatçı ve eser adı olmadan güvenilir öneri üretme.
+  if(type==="Şarkı Videoları"){
+    const missing=[];
+    if(!$("#owner").value.trim()) missing.push({name:"Sanatçı",field:$("#owner")});
+    if(!$("#work").value.trim()) missing.push({name:"Şarkı adı",field:$("#work")});
+    if(missing.length){
+      const names=missing.map(x=>x.name).join(" ve ");
+      $("#soulStatus").textContent="Akıllı öneri için önce "+names+" bilgisini gir.";
+      toast("Eksik bilgi: "+names+".");
+      missing[0].field.focus();
+      missing[0].field.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+  }
   const code=await getSoulAccessCode();
   if(!code){ toast("AI erişim kodu girilmedi."); return; }
-  const type=$("#typeSel").value;
-  const existing=$("#soulText").value.trim();
   const oldLabel=button.textContent;
   button.disabled=true;
-  button.textContent="⏳ Gemini hazırlıyor...";
-  $("#soulStatus").textContent="Gemini ücretsiz modeli, girdiğin bilgileri temel alarak tanıtım paragrafı hazırlıyor. İnternet kaynak taraması yapmaz.";
+  button.textContent="⏳ Kaynaklar araştırılıyor...";
+  $("#soulStatus").textContent="Ücretsiz YouTube kayıtları ve açık kaynaklar taranıyor; eser bilgileri, açıklamalar ve varsa Türkçe söz dökümleri karşılaştırılıyor. Yeterli kanıt bulunamazsa metin üretilmeyecek.";
   try{
     const response=await fetch(SOUL_API_URL,{
       method:"POST",
-      headers:{"Content-Type":"application/json","x-nra-access-code":code},
+      headers:{"Content-Type":"application/json","x-nra-access-code":encodeSoulAccessHeader(code)},
       body:JSON.stringify({
         type,
         owner:$("#owner").value.trim(),
@@ -998,21 +1060,22 @@ async function generateSoulSuggestion(){
     });
     const data=await response.json().catch(()=>({}));
     if(!response.ok){
-      if(response.status===401){ try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);}catch(_){} }
+      if(response.status===401){ try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);localStorage.removeItem(SOUL_ACCESS_DEVICE_KEY);}catch(_){} }
       throw new Error(data.error||"Yapay zekâ isteği başarısız oldu.");
     }
-    const suggestion=String(data.text||"").trim();
+    const suggestion=limitSoulSuggestion(data.text);
     if(!suggestion) throw new Error("Yapay zekâ boş yanıt verdi.");
-    $("#soulText").value=existing?existing+"\n\n"+suggestion:suggestion;
-    soulState.drafts[type]=$("#soulText").value;
+    $("#soulText").value=suggestion;
+    soulState.drafts[type]=suggestion;
+    // Öneri yalnızca kendi kutusunda tutulur; açıklamaya otomatik eklenmez.
     soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];
+    soulState.searchEntryPoints=soulState.searchEntryPoints||{};
+    soulState.searchEntryPoints[type]=String(data.searchEntryPoint||"");
     saveSoulState();
     setSoulLocked(true);
     renderSoulPanel();
-    $("#soulStatus").textContent=existing
-      ?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar."
-      :"Gemini önerisi hazır. Beğenirsen Düzenle ile değiştir veya Açıklamanın 2. Bölümüne Ekle.";
-    toast("Gemini tanıtım paragrafı hazır.");
+    $("#soulStatus").textContent=data.verified?"Tanıtım metni hazır. Yalnızca öneri kutusunda tutuldu; açıklamaya eklenmedi.":"Düzenleyebileceğin taslak hazır. Yalnızca öneri kutusunda tutuldu; açıklamaya eklenmedi.";
+    toast("Öneri hazır. Kopyala düğmesi yalnızca bu kutudaki metni kopyalar.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
     toast(error.message||"AI bağlantısı kurulamadı.");
@@ -1022,51 +1085,66 @@ async function generateSoulSuggestion(){
   }
 }
 function applySoulToDescription(){
-  const text=$("#soulText").value.trim();
-  if(!text){ toast("Önce metni kendin yaz veya Akıllı Öneri Al ile oluştur."); return; }
-  soulState.drafts[soulActiveType]=text;
-  soulState.applied[soulActiveType]=text;
-  saveSoulState();
-  regenerate();
-  renderSoulPanel();
-  toast("Özel paragraf açıklamanın 2. bölümüne eklendi.");
+  const text=$("#soulText").value.trim();if(!text){toast("Önce metni kendin yaz veya Akıllı Öneri Al ile oluştur.");return;}
+  soulState.drafts[soulActiveType]=text;soulState.applied[soulActiveType]=text;saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamanın 2. bölümüne eklendi.");
 }
-function removeSoulFromDescription(){
-  delete soulState.applied[soulActiveType];
-  saveSoulState();
-  regenerate();
-  renderSoulPanel();
-  toast("Özel paragraf açıklamadan çıkarıldı.");
+function removeSoulFromDescription(){delete soulState.applied[soulActiveType];saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamadan çıkarıldı.");}
+async function copySoulSuggestion(){
+  const text=String($("#soulText")?.value||"").trim();
+  if(!text){toast("Kopyalanacak öneri metni yok.");return;}
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const temp=document.createElement("textarea");
+      temp.value=text;
+      temp.setAttribute("readonly","");
+      temp.style.position="fixed";
+      temp.style.opacity="0";
+      temp.style.pointerEvents="none";
+      document.body.appendChild(temp);
+      temp.select();
+      const copied=document.execCommand("copy");
+      temp.remove();
+      if(!copied) throw new Error("Kopyalama desteklenmiyor.");
+    }
+    toast("Yalnızca Akıllı Öneri Al kutusundaki metin kopyalandı.");
+  }catch(error){
+    toast("Kopyalama yapılamadı. Metni kutudan seçerek kopyalayabilirsin.");
+  }
 }
+
 function clearSoulText(){
   delete soulState.drafts[soulActiveType];
   delete soulState.applied[soulActiveType];
   delete soulState.sources[soulActiveType];
-  try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
-    saveSoulState();
+  delete soulState.searchEntryPoints[soulActiveType];
+  try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}
   $("#soulText").value="";
   setSoulLocked(true);
   regenerate();
   renderSoulPanel();
-  $("#soulStatus").textContent="Bu içerik türünün özel paragrafı, taslağı ve kaynakları silindi.";
-  toast("İçeriğin Ruhunu Anlat metni kalıcı olarak silindi.");
+  $("#soulStatus").textContent="Öneri kutusu ve bu türe elle eklenmiş özel paragraf temizlendi.";
+  toast("Öneri metni ve varsa açıklamaya eklenmiş paragraf silindi.");
 }
 function bindSoulPanel(){
   $("#soulText").addEventListener("input",()=>{
     const value=$("#soulText").value;
     soulState.drafts[soulActiveType]=value;
-    if(value.trim()) soulState.applied[soulActiveType]=value.trim();
-    else delete soulState.applied[soulActiveType];
+    // Kutudaki metin silinirse, varsa bu türe elle eklenmiş paragraf da açıklamadan çıkar.
+    if(!value.trim()){
+      delete soulState.applied[soulActiveType];
+      regenerate();
+    }
+    try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
     saveSoulState();
-    regenerate();
     renderSoulPanel();
   });
   $("#btnSoulClear").onclick=clearSoulText;
-  $("#btnSoulEdit").onclick=()=>{ setSoulLocked(false); $("#soulText").focus(); };
-  $("#btnSoulSave").onclick=()=>{ saveSoulDraft(); setSoulLocked(true); renderSoulPanel(); toast("Metin kaydedildi ve kilitlendi."); };
-  $("#btnSoulAI").onclick=generateSoulSuggestion;
-  $("#btnSoulAdd").onclick=applySoulToDescription;
-  $("#btnSoulRemove").onclick=removeSoulFromDescription;
+  $("#btnSoulCopy").onclick=copySoulSuggestion;
+  $("#btnSoulEdit").onclick=()=>{setSoulLocked(false);$("#soulText").focus();};
+  $("#btnSoulSave").onclick=()=>{saveSoulDraft();setSoulLocked(true);renderSoulPanel();toast("Metin kaydedildi ve kilitlendi.");};
+  $("#btnSoulAI").onclick=generateSoulSuggestion;$("#btnSoulAdd").onclick=applySoulToDescription;$("#btnSoulRemove").onclick=removeSoulFromDescription;
 }
 
 function buildDrop(containerSel, menuSel, list, set, labelSel){
@@ -1213,7 +1291,7 @@ function baseBlocks(){
 
   const middleDefault = getAppliedSoulText();
   
-  const staticBlock = `🔔 Huzur veren, ruhunuzu dinlendiren ve kalbe dokunan paylaşımlarımız için abone olup bildirimleri açmayı unutmayın: 💚
+  const staticBlock = `🔔 Huzur veren, ruhunuzu dinlendiren ve kalbinize işleyen paylaşımlarımız için abone olup bildirimleri açmayı unutmayın: 🕊️
 👉 https://www.youtube.com/channel/UCipCjQD1NXNHy-T6Mf34jZg/?sub_confirmation=1
 
 🎬 YOUTUBE KANALLARIMIZ
@@ -1239,28 +1317,27 @@ function baseBlocks(){
 🎨 Tarih, şablon ve yapay zeka: #NRAtölye
 🔗 https://www.youtube.com/channel/UCocZBjSdGVdiKacdz5NtKCQ/?sub_confirmation=1
 
-🎭Hiçbir yeteneği olmayanların kanalı: #YeteneksizlerKulübü
-🔗https://www.youtube.com/channel/UCK055qdiZ30aeYJdmY_RKbA/?sub_confirmation=1
+🎭 Hiçbir yeteneği olmayanların kanalı: #YeteneksizlerKulübü
+🔗 https://www.youtube.com/channel/UCK055qdiZ30aeYJdmY_RKbA
 
 📲 SOSYAL MEDYADA BİZ
    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-• Instagram: https://www.instagram.com/4mevsimsarkilari
-• Facebook : https://www.facebook.com/4mevsimsarkilari
-• X        : https://x.com/4mevsimL
-• TikTok   : https://www.tiktok.com/@4mevsimsarkilari
-• NSosyal  : https://nsosyal.com/4mevsimsarkilar
+📸 Instagram: https://www.instagram.com/4mevsimsarkilari
+📘 Facebook: https://www.facebook.com/4mevsimsarkilari
+🐦 X: https://x.com/4mevsimL
+🎵 TikTok: https://www.tiktok.com/@4mevsimsarkilari
+🚀 NSosyal: https://nsosyal.com/4mevsimsarkilar
 
-💕 ━━━━━━━━━━ OYNATMA LİSTELERİMİZİ KEŞFEDİN ━━━━━━━━━━ 💕
+💕 ━━━━━━━ OYNATMA LİSTELERİMİZİ KEŞFEDİN ━━━━━━━ 💕
 🪶 https://www.youtube.com/@4mevsimsarkilar/playlists
 
-💕 ━━━━━━━━━━━━ PODCAST'LERİMİZİ KEŞFEDİN ━━━━━━━━━━━━━ 💕
+💕 ━━━━━━━━ PODCAST'LERİMİZİ KEŞFEDİN ━━━━━━━━━ 💕
 🪶 https://www.youtube.com/@4mevsimsarkilar/podcasts
 
 📝 Yorumlarınız bizim için çok kıymetli. Beğeni ve yorumlarınız için teşekkür ederiz ❤️❤️
 🎧 Keyifli dinlemeler!🌹
 
-💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕`;
-  
+💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕💕`;
   const fixedTags = getDynamicHashtags(t, ownerInput, workInput, feelInput, false);
   let desc = [info, middleDefault, staticBlock].filter(part => String(part||"").trim()).join("\n\n");
   const descriptionTags = [fixedTags, [...selDesc].join(" ")].filter(Boolean).join(" ");
@@ -1298,7 +1375,7 @@ function regenerate(){
 
   const btnKapak = document.querySelector('a[href*="Kapak Prompt Aracı"]');
   if (btnKapak) {
-      btnKapak.href = `NRAtölye Video Kapak Prompt Aracı.html?v=20270102-v9-studio&s=${encodeURIComponent(ownerInput)}&e=${encodeURIComponent(workInput)}`;
+      btnKapak.href = `Video Kapak Prompt Aracı.html?v=20270102-v10-studio&s=${encodeURIComponent(ownerInput)}&e=${encodeURIComponent(workInput)}`;
   }
 
   if(shortsMode){
@@ -1445,10 +1522,26 @@ function prepareInitialFeels() {
     return initial;
 }
 
-let FEELS_NEO = JSON.parse(localStorage.getItem(LS_KEY_NEO)) || prepareInitialFeels();
+function loadNeoPool(){
+    let saved=null;
+    try { saved=JSON.parse(localStorage.getItem(LS_KEY_NEO)||'null'); } catch(e) { saved=null; }
+    const base=prepareInitialFeels();
+    if(!Array.isArray(saved) || saved.length===0) return base;
+    // Merge updated NRA-veriler.js data into existing local data without deleting favorites/custom records.
+    const merged=[...saved];
+    let maxId=merged.reduce((m,x)=>Math.max(m,Number(x.id)||0),0);
+    base.forEach(b=>{
+      const ex=merged.find(x=>(x.t||'').trim().toLocaleLowerCase('tr-TR')===b.t.trim().toLocaleLowerCase('tr-TR'));
+      if(ex){ if(!ex.e) ex.e=b.e; if(!ex.c) ex.c=b.c; }
+      else merged.push({...b,id:++maxId});
+    });
+    return merged;
+}
+let FEELS_NEO = loadNeoPool();
+try { localStorage.setItem(LS_KEY_NEO, JSON.stringify(FEELS_NEO)); } catch(e) {}
 let neoPinnedId = null; let neoActiveCat = 'all'; let neoFavOnly = false;
 
-function saveNeo() { localStorage.setItem(LS_KEY_NEO, JSON.stringify(FEELS_NEO)); }
+function saveNeo() { localStorage.setItem(LS_KEY_NEO, JSON.stringify(FEELS_NEO)); if(window.parent&&window.parent!==window) window.parent.postMessage({source:'4mevsim-main',type:'FEEL_POOL_UPDATED',count:FEELS_NEO.length},'*'); }
 
 function openHisModal() { document.getElementById('hisModalFull').classList.add('open'); renderNeo(); }
 function closeHisModal() { document.getElementById('hisModalFull').classList.remove('open'); }
@@ -1529,7 +1622,9 @@ function applyNeoFeelAndClose() {
         const clearBtn = document.querySelector(`.input-clear[data-clear="hisSelected"]`);
         if(clearBtn) clearBtn.style.display = 'block';
         
-        regenerate(); 
+        regenerate();
+        try{ document.getElementById("hisSelected").dispatchEvent(new Event("input",{bubbles:true})); }catch(e){}
+        notifyUnified();
         closeHisModal(); 
         toast("His Başarıyla Aktarıldı!");
     } else {
@@ -1757,6 +1852,7 @@ document.addEventListener("DOMContentLoaded",()=>{
               if(hiddenFeel) hiddenFeel.value = "";
           }
           regenerate();
+          if(typeof notifyUnified==='function') notifyUnified();
       });
   });
 
@@ -1794,11 +1890,12 @@ document.addEventListener("DOMContentLoaded",()=>{
       $("#hisSelected").value=""; 
       const hisBtn = document.querySelector(`.input-clear[data-clear="hisSelected"]`);
       if(hisBtn) hisBtn.style.display = "none";
-      $("#pinSelect").value="default"; 
+      $("#pinSelect").value="default";
       soulState={drafts:{},applied:{},sources:{}};
+      try{localStorage.removeItem(SOUL_STATE_KEY);localStorage.removeItem(SOUL_LEGACY_STATE_KEY);}catch(_){}
       saveSoulState();
       loadSoulForType($("#typeSel").value);
-      shortsMode=false; regenerate(); initDrops(); toast("Temizlendi"); 
+      shortsMode=false; regenerate(); initDrops(); if(typeof notifyUnified==='function') notifyUnified(); toast("Temizlendi"); 
   };
 
   $("#btnBackup").onclick = () => {
@@ -1881,6 +1978,99 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   labelize(); regenerate();
 });
+</script>
+
+<button id="globalScrollTop" type="button" title="Yukarı Çık">↑</button>
+<script>
+// ============================================================
+// ANA PROGRAM KALICILIK + TEK YÖNLÜ SENKRON
+// ============================================================
+function getMainProjectState(){
+  return {
+    type:$('#typeSel')?.value||'',
+    artist:$('#owner')?.value||'',
+    song:$('#work')?.value||'',
+    feel:$('#hisSelected')?.value||''
+  };
+}
+function notifyUnified(){
+  if(window.parent && window.parent!==window){
+    window.parent.postMessage({source:'4mevsim-main',type:'PROJECT_UPDATE',data:getMainProjectState()},'*');
+  }
+}
+function applyUnifiedProject(data){
+  // Güvenlik: Ana Program, alt modüllerden PROJECT_STATE kabul etmez.
+  return;
+}
+window.addEventListener('message',e=>{
+  const d=e.data||{};
+  if(d.type==='REQUEST_MAIN_STATE') notifyUnified();
+});
+// Ana programdaki 4 temel alan kalıcıdır ve alt modüllere yayınlanır.
+['typeSel','owner','work','hisSelected'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){
+    ['input','change'].forEach(ev=>el.addEventListener(ev,notifyUnified));
+  }
+});
+// Global yukarı çık butonu.
+(function(){
+  const b=document.getElementById('globalScrollTop');
+  const update=()=>{const y=document.documentElement.scrollTop||document.body.scrollTop||0; b.style.display=y>350?'flex':'none';};
+  window.addEventListener('scroll',update,{passive:true});
+  b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  update();
+})();
+
+// Açılışta Ana Program daima temiz başlar; mevcut boş durumu alt modüllere yayınla.
+try{ if(typeof labelize==='function') labelize(); if(typeof regenerate==='function') regenerate(); }catch(e){}
+setTimeout(notifyUnified,120);
+
+// Ana program butonları: index altındaysa yalnızca navigasyon mesajı gönderir.
+// Tek başına açılırsa modül dosyasına gider.
+function requestUnifiedModule(name){
+  if(name!=='assistant' && name!=='prompt') return;
+  try{
+    if(window.parent && window.parent!==window){
+      window.parent.postMessage({source:'4mevsim-main',type:'NAVIGATE_MODULE',module:name},'*');
+      return;
+    }
+  }catch(e){}
+  const owner=encodeURIComponent(document.getElementById('owner')?.value||'');
+  const work=encodeURIComponent(document.getElementById('work')?.value||'');
+  const feel=encodeURIComponent(document.getElementById('hisSelected')?.value||'');
+  const target=name==='assistant'
+    ? `Dijital İçerik Asistanı.html?v=20270102-v10-assistant&s=${owner}&e=${work}&f=${feel}`
+    : `Video Kapak Prompt Aracı.html?v=20270102-v10-studio&s=${owner}&e=${work}`;
+  window.location.href=target;
+}
+</script>
+
+<script>
+// Yazılabilir alanlarda tarayıcının önceki metin önerilerini engelle.
+(function(){
+  const selector='input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="tel"],input[type="number"],textarea:not([readonly])';
+  function disableTextHistory(root){
+    if(root.matches && root.matches('form')) root.setAttribute('autocomplete','off');
+    if(root.querySelectorAll) root.querySelectorAll('form').forEach(f=>f.setAttribute('autocomplete','off'));
+    const fields=[];
+    if(root.matches && root.matches(selector)) fields.push(root);
+    if(root.querySelectorAll) fields.push(...root.querySelectorAll(selector));
+    fields.forEach(el=>{
+      el.setAttribute('autocomplete','off');
+      el.setAttribute('autocorrect','off');
+      el.setAttribute('autocapitalize','off');
+      el.setAttribute('spellcheck','false');
+      el.setAttribute('data-lpignore','true');
+      el.setAttribute('data-1p-ignore','true');
+    });
+  }
+  function init(){
+    disableTextHistory(document);
+    new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)disableTextHistory(n)}))).observe(document.documentElement,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();
 </script>
 
 </body>
