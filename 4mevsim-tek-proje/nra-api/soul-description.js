@@ -59,8 +59,8 @@ async function fetchJson(url,ms=12000){
 }
 function htmlToText(value,max=1800){
  return clean(String(value||'')
-  .replace(/<script[\\s\\S]*?<\\/script>/gi,' ')
-  .replace(/<style[\\s\\S]*?<\\/style>/gi,' ')
+  .replace(/<script[\s\S]*?<\/script>/gi,' ')
+  .replace(/<style[\s\S]*?<\/style>/gi,' ')
   .replace(/<[^>]+>/g,' ')
   .replace(/&nbsp;|&#160;/gi,' ')
   .replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
@@ -187,7 +187,7 @@ function answerPrompt(input,evidence){
   'Yalnızca JSON döndür: {"abstain":false,"text":"...","usedSources":[1,2]}. usedSources yalnızca cümlede gerçekten dayandığın kaynak numaraları olsun.',
   'İçerik türü: '+input.type,'Yazar/sanatçı/üretici/yorumcu: '+input.owner,'Eser/başlık: '+input.work,'Ek bilgi/bağlantı: '+(input.album||'Belirtilmedi'),'Kullanıcının seçtiği his (kanıt değildir): '+(input.feel||'Belirtilmedi'),
   'ARAŞTIRMA KAYNAKLARI:',evidence
- ].join('\\n');
+ ].join('\n');
 }
 
 function parseJson(raw){const s=String(raw||'').replace(/^\x60{3}(?:json)?/i,'').replace(/\x60{3}$/,'').trim(),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<=a)return null;try{return JSON.parse(s.slice(a,b+1));}catch(_){return null;}}
@@ -225,7 +225,7 @@ module.exports=async function(req,res){
   const detailResults=await Promise.all(candidates.slice(0,7).map(youtubeDetails));
   const videos=uniqChannel(detailResults.filter(x=>x.title&&x.url&&(x.description.length>35||x.transcript.length>80))).slice(0,5);
   const catalogs=await researchCatalogs(input,queries);
-  const allSources=[...videos.map(x=>({...x,kind:'video',match:1})),...catalogs];
+  const allSources=[...videos.slice(0,3).map(x=>({...x,kind:'video',match:1})),...catalogs,...videos.slice(3).map(x=>({...x,kind:'video',match:1}))];
   const sources=[];
   const domainSet=new Set();
   for(const x of allSources){
@@ -242,7 +242,9 @@ module.exports=async function(req,res){
   const deepSources=sources.filter(x=>
    (x.transcript&&x.transcript.length>=180)||
    (x.kind==='text'&&x.description.length>=280)||
-   (x.kind==='video'&&x.description.length>=420)
+   (x.kind==='video'&&x.description.length>=420)||
+   (x.kind==='catalog'&&x.description.length>=300)||
+   (x.kind==='archive'&&x.description.length>=300)
   );
   const informative=sources.filter(x=>(x.description||'').length>=100 || (x.transcript||'').length>=120);
   const independentCount=new Set(sources.map(x=>x.domain)).size;
@@ -261,7 +263,7 @@ module.exports=async function(req,res){
    'Kaynak türü: '+(x.kind||'web'),
    'Açıklama/metin/katalog bilgisi: '+(x.description||'Yok'),
    x.transcript?'Konuşma/okuma dökümü: '+x.transcript:''
-  ].filter(Boolean).join('\\n')).join('\\n\\n---\\n\\n');
+  ].filter(Boolean).join('\n')).join('\n\n---\n\n');
   const prompt=answerPrompt(input,evidence);
   let raw='',model=MODEL;
   try{raw=await geminiText(prompt,geminiKey);}catch(e){console.error('Gemini text-only fallback',e.status||'',clean(e.message,180));raw=await openRouterFree(prompt);model='openrouter/free';}
