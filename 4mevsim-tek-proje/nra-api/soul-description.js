@@ -4,7 +4,7 @@ const MODEL=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
 const GOOGLE_API='https://generativelanguage.googleapis.com/v1beta/models/';
 const buckets=new Map(),cache=new Map();
 function reply(res,status,payload){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');return res.end(JSON.stringify(payload));}
-function cors(req,res){const origin=String(req.headers.origin||'');res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type, x-nra-access-code');res.setHeader('Access-Control-Max-Age','86400');if(origin&&origin!=='https://4mevsimsarkilar-star.github.io')return false;if(origin)res.setHeader('Access-Control-Allow-Origin',origin);return true;}
+function cors(req,res){const origin=String(req.headers.origin||'');res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type, x-nra-access-code');res.setHeader('Access-Control-Max-Age','86400');if(origin)res.setHeader('Access-Control-Allow-Origin','*');return true;}
 function safeEqual(a,b){const x=crypto.createHash('sha256').update(String(a||'')).digest(),y=crypto.createHash('sha256').update(String(b||'')).digest();return crypto.timingSafeEqual(x,y);}
 function clean(v,n=240){return String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/\s+/g,' ').trim().slice(0,n);}
 function norm(v){return clean(v,240).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
