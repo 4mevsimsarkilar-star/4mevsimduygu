@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NRAtölye Dijital İçerik Asistanı • Neo</title>
+<title>NRAtölye Dijital İçerik Asistanı V10.0 • Neo</title>
 <style>
     /* ========== NEO ORTAK CSS DEĞİŞKENLERİ ========== */
     :root {
@@ -147,7 +147,7 @@
 <body>
 
 <!-- Yukarı Kaydır Butonu -->
-<button id="scrollTopBtn" title="Yukarı Çık">▲</button>
+<button id="scrollTopBtn" title="Yukarı Çık">↑</button>
 
 <div class="container">
     <header>
@@ -157,7 +157,7 @@
             </div>
             <h1>
                 <span>NRAtölye Dijital İçerik Asistanı</span>
-                <span>İçerik, Etkileşim ve CRM Yönetimi</span>
+                <span>V10.0 • İçerik, Etkileşim ve CRM Yönetimi</span>
             </h1>
         </div>
         <button id="helpBtn" class="NRA-butonu" onclick="toggleHelp(true)">📖 Strateji Rehberi</button>
@@ -479,10 +479,17 @@ function generateCaptions() {
     const igLink = document.getElementById('capIgLink').value || '[Link Profilde]';
 
     // Regex ile sadece harf ve rakamları bırakarak hashtag içindeki emojileri, boşlukları ve özel karakterleri siliyoruz
-    const makeTag = (text) => text ? '#' + text.replace(/[^\p{L}\p{N}]/gu, '') : '';
+    const makeTag = (text) => {
+        const cleaned = String(text || '')
+            .normalize('NFC')
+            .replace(/#/g,'')
+            .replace(/[^\p{L}\p{N}]+/gu,'')
+            .trim();
+        return cleaned ? '#' + cleaned : '';
+    };
     
     // Etiket oluşturulurken birden fazla aralık varsa düzeltilir
-    const tags = `#4mevsimşarkılar ${makeTag(artist)} ${makeTag(song)} ${makeTag(vibe)} ${makeTag(series)} #Shorts`.replace(/\s+/g, ' ').trim();
+    const tags = [...new Set(['#4mevsimşarkılar', makeTag(artist), makeTag(song), makeTag(vibe), makeTag(series), '#Shorts'].filter(Boolean))].join(' ');
 
     // Şablonu oluşturan ana fonksiyon
     const createTemplate = (link) => {
@@ -662,6 +669,64 @@ let timerInterval, seconds=0;
 function startTimer(){ clearInterval(timerInterval); timerInterval=setInterval(()=>{ seconds++; let m=Math.floor(seconds/60), s=seconds%60; document.getElementById('timer').innerText=(m<10?'0'+m:m)+":"+(s<10?'0'+s:s); },1000); }
 function stopTimer(){ clearInterval(timerInterval); }
 renderCrm();
+// Ana Programdan doğrudan açıldığında gelen sanatçı/eser/his bilgilerini al.
+const sharedAssistantParams = new URLSearchParams(window.location.search);
+const incomingAssistantArtist = sharedAssistantParams.get('s');
+const incomingAssistantSong = sharedAssistantParams.get('e');
+const incomingAssistantFeel = sharedAssistantParams.get('f');
+if (incomingAssistantArtist !== null) document.getElementById('capArtist').value = incomingAssistantArtist;
+if (incomingAssistantSong !== null) document.getElementById('capSong').value = incomingAssistantSong;
+if (incomingAssistantFeel !== null) document.getElementById('capVibe').value = incomingAssistantFeel;
+if ([incomingAssistantArtist, incomingAssistantSong, incomingAssistantFeel].some(value => value !== null)) {
+ generateCaptions();
+ ['capArtist','capSong','capVibe'].forEach(id => { const el=document.getElementById(id); if(el) toggleClearBtn(el); });
+}
+
+// === ANA PROGRAMDAN TEK YÖNLÜ PROJE VERİSİ ===
+function applyMainProject(data){
+ const map={artist:'capArtist',song:'capSong',feel:'capVibe'};
+ Object.entries(map).forEach(([k,id])=>{
+   if(data && data[k]!==undefined){ const el=document.getElementById(id); if(el) el.value=data[k]; }
+ });
+ generateCaptions();
+ ['capArtist','capSong','capVibe'].forEach(id=>{const el=document.getElementById(id); if(el) toggleClearBtn(el);});
+}
+window.addEventListener('message',e=>{
+ const d=e.data||{};
+ if(d.target==='4mevsim-assistant' && d.type==='PROJECT_STATE') applyMainProject(d.data);
+});
+if(window.parent && window.parent!==window){
+ window.parent.postMessage({source:'4mevsim-assistant',type:'REQUEST_MAIN_STATE',module:'assistant'},'*');
+}
+
 </script>
+
+<script>
+// Yazılabilir alanlarda tarayıcının önceki metin önerilerini engelle.
+(function(){
+  const selector='input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="tel"],input[type="number"],textarea:not([readonly])';
+  function disableTextHistory(root){
+    if(root.matches && root.matches('form')) root.setAttribute('autocomplete','off');
+    if(root.querySelectorAll) root.querySelectorAll('form').forEach(f=>f.setAttribute('autocomplete','off'));
+    const fields=[];
+    if(root.matches && root.matches(selector)) fields.push(root);
+    if(root.querySelectorAll) fields.push(...root.querySelectorAll(selector));
+    fields.forEach(el=>{
+      el.setAttribute('autocomplete','off');
+      el.setAttribute('autocorrect','off');
+      el.setAttribute('autocapitalize','off');
+      el.setAttribute('spellcheck','false');
+      el.setAttribute('data-lpignore','true');
+      el.setAttribute('data-1p-ignore','true');
+    });
+  }
+  function init(){
+    disableTextHistory(document);
+    new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)disableTextHistory(n)}))).observe(document.documentElement,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();
+</script>
+
 </body>
 </html>
