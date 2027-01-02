@@ -349,7 +349,7 @@ textarea {
             <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
         </div>
         <div class="input-wrap" style="width:100%;">
-            <input type="text" id="hisSelected" name="feeling_text_entry" class="input-kutucuk" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
+            <textarea id="hisSelected" name="feeling_text_entry" class="input-kutucuk" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();" style="height:42px;min-height:42px;max-height:42px;resize:none;overflow-y:hidden;"></textarea>
             <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
         </div>
         <input type="hidden" id="feel">
