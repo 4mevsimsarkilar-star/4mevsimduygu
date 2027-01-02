@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>4mevsimŞabloncu • NRA His Evreni V9.0</title>
+  <title>4mevsimŞabloncu • NRA His Evreni V10.0</title>
   
-  <script src="NRA-veriler.js"></script>
+  <script src="NRA-veriler.js?v=20270102-v10"></script>
 
   <style>
 /* KONTROL PANELİ RENKLİ VE EŞİT BOYUTLU BUTONLAR */
@@ -246,7 +246,7 @@ textarea {
       </div>
       <h1>
         <span>4mevsimşabloncu • NRAtölye</span>
-        <span>V9.0 • Videolarınıza Bilgi Girmenin En Kolay Yolu</span>
+        <span>V10.0 • Videolarınıza Bilgi Girmenin En Kolay Yolu</span>
       </h1>
     </div>
     <div class="actions">
@@ -1375,7 +1375,7 @@ function regenerate(){
 
   const btnKapak = document.querySelector('a[href*="Kapak Prompt Aracı"]');
   if (btnKapak) {
-      btnKapak.href = `Video Kapak Prompt Aracı.html?v=20270102-v9-studio&s=${encodeURIComponent(ownerInput)}&e=${encodeURIComponent(workInput)}`;
+      btnKapak.href = `Video Kapak Prompt Aracı.html?v=20270102-v10-studio&s=${encodeURIComponent(ownerInput)}&e=${encodeURIComponent(workInput)}`;
   }
 
   if(shortsMode){
@@ -2041,7 +2041,7 @@ function requestUnifiedModule(name){
   const feel=encodeURIComponent(document.getElementById('hisSelected')?.value||'');
   const target=name==='assistant'
     ? `Dijital İçerik Asistanı.html?s=${owner}&e=${work}&f=${feel}`
-    : `Video Kapak Prompt Aracı.html?v=20270102-v9-studio&s=${owner}&e=${work}`;
+    : `Video Kapak Prompt Aracı.html?v=20270102-v10-studio&s=${owner}&e=${work}`;
   window.location.href=target;
 }
 </script>
