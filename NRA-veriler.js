@@ -1617,10 +1617,6 @@ const RAW_DATA = {
       "Mavi Vatan Ufku"
     ],
     [
-      "🇹🇷͜͜͡͡✯",
-      "Memleket Ezgisi"
-    ],
-    [
       "🕯️",
       "Memleket Hasreti"
     ],
@@ -1785,10 +1781,6 @@ const RAW_DATA = {
       "Zarif Vatan Sevdası"
     ],
     [
-      "🪗",
-      "Anadolu Ezgisi"
-    ],
-    [
       "🛶",
       "Irmakta Türkü"
     ],
@@ -1838,6 +1830,14 @@ const RAW_DATA = {
     ]
   ],
   "muzik": [
+    [
+      "🇹🇷͜͜͡͡✯",
+      "Memleket Ezgisi"
+    ],
+    [
+      "🪗",
+      "Anadolu Ezgisi"
+    ],
     [
       "💝",
       "Kalbin Yankısı"
@@ -3391,10 +3391,6 @@ const RAW_DATA = {
       "Mat Sükûnet"
     ],
     [
-      "💎",
-      "Parlak Duygu"
-    ],
-    [
       "🖼️",
       "Porselen Duruş"
     ],
@@ -3501,10 +3497,6 @@ const RAW_DATA = {
     [
       "🌟",
       "Parlak Anlar"
-    ],
-    [
-      "💖",
-      "Sıcak Duygular"
     ],
     [
       "🍷",
@@ -3986,6 +3978,14 @@ const RAW_DATA = {
     ]
   ],
   "duygu": [
+    [
+      "💎",
+      "Parlak Duygu"
+    ],
+    [
+      "💖",
+      "Sıcak Duygular"
+    ],
     [
       "🩶",
       "Derin His"
