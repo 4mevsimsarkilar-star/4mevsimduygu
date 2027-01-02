@@ -123,7 +123,7 @@ textarea {
     .soul-access-actions button{min-height:40px}
     .soul-access-delete{background:#431b22!important;border-color:#9f3948!important;color:#fecaca!important}
     .soul-access-status{min-height:18px;margin-top:10px;color:#a9b3c2;font-size:12px;line-height:1.45}
-    .soul-access-box #soulAccessInput{background:#0f131a!important;color:#e9ecf1!important;color-scheme:dark;-webkit-text-fill-color:#e9ecf1!important;}
+    .soul-access-box #soulAccessInput{background:#0f131a!important;color:#e9ecf1!important;color-scheme:dark;-webkit-text-fill-color:#e9ecf1!important;-webkit-text-security:disc!important;}
     .soul-access-box #soulAccessInput:-webkit-autofill,
     .soul-access-box #soulAccessInput:-webkit-autofill:hover,
     .soul-access-box #soulAccessInput:-webkit-autofill:focus,
@@ -574,7 +574,7 @@ textarea {
     <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
     <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
     <label for="soulAccessInput">NRA erişim kodu</label>
-    <input id="soulAccessInput" name="nra-access-code" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" readonly placeholder="Erişim kodunu yaz">
+    <input id="soulAccessInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" readonly style="-webkit-text-security:disc" placeholder="Erişim kodunu yaz">
     <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
     <div class="soul-access-actions">
       <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
