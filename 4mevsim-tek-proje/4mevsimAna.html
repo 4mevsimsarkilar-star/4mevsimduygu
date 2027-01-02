@@ -581,9 +581,13 @@ textarea {
 <div id="soulAccessModal" class="soul-access-overlay" aria-hidden="true">
   <div class="soul-access-box" role="dialog" aria-modal="true" aria-labelledby="soulAccessTitle">
     <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
-    <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
+    <p>Erişim kodunu yalnızca bu cihazda saklamak için aşağıdaki seçeneği işaretle. OpenRouter API anahtarını buraya yazma.</p>
     <label for="soulAccessInput">NRA erişim kodu</label>
-    <input id="soulAccessInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" style="-webkit-text-security:disc" placeholder="Erişim kodunu yaz">
+    <input id="soulAccessInput" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Erişim kodunu yaz">
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;text-transform:none;letter-spacing:0;color:#dbeafe;font-size:13px;">
+      <input id="soulRememberDevice" type="checkbox" style="width:17px;height:17px;margin:0;accent-color:#22c55e;">
+      Bu cihazda beni hatırla
+    </label>
     <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
     <div class="soul-access-actions">
       <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
@@ -833,6 +837,7 @@ let shortsMode = false;
 
 const SOUL_API_URL = "https://4mevsim-nra-ai.vercel.app/api/soul-description";
 const SOUL_ACCESS_SESSION_KEY = "nra_ai_access_code_session";
+const SOUL_ACCESS_DEVICE_KEY = "nra_ai_access_code_device";
 const SOUL_LEGACY_STATE_KEY = "4mevsim_soul_description_v1";
 const SOUL_STATE_KEY = "4mevsim_soul_description_v2";
 // One-time legacy cleanup: stop older page copies from restoring the old saved paragraph.
@@ -894,16 +899,21 @@ function getSoulAccessCode(){
     const modal=$("#soulAccessModal");
     const input=$("#soulAccessInput");
     const status=$("#soulAccessStatus");
+    const remember=$("#soulRememberDevice");
     const useButton=$("#btnSoulAccessUse");
     const deleteButton=$("#btnSoulAccessDelete");
     const cancelButton=$("#btnSoulAccessCancel");
-    let savedCode="";
-    try{ savedCode=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
+    let savedCode="",deviceCode="";
+    try{ deviceCode=localStorage.getItem(SOUL_ACCESS_DEVICE_KEY)||""; }catch(_){}
+    try{ savedCode=deviceCode||sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
+    remember.checked=!!deviceCode;
     input.readOnly=false;
     input.value=savedCode;
-    status.textContent=savedCode
-      ?"Bu sekmede kayıtlı kod yüklendi. Kullanabilir veya silebilirsin."
-      :"Erişim kodunu gir. Sil düğmesi bu sekmede kayıtlı eski kodu temizler.";
+    status.textContent=deviceCode
+      ?"Bu cihazda kayıtlı kod yüklendi. Yeniden girmen gerekmiyor."
+      :savedCode
+        ?"Bu sekmede kayıtlı kod yüklendi. İstersen bu cihazda da hatırlatabilirsin."
+        :"Erişim kodunu gir. Bu cihazda hatırlat seçeneğiyle sonraki ziyaretlerde tekrar sorulmaz.";
     modal.style.display="flex";
     modal.setAttribute("aria-hidden","false");
 
@@ -925,14 +935,22 @@ function getSoulAccessCode(){
         input.focus();
         return;
       }
-      try{ sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code); }catch(_){}
+      try{
+        sessionStorage.setItem(SOUL_ACCESS_SESSION_KEY,code);
+        if(remember.checked) localStorage.setItem(SOUL_ACCESS_DEVICE_KEY,code);
+        else localStorage.removeItem(SOUL_ACCESS_DEVICE_KEY);
+      }catch(_){}
       finish(code);
     };
 
     deleteButton.onclick=()=>{
-      try{ sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY); }catch(_){}
+      try{
+        sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);
+        localStorage.removeItem(SOUL_ACCESS_DEVICE_KEY);
+      }catch(_){}
+      remember.checked=false;
       input.value="";
-      status.textContent="Kayıtlı erişim kodu silindi. Yeni kodu yazıp Kodu Kullan düğmesine basabilirsin.";
+      status.textContent="Kayıtlı erişim kodu bu cihazdan silindi. Yeni kodu yazıp Kodu Kullan düğmesine basabilirsin.";
       input.focus();
     };
 
@@ -989,7 +1007,7 @@ async function generateSoulSuggestion(){
     });
     const data=await response.json().catch(()=>({}));
     if(!response.ok){
-      if(response.status===401){ try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);}catch(_){} }
+      if(response.status===401){ try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);localStorage.removeItem(SOUL_ACCESS_DEVICE_KEY);}catch(_){} }
       throw new Error(data.error||"Yapay zekâ isteği başarısız oldu.");
     }
     const suggestion=limitSoulSuggestion(data.text);
