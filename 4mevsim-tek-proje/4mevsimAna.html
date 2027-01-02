@@ -316,7 +316,7 @@ textarea {
     <div class="soul-heading">
       <div>
         <label id="soulHeading">🎼 İçeriğin Ruhunu Anlat</label>
-        <p id="soulTypeHint" class="muted">Şarkının anlamını, duygusunu ve yorumunu anlatan özel tanıtım paragrafı.</p>
+        <p id="soulTypeHint" class="muted">Kısa ve öz tanıtım: 2–3 cümle, en fazla 350 karakter.</p>
       </div>
       <div class="soul-heading-actions">
         <span id="soulLockBadge" class="soul-lock-badge">🔒 Kilitli</span>
@@ -945,6 +945,26 @@ function getSoulAccessCode(){
     setTimeout(()=>input.focus(),50);
   });
 }
+function limitSoulSuggestion(value){
+  const clean=String(value||"").replace(/\\s+/g," ").trim();
+  if(!clean) return "";
+  const sentences=clean.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[clean];
+  let result="";
+  for(const raw of sentences.slice(0,3)){
+    const sentence=raw.trim();
+    if(!sentence) continue;
+    const candidate=result?result+" "+sentence:sentence;
+    if(candidate.length<=350){ result=candidate; continue; }
+    if(!result){
+      let short=sentence.slice(0,347);
+      const lastSpace=short.lastIndexOf(" ");
+      if(lastSpace>250) short=short.slice(0,lastSpace);
+      result=short.replace(/[ ,;:–-]+$/,"")+"…";
+    }
+    break;
+  }
+  return result.slice(0,350).trim();
+}
 async function generateSoulSuggestion(){
   const button=$("#btnSoulAI");
   const code=await getSoulAccessCode();
@@ -972,7 +992,7 @@ async function generateSoulSuggestion(){
       if(response.status===401){ try{sessionStorage.removeItem(SOUL_ACCESS_SESSION_KEY);}catch(_){} }
       throw new Error(data.error||"Yapay zekâ isteği başarısız oldu.");
     }
-    const suggestion=String(data.text||"").trim();
+    const suggestion=limitSoulSuggestion(data.text);
     if(!suggestion) throw new Error("Yapay zekâ boş yanıt verdi.");
     $("#soulText").value=existing?existing+"\n\n"+suggestion:suggestion;
     soulState.drafts[type]=$("#soulText").value;
