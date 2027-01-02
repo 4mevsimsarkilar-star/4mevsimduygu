@@ -669,6 +669,19 @@ let timerInterval, seconds=0;
 function startTimer(){ clearInterval(timerInterval); timerInterval=setInterval(()=>{ seconds++; let m=Math.floor(seconds/60), s=seconds%60; document.getElementById('timer').innerText=(m<10?'0'+m:m)+":"+(s<10?'0'+s:s); },1000); }
 function stopTimer(){ clearInterval(timerInterval); }
 renderCrm();
+// Ana Programdan doğrudan açıldığında gelen sanatçı/eser/his bilgilerini al.
+const sharedAssistantParams = new URLSearchParams(window.location.search);
+const incomingAssistantArtist = sharedAssistantParams.get('s');
+const incomingAssistantSong = sharedAssistantParams.get('e');
+const incomingAssistantFeel = sharedAssistantParams.get('f');
+if (incomingAssistantArtist !== null) document.getElementById('capArtist').value = incomingAssistantArtist;
+if (incomingAssistantSong !== null) document.getElementById('capSong').value = incomingAssistantSong;
+if (incomingAssistantFeel !== null) document.getElementById('capVibe').value = incomingAssistantFeel;
+if ([incomingAssistantArtist, incomingAssistantSong, incomingAssistantFeel].some(value => value !== null)) {
+ generateCaptions();
+ ['capArtist','capSong','capVibe'].forEach(id => { const el=document.getElementById(id); if(el) toggleClearBtn(el); });
+}
+
 // === ANA PROGRAMDAN TEK YÖNLÜ PROJE VERİSİ ===
 function applyMainProject(data){
  const map={artist:'capArtist',song:'capSong',feel:'capVibe'};
