@@ -661,13 +661,26 @@ const TYPE_MAP={
 function getDynamicHashtags(type, owner, work, feel, isShorts) {
     const toTag = (str) => {
         if (!str || str === "—") return "";
-        return "#" + str.split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
+        return "#" + str.split(/\\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
     };
-    const cleanFeel = feel ? feel.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim() : "";
-    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(cleanFeel)].filter(Boolean);
+    const cleanFeel = feel ? feel.replace(/[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]/gu, '').trim() : "";
+    const standardDescriptionTags = [
+      "#RuhumuDinlendirenŞarkılar",
+      "#CanlıPerformanslar",
+      "#TürkçeŞarkılar",
+      "#Nostalji",
+      "#UnutulmayanŞarkılar",
+      "#AşkaÖzlem",
+      "#MüzikKeyfi",
+      "#KalbeDokunanŞarkılar",
+      "#DuygusalŞarkılar",
+      "#Pop",
+      "#yerlişarkılar",
+      "#yabancışarkılar"
+    ];
+    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(cleanFeel), ...standardDescriptionTags].filter(Boolean);
     return [...new Set(tags)].join(" ");
 }
-
 const PIN_DEFAULT =
 `💬 Yorumlarınızla yalnız olmadığımızı hissediyor, daha iyisini yapmak için motive oluyoruz
 💖 Beğeni ve yorumlarınız bizim için çok kıymetli, desteğiniz için teşekkür ederiz 
