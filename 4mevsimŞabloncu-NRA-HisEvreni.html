@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>4mevsimŞabloncu • NRA His Evreni V10.0</title>
   
-  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v2"></script>
+  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v3"></script>
 
   <style>
 /* KONTROL PANELİ RENKLİ VE EŞİT BOYUTLU BUTONLAR */
@@ -191,6 +191,17 @@ textarea {
     .neo-actions, .neo-cats { display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
     .neo-catbtn, .neo-actionBtn { appearance:none; border:1px solid var(--line); background:#151a23; color:var(--text); padding:8px 14px; border-radius:12px; cursor:pointer; font-size:13px; font-weight:600; transition:0.2s; }
     .neo-catbtn.active { background:var(--match); border-color:var(--accent-neo); color:#fff; }
+    .neo-tools-panel { border:1px solid rgba(148,163,184,.22); border-radius:15px; background:rgba(15,23,34,.72); overflow:hidden; margin:7px 0 3px; }
+    .neo-tools-panel[open] { border-color:rgba(148,163,184,.38); }
+    .neo-tools-panel > summary { list-style:none; display:flex; align-items:center; gap:10px; min-height:46px; padding:10px 14px; cursor:pointer; user-select:none; }
+    .neo-tools-panel > summary::-webkit-details-marker { display:none; }
+    .neo-tools-title { color:var(--text); font-size:13px; font-weight:800; white-space:nowrap; }
+    .neo-tools-subtitle { color:var(--muted); font-size:11px; flex:1; }
+    .neo-tools-chevron { color:var(--accent-neo); font-size:19px; line-height:1; transition:transform .2s; }
+    .neo-tools-panel[open] .neo-tools-chevron { transform:rotate(180deg); }
+    .neo-tools-content { border-top:1px solid rgba(148,163,184,.16); padding:12px 14px; }
+    .neo-tools-content .neo-actions { margin-top:0 !important; }
+    .neo-tools-content .neo-actionBtn { min-height:38px; }
     .neo-category-heading { color:var(--muted); font-size:11px; letter-spacing:.09em; font-weight:800; margin:2px 0 -5px; }
     .neo-category-heading span { letter-spacing:0; font-size:11px; font-weight:500; margin-left:8px; }
     .neo-cats { max-height:155px; overflow-y:auto; padding:2px 2px 7px; }
@@ -456,17 +467,26 @@ textarea {
     <div class="neo-category-heading">HİS KATEGORİLERİ <span>Her başlıkta kayıt sayısı gösterilir.</span></div>
     <div class="neo-cats" id="neoCats"></div>
 
-    <div class="neo-actions" style="margin-top:5px;">
-      <button class="neo-actionBtn" onclick="openSubModal('addModal')">➕ Yeni His</button>
-      <button class="neo-actionBtn" id="btnFavFilter" onclick="toggleFavFilter()">⭐ Favoriler</button>
-      <button class="neo-actionBtn" onclick="showDerivativesMenu()">🌱 Türev Üret</button>
-      <button class="neo-actionBtn" style="color:var(--accent-neo)" onclick="pickRandomFeel()">🎲 Rastgele Seç</button>
-
-      <button class="neo-actionBtn" onclick="openFileLoader()">📥 Excel / CSV Yükle</button>
-
-      <button class="neo-actionBtn" onclick="exportXLSX()">📤 Dışa Aktar</button>
-      <button class="neo-actionBtn" style="color:var(--danger)" onclick="resetNeoSystem()">🔄 Sistemi Sıfırla</button>
-    </div>
+    <details class="neo-tools-panel">
+      <summary>
+        <span class="neo-tools-title">⚙️ His Evreni Araçları</span>
+        <span class="neo-tools-subtitle">Ekleme, favoriler, türev ve dosya işlemleri</span>
+        <span class="neo-tools-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="neo-tools-content">
+      <div class="neo-actions" style="margin-top:5px;">
+        <button class="neo-actionBtn" onclick="openSubModal('addModal')">➕ Yeni His</button>
+        <button class="neo-actionBtn" id="btnFavFilter" onclick="toggleFavFilter()">⭐ Favoriler</button>
+        <button class="neo-actionBtn" onclick="showDerivativesMenu()">🌱 Türev Üret</button>
+        <button class="neo-actionBtn" style="color:var(--accent-neo)" onclick="pickRandomFeel()">🎲 Rastgele Seç</button>
+  
+        <button class="neo-actionBtn" onclick="openFileLoader()">📥 Excel / CSV Yükle</button>
+  
+        <button class="neo-actionBtn" onclick="exportXLSX()">📤 Dışa Aktar</button>
+        <button class="neo-actionBtn" style="color:var(--danger)" onclick="resetNeoSystem()">🔄 Sistemi Sıfırla</button>
+      </div>
+      </div>
+    </details>
 
     <div class="neo-previews">
       <div class="neo-prev"><small>Seçili His (Şablona Aktarılacak)</small>
