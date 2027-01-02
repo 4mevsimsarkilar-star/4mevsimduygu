@@ -65,6 +65,19 @@
   .deriv-item { background:#161b22; padding:10px; border-radius:10px; border:1px solid var(--line); font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer; }
   #poolScrollTop { display:none; position:absolute; right:20px; bottom:20px; background:var(--accent); color:#000; width:35px; height:35px; border-radius:10px; cursor:pointer; z-index:10; align-items:center; justify-content:center; font-weight:bold; }
   #toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:var(--accent); color:#000; padding:12px 25px; border-radius:50px; font-weight:800; display:none; z-index:9999; }
+
+  /* 16 kategorili yeni His Evreni görünümü */
+  .category-heading { color:var(--muted); font-size:11px; letter-spacing:.09em; font-weight:800; margin:12px 0 -7px; }
+  .category-heading span { letter-spacing:0; font-size:11px; font-weight:500; margin-left:8px; }
+  .cats { justify-content:flex-start; max-height:160px; overflow-y:auto; overflow-x:hidden; padding:5px 4px 9px; scrollbar-width:thin; scrollbar-color:rgba(148,163,184,.7) rgba(255,255,255,.05); }
+  .cats::-webkit-scrollbar { width:8px; }
+  .cats::-webkit-scrollbar-track { background:rgba(255,255,255,.05); border-radius:10px; }
+  .cats::-webkit-scrollbar-thumb { background:rgba(148,163,184,.7); border-radius:10px; }
+  .catbtn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 12px; font-size:13px; }
+  .cat-count { display:inline-flex; align-items:center; justify-content:center; min-width:22px; padding:2px 6px; border-radius:7px; background:rgba(255,255,255,.09); color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+  .catbtn.active .cat-count { color:#fff; background:rgba(255,255,255,.16); }
+  @media(max-width:560px) { .cats { max-height:190px; gap:7px; } .catbtn { font-size:12px; padding:8px 10px; } }
+
 </style>
 </head>
 <body>
@@ -76,16 +89,8 @@
 <div class="slogan-top">Videonuzun İnternette Bulunmasının En Kolay Yolu</div>
 
 <div class="wrap">
-  <div class="cats" id="cats">
-    <button class="catbtn active" data-cat="all">🪶 Tümü</button>
-    <button class="catbtn" data-cat="kalp">💞 Duygular • Kalp Evreni</button>
-    <button class="catbtn" data-cat="vatan">🇹🇷͜͜͡͡✯ Vatan Sevdalısı</button>
-    <button class="catbtn" data-cat="muzik">🎶 Müzik • Ses Evreni</button>
-    <button class="catbtn" data-cat="atmosfer">🍃 Ambiyans • Doğanın Dili</button>
-    <button class="catbtn" data-cat="doku">🍂 Doku • Duyusal Hisler</button>
-    <button class="catbtn" data-cat="mevsim">🌿 Mevsimler • Doğa Evreni</button>
-    <button class="catbtn" data-cat="genel">📜 Genel</button>
-  </div>
+  <div class="category-heading">HİS KATEGORİLERİ <span>Her başlıkta kayıt sayısı gösterilir.</span></div>
+  <div class="cats" id="cats"></div>
 
   <div class="actions">
     <button class="actionBtn" onclick="openModal('addModal')">➕ Yeni His</button>
@@ -137,15 +142,7 @@
     <label>HİS BAŞLIĞI</label>
     <input type="text" id="newTitle" placeholder="His başlığını yazın...">
     <label>KATEGORİ</label>
-    <select id="newCat">
-        <option value="kalp">Duygular • Kalp Evreni</option>
-        <option value="vatan">Vatan Sevdalısı</option>
-        <option value="muzik">Müzik • Ses Evreni</option>
-        <option value="atmosfer">Ambiyans • Doğanın Dili</option>
-        <option value="doku">Doku • Duyusal Hisler</option>
-        <option value="mevsim">Mevsimler • Doğa Evreni</option>
-        <option value="genel">Genel</option>
-    </select>
+    <select id="newCat"></select>
     <div style="display:flex; gap:10px; margin-top:20px;">
         <button class="actionBtn" style="flex:2; background:var(--copy); color:#000;" onclick="saveNew()">💾 Ekle</button>
         <button class="actionBtn" style="flex:1;" onclick="closeModals()">Kapat</button>
@@ -161,15 +158,7 @@
     <label>HİS BAŞLIĞI</label>
     <input type="text" id="editTitle">
     <label>KATEGORİ TAŞI</label>
-    <select id="editCat">
-        <option value="kalp">Duygular • Kalp Evreni</option>
-        <option value="vatan">Vatan Sevdalısı</option>
-        <option value="muzik">Müzik • Ses Evreni</option>
-        <option value="atmosfer">Ambiyans • Doğanın Dili</option>
-        <option value="doku">Doku • Duyusal Hisler</option>
-        <option value="mevsim">Mevsimler • Doğa Evreni</option>
-        <option value="genel">Genel</option>
-    </select>
+    <select id="editCat"></select>
     <div style="display:grid; gap:10px; margin-top:20px;">
         <button class="actionBtn" style="background:var(--copy); color:#000;" onclick="updateFeel()">💾 Güncelle</button>
         <button class="actionBtn" style="background:var(--danger); color:#fff;" onclick="deleteFeel()">🗑️ Sil</button>
@@ -229,6 +218,33 @@ const RAW_DATA = {
     vatan: [["🇹🇷͜͜͡͡✯","Vatan Sevdalısı"],["💖","Bayrak Aşkı"],["🎖️","İstiklal Ruhu"],["🇹🇷","Türk’ün Kalbi"],["🌅","Sıla Hasreti"],["🕯️","Gurbet Duaları"],["🌊","Mavi Vatan Dalgası"],["🌬️","Yurdun Rüzgârı"],["🌻","Anadolu Güneşi"],["🌉","Köprüde Buluşma"],["🏡","Evin Yolu"],["🚂","Sılaya Giden Tren"],["🧭","Yönümü Bulurum"],["🥁","Mehter Yankısı"],["🏞️","Anadolu Esintisi"],["🕌","Minare Gölgesi"],["🎇","Bağımsızlık Ateşi"],["🌄","Dağların Gururu"],["🌾","Toprağın Sevdası"],["🎗️","Ecdadın İzleri"],["🕰️","Asırların Sesi"],["🌌","Yıldızlı Hudut"],["🌙","Gece Nöbeti"],["🧣","Yurdumun Sıcağı"],["🧭","Köklerime Dönüş"],["🌆","Şehrin Bayrağı"],["🌿","Toprağa Selam"],["🌾","Harman Vakti"],["🏔️","Zirvede Hilal"],["🌀","Gönülde Devir"],["🧭","Hudut Çizgisi"],["⚓","Sahilde Nöbet"],["🛡️","Yüreğin Zırhı"],["🪙","Hatıra Lirası"],["🛤️","Demiryolu Ninnisi"],["🪆","Sandığın Sırları"],["🧿","Gözümün Nuru"],["🌠","Hilale Dilek"],["🌤️","Güne Doğar Bayrak"],["🌙","Geceye Sarılan Yurt"],["🏠","Kapım Memleket"],["📯","Zafer Melodisi"],["🎺","Mehter Rüzgarı"],["🪖","Nöbette Sessiz Dua"],["🎖️","Emanet Ruhu"],["🩶","Sessiz Fedakârlık"]],
     genel: [["🌟","Işıltılı"],["💫","Büyülü Hisler"]]
 };
+const NRA_CATEGORIES = {"ask":"💗 Aşk & Sevgi","ozlem":"💌 Özlem & Hasret","huzun":"🌧️ Hüzün & Kırgınlık","neshe":"🌞 Neşe & Coşku","huzur":"🕊️ Huzur & Dinginlik","umut":"🌱 Umut & İlham","maneviyat":"🤲 Maneviyat & Dua","dostluk":"🤝 Dostluk & Bağlar","vatan":"🇹🇷 Vatan & Memleket","muzik":"🎶 Müzik & Sanat","doga":"🌿 Doğa & Mevsimler","duyu":"🧵 Duyular & Dokular","hatira":"📜 Hatıralar & Nostalji","mekan":"🌙 Atmosfer & Mekân","gucluk":"🛡️ Güç & Özgürlük","duygu":"✨ Ruh Hâlleri"};
+function classifyNRAFeel(title){
+  const t=String(title||"").toLocaleLowerCase("tr-TR").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[’']/g,"");
+  const manual={"derin his":"duygu","saf duygu":"duygu","masumiyet":"duygu","ruhun rengi":"duygu","nazik gulus":"neshe","gozu yasli":"huzun","icimdeki ates":"ask","icimdeki yangin":"ask","icten his":"duygu","masum gulus":"neshe","nese":"neshe","saf duygular":"duygu","ruhsal derinlik":"huzur","tatli duygular":"ask","kalbi kirilmis":"huzun","evin yolu":"ozlem","topraga selam":"vatan","harman vakti":"doga","demiryolu ninnisi":"muzik","sandigin sirlari":"hatira","emanet ruhu":"vatan","atillanin torunu":"vatan","kutlu yolda":"maneviyat","kutlu yon":"maneviyat","ozgurlugun kalbi":"gucluk","topragin andi":"vatan","duygusal ahenk":"muzik","ruhun muzigi":"muzik","duygulu":"duygu","belirsiz duygu":"duygu","ozgurlugun kanatlari":"gucluk","isilti":"duyu","nazik his":"duygu","ruh aynasi":"duygu","odun catirdisi":"doga","ani":"hatira","ani dolu":"hatira","sozsuz anlam":"duygu","zarif his":"duygu","gizemli ani":"hatira","sansli an":"neshe","badem cicegi":"doga","acan gulus":"neshe","altin gun":"doga","derin altin gun":"doga","gun donumu":"doga","saf altin gun":"doga","sonsuz altin gun":"doga","isiltili":"duyu","degeri an":"duygu","derin":"duygu","derin doygun":"duyu","derin mavi":"mekan","derin uyku":"huzur","doygun":"duyu","duygusal derinlik":"duygu","duygusal cokus":"huzun","erir gibi":"ask","gizemli":"mekan","gizemli doygun":"duyu","hassasiyet":"duygu","isiltili duygular":"neshe","icli":"huzun","nezaketli":"dostluk","ozgur":"gucluk","sonsuz doygun":"duyu","yogun":"duygu","yumusak kanat":"huzur","zarif":"duygu","zarif doygun":"duyu","gozum園nuru":"ask","geceeye sarilan yurt":"vatan","gonul egzisi":"muzik","yurdumun sicagi":"vatan","anayurdun safagi":"vatan","asaletin izleri":"vatan","uzak":"ozlem","zarif cerceve":"duyu","hafif buyu":"mekan","hafif kopuk":"duyu","masalsi":"mekan","kibleye duran yurt":"maneviyat","ruh esi":"ask","cift kalp":"ask","romantik hasret":"ozlem","gece nobeti":"gucluk","sahilde nobet":"gucluk","nobet basinda":"gucluk","nobet vakti":"gucluk","cesaretin sesi":"gucluk","zafere inanc":"gucluk","vatan savunmasi":"vatan","mavi vatan":"vatan","anadolu ezgisi":"muzik","memleket ezgisi":"muzik","sıcak duygular":"duygu","parlak duygu":"duygu"};
+  if(manual[t]) return manual[t];
+  const rules=[
+    ["vatan",/(vatan|bayrak|istiklal|anadolu|memleket|yurt|yurd|hudut|ecdad|bozkurt|mehter|hilal|toros|milli|sehit|donanma|bozkir|ata yurdu|ata mirasi|tore|turk|anayurd|topraga selam|atilla|sehrin bayragi|koklerime)/],
+    ["maneviyat",/(dua|tespih|ezan|manevi|ruhani|husu|kutsal|kible|nazar|goz degmesin|ruhun gidasi|kalpten dua|sessiz bir dua|nobette sessiz dua)/],
+    ["muzik",/(turku|muzik|nota|melodi|nagme|ritim|akor|sarki|keman|piyano|rock|caz|beste|plak|saz|kaval|radyo|tini|telin|sahne|sanat|armoni|ezgi|ses|yanki|frekans|tempo|dinleti|dinlemeler|kalbimin zili|kalbin muzigi|kalpten dudaga|sozlerin buyusu|akustik)/],
+    ["dostluk",/(dost|arkadas|kardes|birlikte|birlik|bag$|baglar|saril|yakinlik|bulus|kalplerin uyumu|ruh ikizi|cift kalp|nesilden nesile|sevgi zinciri|sonsuz bag|sadik dost|siki dost)/],
+    ["huzun",/(huzun|melankoli|melankolik|kirik|kirgin|sitem|mahzun|gozyas|yara|yarali|sizlayan|sizi|efkar|solgun|solan|yorgun|dramatik|karanlik|buruk|sessiz ciglik|sonuk|acili|yitik|gozu yasli)/],
+    ["ozlem",/(ozlem|hasret|gurbet|ayrilik|uzaklik|kavus|yolcu|yalniz|sila|dunyadan uzak|uzaklardaki|yola dusen|uzak ask)/],
+    ["ask",/(ask|sevgi|sevda|asik|romantik|tutku|tutkulu|opucuk|kalp|kalbe|kalbin|kalpten|kalpler|yurek|gonul|ilk dokunus|samimi|ictenlik|hayranlik|sevgili|sevdalan|ruh esi|sabit ask|gozumun nuru|dudaktan kalbe|kalbe fisilti|kalbin hediyesi|sonsuz soz)/],
+    ["neshe",/(nesenin|neseli|cosku|coskulu|heyecan|enerji|enerjik|canli|dans|keyif|hareketli|pozitif|senlik|yukselen enerji|minnettar|sevin|mutlu|gulumseyen|ac an gul|gunesli kalp)/],
+    ["umut",/(umut|ilham|hayal|dus|dilek|baslangic|isik|aydinlik|filiz|uyan|tazelen|ufuk|yolumu bul|yonumu bul|safakta umut|ilk isik)/],
+    ["gucluk",/(azim|cesur|cesaret|guclu|kuvvet|ozgurluk|hurriyet|bagimsizlik|kahraman|savunma|fedakarlik|nobet|yemin|zirh|ugurla yuruyus|zafere|zafer)/],
+    ["hatira",/(hatira|ani|anilar|nostalji|eski|gecmis|zamanin|tarihin|sandik|radyo gunleri|donmus|kadim miras|hatirasi)/],
+    ["doga",/(bahar|yaz|kis|sonbahar|mevsim|dogal|doga|toprak|orman|dag|yayla|cicek|yaprak|ruzgar|esinti|yagmur|gokyuzu|gok gurultusu|bulut|gunes|safak|gun dogumu|gunbatimi|ay isigi|dolunay|yildiz|irmak|kiyi|dalga|deniz|col|otlar|arpa|hasat|bagbozumu|badem|aycicek|kirlangic|kamp|agac|gul kokusu|tasin nabzi|sahil)/],
+    ["duyu",/(doku|dokunus|sicak|soguk|serin|ipek|kadife|keten|porselen|tul|parilti|parlak|renk|koku|cay|corba|ayran|balin|tuz|kilim|buhar|yansima|taneli|puruz|hafiflik|damla|kor ates|sac|saten|ahsap|duyusal|mat |saflik|tuy|korunakli|doygun)/],
+    ["mekan",/(gece|aksam|sabah|sehir|sokak|liman|rihtim|kopru|ufuk|sis|los|golge|firtina|uzamsal|alan|atmosfer|yolculuk|son durak|goksel|kozmik|gecenin|geceyle|gunun son isigi|hava|azalan gece|gece karasi|asil hava|buyulu)/],
+    ["huzur",/(huzur|dingin|sakin|sukunet|sessizlik|sessiz|rahat|ferah|icsel|nefes|merhamet|sefkat|dinginlik|huzurlu|uykulu)/]
+  ];
+  for(const [id,re] of rules) if(re.test(t)) return id;
+  return "duygu";
+}
+
 function prepareInitialFeels() {
     let initial = [];
     let idCounter = 0;
@@ -241,7 +257,7 @@ function prepareInitialFeels() {
                     id: ++idCounter, 
                     e: item[0], 
                     t: item[1], 
-                    c: cat, // Burası RAW_DATA'daki anahtarı (genel, kalp vb.) alır
+                    c: classifyNRAFeel(item[1]), // Yeni 16 kategorili anlam sınıflandırması
                     fav: false
                 });
             }
@@ -250,9 +266,55 @@ function prepareInitialFeels() {
     return initial;
 }
 let FEELS = JSON.parse(localStorage.getItem(LS_KEY)) || prepareInitialFeels();
+// Eski kategori anahtarlarını yeni 16 kategoriye taşı; kayıt kimlikleri ve favoriler korunur.
+let categoryMigrationChanged = false;
+FEELS.forEach(f => {
+    const nextCategory = NRA_CATEGORIES[f.c] ? f.c : classifyNRAFeel(f.t);
+    if (f.c !== nextCategory) { f.c = nextCategory; categoryMigrationChanged = true; }
+});
+if (categoryMigrationChanged) localStorage.setItem(LS_KEY, JSON.stringify(FEELS));
 let pinnedId = null, activeCat = 'all', favOnly = false;
 
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(FEELS)); }
+
+function renderCategoryControls() {
+    const box = document.getElementById('cats');
+    if (!box) return;
+    if (activeCat !== 'all' && !NRA_CATEGORIES[activeCat]) activeCat = 'all';
+    const counts = { all: FEELS.length };
+    FEELS.forEach(f => { counts[f.c] = (counts[f.c] || 0) + 1; });
+    box.replaceChildren();
+    [['all', '🪶 Tümü'], ...Object.entries(NRA_CATEGORIES)].forEach(([id, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'catbtn' + (activeCat === id ? ' active' : '');
+        btn.dataset.cat = id;
+        const name = document.createElement('span');
+        name.className = 'cat-label';
+        name.textContent = label;
+        const count = document.createElement('span');
+        count.className = 'cat-count';
+        count.textContent = (counts[id] || 0).toLocaleString('tr-TR');
+        btn.append(name, count);
+        box.appendChild(btn);
+    });
+}
+
+function populateCategorySelects() {
+    ['newCat', 'editCat'].forEach(id => {
+        const select = document.getElementById(id);
+        if (!select) return;
+        const current = select.value;
+        select.replaceChildren();
+        Object.entries(NRA_CATEGORIES).forEach(([value, label]) => {
+            const option = document.createElement('option');
+            option.value = value;
+            option.textContent = label;
+            select.appendChild(option);
+        });
+        select.value = NRA_CATEGORIES[current] ? current : 'ask';
+    });
+}
 
 function showAlert(title, msg, icon = "⚠️") {
     document.getElementById('alertTitle').innerText = title;
@@ -262,6 +324,7 @@ function showAlert(title, msg, icon = "⚠️") {
 }
 
 function render() {
+  renderCategoryControls();
   const container = document.getElementById('chips');
   container.innerHTML = '';
   
@@ -273,7 +336,7 @@ function render() {
     chip.className = `chip ${pinnedId === f.id ? 'pinned' : ''}`;
     
     // Arama için gizli veri ekliyoruz (Küçük harf başlık + emoji)
-    chip.dataset.search = (f.t + f.e).toLowerCase(); 
+    chip.dataset.search = (f.t + ' ' + f.e + ' ' + (NRA_CATEGORIES[f.c] || '')).toLocaleLowerCase('tr-TR'); 
     chip.dataset.id = f.id;
     chip.dataset.cat = f.c;
     chip.dataset.fav = f.fav;
@@ -357,10 +420,8 @@ function applyFilters() {
         
         // ARAMA MANTIĞI DÜZELTMESİ:
         // Hem başlığı, hem emojiyi, hem de ikisinin birleşimini kontrol eder.
-        const combined = (f.e + " " + f.t).toLowerCase(); 
-        const matchesSearch = f.t.toLowerCase().includes(q) || 
-                              f.e.includes(q) || 
-                              combined.includes(q);
+        const combined = (f.e + " " + f.t + " " + (NRA_CATEGORIES[f.c] || "")).toLocaleLowerCase('tr-TR');
+        const matchesSearch = combined.includes(q);
         
         const visible = (activeCat === 'all' || f.c === activeCat) && 
                         matchesSearch && 
@@ -541,7 +602,9 @@ function importXLSX(input) {
                 }
 
                 // 2. KATEGORİ TEMİZLEME (11 -> 7 Düşüşü Sağlar)
-                let finalCat = rawC.replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase().trim();
+                const cleanCategory = rawC.toLocaleLowerCase('tr-TR').trim();
+                const labelMatch = Object.entries(NRA_CATEGORIES).find(([, label]) => label.toLocaleLowerCase('tr-TR') === cleanCategory);
+                const finalCat = NRA_CATEGORIES[cleanCategory] ? cleanCategory : (labelMatch ? labelMatch[0] : classifyNRAFeel(rawT));
 
                 // 3. MÜKERRER KONTROLÜ (932 -> 907 Düşüşü Sağlar)
                 if (!FEELS.some(f => f.t.toLowerCase() === rawT.toLowerCase())) {
@@ -647,6 +710,7 @@ document.querySelector('.chips').addEventListener('scroll', function() {
 window.addEventListener('scroll', function() {
     // Sayfa geneli kaydırma kontrolleri buraya gelebilir
 });
+populateCategorySelects();
 render();
 </script>
 </body>
