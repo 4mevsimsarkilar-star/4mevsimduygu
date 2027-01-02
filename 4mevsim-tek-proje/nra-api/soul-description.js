@@ -170,30 +170,61 @@ function uniqChannel(items){const seen=new Set();return items.filter(x=>{const k
 function answerPrompt(input,evidence){
  const kind=classifyContent(input.type);
  const typeRules={
-  song:'Şarkı/ilahi/kaside: yorumcu, söz, besteci, makam ve usulü yalnızca kaynak açıkça doğruluyorsa belirt. Söz metni veya açıklama yoksa sözlerin anlamı hakkında iddia kurma.',
-  poem:'Şiir: şair, şiirin teması, imge ve duygu yönünü yalnızca şiir metni veya güvenilir kaynak destekliyorsa anlat. Başka bir şiirle karıştırma.',
-  story:'Öykü/hikâye: yazar, olay örgüsü, karakter ve temayı yalnızca metin, yayınevi tanıtımı veya güvenilir katalog açıklaması destekliyorsa belirt. Sadece kitap kaydı varsa olay örgüsü uydurma.',
-  film:'Film: yönetmen, oyuncu, yapım yılı ve konuyu yalnızca güvenilir film/katalog kaydı veya birincil kaynak destekliyorsa belirt.',
-  ambience:'Ambiyans: ses ve görüntü atmosferini yalnızca video açıklaması veya kayıt bilgileri destekliyorsa anlat; görüntüde/seste olmayan ayrıntı uydurma.',
-  general:'İçerik: türüne uygun, kaynaklarda açıkça doğrulanan bilgileri kullan.'
+  song:'Şarkı/ilahi/kaside: sözlerin anlamı, besteci, makam, usul, tarih veya kayıt bilgisi yalnızca kaynak açıkça destekliyorsa yaz. Sözleri görmediysen şarkının sözlerini anlatma; başlığın çağrıştırdığı duygudan öznel biçimde söz edebilirsin.',
+  poem:'Şiir: gerçek temayı, dizeleri ve imgeleri kaynak veya şiir metni destekliyorsa anlat. Bunlar yoksa yalnızca başlığın çağrışımından hareketle öznel bir tanıtım taslağı yaz.',
+  story:'Öykü/hikâye: olay örgüsü, karakter ve son hakkında kaynak veya metin yoksa hiçbir ayrıntı uydurma. Başlığın uyandırdığı merak ve okuma hissi üzerinden öznel bir tanıtım taslağı yaz.',
+  film:'Film: yönetmen, oyuncu, yapım yılı ve olay örgüsünü kaynak desteklemiyorsa uydurma. Başlık ve kullanıcının verdiği bilgilerden hareketle öznel bir tanıtım taslağı yaz.',
+  ambience:'Ambiyans: kayıtta doğrulanmayan sesleri, mekânları veya görüntüleri anlatma. Başlık ve seçilen atmosferden hareketle öznel bir tanıtım taslağı yaz.',
+  general:'Doğrulanmış ayrıntıları kullan; kaynak yetersizse başlık ve verilen bilgilerle sınırlı, öznel bir tanıtım taslağı yaz.'
  };
  return[
-  'Sen Türkçe içerikler için dikkatli bir araştırma ve tanıtım editörüsün.',
-  'Aşağıdaki kaynaklar tek bilgi dayanağın. Kendi hafızandan, tahmininden veya genel klişelerden bilgi ekleme.',
+  'Sen Türkçe içerikler için dikkatli ama üretken bir tanıtım editörüsün.',
+  'Öncelik kullanıcıya düzenleyebileceği kısa bir taslak vermektir; kaynak az diye boş yanıt verme ve abstain döndürme.',
+  'Kaynaklarda desteklenen somut bilgileri kullanabilirsin. Desteklenmeyen gerçek iddiaları, alıntıları, sözleri, olayları, karakterleri, besteciyi, makamı, tarihi veya teknik ayrıntıları kesin bilgi gibi yazma.',
+  'Kaynaklar yetersizse yalnızca kullanıcının verdiği tür, başlık, sanatçı/yazar adı ve seçtiği duygu ile başlığın çağrıştırdığı öznel izlenimlerden yararlan. Böyle bir durumda "başlığının çağrıştırdığı..." gibi doğal ifadeler kullan; gerçek içeriği biliyormuş gibi davranma.',
   typeRules[kind]||typeRules.general,
-  'Başlık, yazar/sanatçı/üretici ve eser eşleşmesini kontrol et. Sadece aynı ada sahip başka bir esere ait kaynağı kullanma.',
-  'Kaynaklar çelişiyorsa tartışmalı bilgiyi kullanma. Yeterli içerik kanıtı yoksa {"abstain":true,"reason":"Yeterli doğrulanmış bilgi bulunamadı."} döndür.',
-  'Yeterli kanıt varsa videoya özel, doğal Türkçe bir tanıtım yaz. En fazla iki kısa cümle ve 175 karakter. Klişe, genel övgü, hayalî olay örgüsü veya kaynakta olmayan özellik kullanma.',
-  'Yalnızca JSON döndür: {"abstain":false,"text":"...","usedSources":[1,2]}. usedSources yalnızca cümlede gerçekten dayandığın kaynak numaraları olsun.',
-  'İçerik türü: '+input.type,'Yazar/sanatçı/üretici/yorumcu: '+input.owner,'Eser/başlık: '+input.work,'Ek bilgi/bağlantı: '+(input.album||'Belirtilmedi'),'Kullanıcının seçtiği his (kanıt değildir): '+(input.feel||'Belirtilmedi'),
-  'ARAŞTIRMA KAYNAKLARI:',evidence
- ].join('\n');
+  'Başlık ve sanatçı/yazar eşleşmesini kontrol et; aynı adlı başka bir eserin bilgisini bu içeriğe taşıma.',
+  'En fazla iki kısa cümle ve toplam 200 karakter. Doğal, sıcak, içeriğe özel ve düzenlenebilir bir tanıtım yaz. Klişe övgü ve yapay açıklamalardan kaçın.',
+  'Yalnızca JSON döndür: {"abstain":false,"text":"...","usedSources":[]}. Yalnızca gerçekten kullandığın kaynak numaralarını usedSources alanına ekle; kaynak kullanmadıysan boş dizi bırak. Kaynak numaralarını metne yazma.',
+  'İçerik türü: '+input.type,'Yazar/sanatçı/üretici/yorumcu: '+input.owner,'Eser/başlık: '+input.work,'Ek bilgi/bağlantı: '+(input.album||'Belirtilmedi'),'Kullanıcının seçtiği his: '+(input.feel||'Belirtilmedi'),
+  'ARAŞTIRMA KAYNAKLARI (varsa):',evidence||'Bu aramada kullanılabilir doğrulanmış kaynak bulunamadı.'
+ ].join('\\n');
 }
-
 function parseJson(raw){const s=String(raw||'').replace(/^\x60{3}(?:json)?/i,'').replace(/\x60{3}$/,'').trim(),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<=a)return null;try{return JSON.parse(s.slice(a,b+1));}catch(_){return null;}}
-async function geminiText(prompt,key){const u=GOOGLE_API+encodeURIComponent(MODEL)+':generateContent?key='+encodeURIComponent(key);const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(30000),body:JSON.stringify({systemInstruction:{parts:[{text:'Do not browse. Do not invent facts. Use only supplied source evidence. Output valid JSON.'}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.1,maxOutputTokens:300,responseMimeType:'application/json'}})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(clean(j?.error?.message||'Gemini metin üretimi başarısız.',240));e.status=r.status;throw e;}return(j?.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('\n');}
-async function openRouterFree(prompt){const key=process.env.OPENROUTER_API_KEY||'';if(!key)throw new Error('OpenRouter ücretsiz yedek modeli tanımlı değil.');const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://4mevsimsarkilar-star.github.io','X-Title':'4mevsimŞabloncu'},signal:AbortSignal.timeout(30000),body:JSON.stringify({model:'openrouter/free',temperature:.1,max_tokens:300,messages:[{role:'system',content:'Do not browse. Do not invent facts. Use only supplied source evidence. Output valid JSON.'},{role:'user',content:prompt}]})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('Ücretsiz yedek model kullanılamıyor: '+clean(j?.error?.message||r.statusText,160));return j?.choices?.[0]?.message?.content||'';}
-function limitText(text,refs){let s=clean(text,500);const sentences=s.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[s];s=sentences.slice(0,2).map(x=>x.trim()).filter(Boolean).join(' ');const ids=[...new Set(refs)].filter(x=>Number.isInteger(x)&&x>0).sort((a,b)=>a-b);if(!s||!ids.length)return '';const tail=' ['+ids.join(',')+']',max=200-tail.length;if(s.length>max){let cut=s.slice(0,max-1),space=cut.lastIndexOf(' ');if(space>100)cut=cut.slice(0,space);s=cut.replace(/[ ,;:–-]+$/,'')+'…';}return s+tail;}
+async function geminiText(prompt,key){const u=GOOGLE_API+encodeURIComponent(MODEL)+':generateContent?key='+encodeURIComponent(key);const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(30000),body:JSON.stringify({systemInstruction:{parts:[{text:'Do not invent verifiable facts. If source evidence is incomplete, write a clearly subjective and editable draft using only user-provided metadata and associations to the title. Never fabricate lyrics, plot, characters, dates, credits or technical details. Output valid JSON.'}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.1,maxOutputTokens:300,responseMimeType:'application/json'}})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(clean(j?.error?.message||'Gemini metin üretimi başarısız.',240));e.status=r.status;throw e;}return(j?.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('\n');}
+async function openRouterFree(prompt){const key=process.env.OPENROUTER_API_KEY||'';if(!key)throw new Error('OpenRouter ücretsiz yedek modeli tanımlı değil.');const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://4mevsimsarkilar-star.github.io','X-Title':'4mevsimŞabloncu'},signal:AbortSignal.timeout(30000),body:JSON.stringify({model:'openrouter/free',temperature:.1,max_tokens:300,messages:[{role:'system',content:'Do not invent verifiable facts. If source evidence is incomplete, write a clearly subjective and editable draft using only user-provided metadata and associations to the title. Never fabricate lyrics, plot, characters, dates, credits or technical details. Output valid JSON.'},{role:'user',content:prompt}]})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('Ücretsiz yedek model kullanılamıyor: '+clean(j?.error?.message||r.statusText,160));return j?.choices?.[0]?.message?.content||'';}
+function limitText(text){
+ let s=clean(text,500);
+ const sentences=s.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[s];
+ s=sentences.slice(0,2).map(x=>x.trim()).filter(Boolean).join(' ');
+ if(s.length>200){let cut=s.slice(0,199),space=cut.lastIndexOf(' ');if(space>110)cut=cut.slice(0,space);s=cut.replace(/[ ,;:–-]+$/,'')+'…';}
+ return s.trim();
+}
+function fallbackDraft(input){
+ const kind=classifyContent(input.type),title=titleOnly(input.work||input.album,input.owner),artist=clean(input.owner,90),mood=clean(input.feel,35);
+ const name=title?'“'+title+'”':'Bu içerik';
+ let a='',b='';
+ if(kind==='song'){
+  a=name+', başlığının çağrıştırdığı '+(mood||'özlem')+' duygusuyla dinleyeni kendi hatıralarına götürüyor.';
+  b=(artist?artist+' yorumuyla ':'')+'bu eseri sizde bıraktığı hislerle yeniden keşfedin.';
+ }else if(kind==='poem'){
+  a=name+', '+(mood||'derin')+' duygu ve düşüncelere kapı aralayan bir şiir olarak tanıtılabilir.';
+  b=(artist?artist+' imzasını taşıyan bu şiiri':'Bu şiiri')+' dizelerin sizde bıraktığı izlerle keşfedin.';
+ }else if(kind==='story'){
+  a=name+', okuru kendi dünyasına davet eden bir öykü olarak tanıtılabilir.';
+  b=(artist?artist+' tarafından yazılan bu öyküyü':'Bu öyküyü')+' gerçek olayları ve karakterleriyle keşfedin.';
+ }else if(kind==='film'){
+  a=name+', izleyiciyi kendi hikâyesine davet eden bir yapım olarak tanıtılabilir.';
+  b='Filmin gerçek konusu ve oyuncularıyla ilgili ayrıntıları izledikten sonra bu metne ekleyebilirsiniz.';
+ }else if(kind==='ambience'){
+  a=name+', '+(mood||'sakin')+' bir atmosfer arayanlara hitap eden bir dinleme deneyimi olarak tanıtılabilir.';
+  b='Ses ve görüntüdeki ayrıntılarla bu tanıtımı kişiselleştirebilirsiniz.';
+ }else{
+  a=name+', kendi çağrışımları ve bıraktığı duyguyla tanıtılabilecek özel bir içerik.';
+  b='İçeriğin gerçek ayrıntılarını ekleyerek bu taslağı zenginleştirebilirsiniz.';
+ }
+ return limitText(a+' '+b);
+}
 module.exports=async function(req,res){
  if(!cors(req,res))return reply(res,403,{error:'Bu kaynaktan isteğe izin verilmiyor.'});
  if(req.method==='OPTIONS'){res.statusCode=204;return res.end();}
@@ -256,11 +287,8 @@ module.exports=async function(req,res){
   const enoughEvidence= (hasContentEvidence&&independentCount>=2&&informative.length>=2) ||
    (videos.length>=2&&videos.some(x=>(x.transcript||'').length>=350||(x.description||'').length>=650)) ||
    (kind==='ambience'&&videos.length>=2&&videos.every(x=>(x.description||'').length>=120));
-  if(!enoughEvidence){
-   const p={error:'Bu içerik için yazar/eser eşleşmesini ve içeriği doğrulayacak yeterli bağımsız kaynak bulamadım. Tahminî metin üretmedim.',sources:sources.map(x=>({title:x.title,url:x.url}))};
-   cache.set(key,{at:Date.now(),ttl:300000,status:422,payload:p});
-   return reply(res,422,p);
-  }
+  // Kaynak eşiği araştırma seviyesini belirler; kullanıcıya taslak vermeyi engellemez.
+  const limitedEvidence=!enoughEvidence;
   const evidence=sources.map((x,i)=>[
    '['+(i+1)+'] '+x.title+' — '+(x.channel||x.domain||'Kaynak'),
    'Bağlantı: '+x.url,
@@ -269,15 +297,16 @@ module.exports=async function(req,res){
    x.transcript?'Konuşma/okuma dökümü: '+x.transcript:''
   ].filter(Boolean).join('\n')).join('\n\n---\n\n');
   const prompt=answerPrompt(input,evidence);
-  let raw='',model=MODEL;
-  try{raw=await geminiText(prompt,geminiKey);}catch(e){console.error('Gemini text-only fallback',e.status||'',clean(e.message,180));raw=await openRouterFree(prompt);model='openrouter/free';}
-  const answer=parseJson(raw);
-  if(!answer||answer.abstain===true){const p={error:clean(answer?.reason||'Kaynaklarda esere özgü tanıtım yazmaya yetecek kanıt bulamadım. Metin üretmedim.',240),sources:sources.map(x=>({title:x.title,url:x.url}))};cache.set(key,{at:Date.now(),ttl:300000,status:422,payload:p});return reply(res,422,p);}
-  const refs=Array.isArray(answer.usedSources)?[...new Set(answer.usedSources.map(Number).filter(x=>Number.isInteger(x)&&x>=1&&x<=sources.length))]:[];
-  if(!refs.length)return reply(res,422,{error:'Metni kaynaklarla eşleştiremedim. Bu nedenle yayımlamadım.',sources:sources.map(x=>({title:x.title,url:x.url}))});
-  const text=limitText(answer.text,refs);
-  if(!text)return reply(res,422,{error:'Kaynaklı tanıtım metni oluşturulamadı. Yeniden denemeden önce eser bilgisini kontrol et.',sources:sources.map(x=>({title:x.title,url:x.url}))});
-  const payload={text,sources:sources.map(x=>({title:x.title,url:x.url})),searchEntryPoint:'',searchQueries:queries,verified:true,model,researchMethod:'free-youtube-wikisource-wikipedia-openlibrary-googlebooks-internetarchive'};
+  let raw='',model=MODEL,answer=null;
+  try{raw=await geminiText(prompt,geminiKey);answer=parseJson(raw);}catch(e){console.error('Gemini text-only fallback',e.status||'',clean(e.message,180));}
+  if(!answer||!answer.text||answer.abstain===true){
+   try{raw=await openRouterFree(prompt);answer=parseJson(raw);model='openrouter/free';}catch(e){console.error('OpenRouter free fallback',clean(e.message,180));}
+  }
+  const refs=Array.isArray(answer?.usedSources)?[...new Set(answer.usedSources.map(Number).filter(x=>Number.isInteger(x)&&x>=1&&x<=sources.length))]:[];
+  let text=limitText(answer?.abstain===true?'':answer?.text||'');
+  let draftMode='ai';
+  if(!text){text=fallbackDraft(input);draftMode='editable-fallback';model='local-draft';}
+  const payload={text,sources:sources.map(x=>({title:x.title,url:x.url})),searchEntryPoint:'',searchQueries:queries,verified:!limitedEvidence,sourceSupport:enoughEvidence?'multiple-sources':sources.length?'limited-sources':'no-source',draftMode,model,researchMethod:'free-youtube-wikisource-wikipedia-openlibrary-googlebooks-internetarchive'};
   cache.set(key,{at:Date.now(),ttl:2592000000,status:200,payload});
   return reply(res,200,payload);
  }catch(e){console.error('NRA free research failed',e?.name||'Error',clean(e?.message||'',220));return reply(res,502,{error:'Ücretsiz kaynak taraması tamamlanamadı. Tahminî tanıtım yazmadım; biraz sonra yeniden deneyebilirsin.'});}
