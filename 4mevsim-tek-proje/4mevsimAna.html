@@ -840,6 +840,7 @@ const selDesc  = new Set();
 let shortsMode = false;
 
 const SOUL_API_URL = "https://4mevsim-nra-ai.vercel.app/api/soul-description";
+function encodeSoulAccessHeader(value){const bytes=new TextEncoder().encode(String(value||''));return 'utf8:'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
 const SOUL_ACCESS_SESSION_KEY = "nra_ai_access_code_session";
 const SOUL_ACCESS_DEVICE_KEY = "nra_ai_access_code_device";
 const SOUL_LEGACY_STATE_KEY = "4mevsim_soul_description_v1";
@@ -1018,7 +1019,7 @@ async function generateSoulSuggestion(){
   try{
     const response=await fetch(SOUL_API_URL,{
       method:"POST",
-      headers:{"Content-Type":"application/json","x-nra-access-code":code},
+      headers:{"Content-Type":"application/json","x-nra-access-code":encodeSoulAccessHeader(code)},
       body:JSON.stringify({
         type,
         owner:$("#owner").value.trim(),
