@@ -850,7 +850,7 @@ function loadSoulState(){
   try{
     const saved=JSON.parse(localStorage.getItem(SOUL_STATE_KEY)||"null")||{};
     return {drafts:saved.drafts&&typeof saved.drafts==="object"?saved.drafts:{},applied:saved.applied&&typeof saved.applied==="object"?saved.applied:{},sources:saved.sources&&typeof saved.sources==="object"?saved.sources:{},searchEntryPoints:saved.searchEntryPoints&&typeof saved.searchEntryPoints==="object"?saved.searchEntryPoints:{}};
-  }catch(_){return {drafts:{},applied:{},sources:{}};}
+  }catch(_){return {drafts:{},applied:{},sources:{},searchEntryPoints:{}};}
 }
 let soulState=loadSoulState();
 let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videoları";
@@ -1023,7 +1023,6 @@ async function generateSoulSuggestion(){
   }
   const code=await getSoulAccessCode();
   if(!code){ toast("AI erişim kodu girilmedi."); return; }
-  const existing=$("#soulText").value.trim();
   const oldLabel=button.textContent;
   button.disabled=true;
   button.textContent="⏳ Kaynaklar araştırılıyor...";
@@ -1047,7 +1046,7 @@ async function generateSoulSuggestion(){
     }
     const suggestion=limitSoulSuggestion(data.text);
     if(!suggestion) throw new Error("Yapay zekâ boş yanıt verdi.");
-    $("#soulText").value=existing?existing+"\n\n"+suggestion:suggestion;
+    $("#soulText").value=suggestion;
     soulState.drafts[type]=$("#soulText").value;
     soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];
     soulState.searchEntryPoints=soulState.searchEntryPoints||{};
@@ -1055,9 +1054,7 @@ async function generateSoulSuggestion(){
     saveSoulState();
     setSoulLocked(true);
     renderSoulPanel();
-    $("#soulStatus").textContent=existing
-      ?"Mevcut metnin korunarak yeni AI önerisi altına eklendi. Beğenirsen düzenleyip 2. bölüme aktar."
-       :"Kaynak taraması tamamlandı. Metindeki kaynak numaralarını aşağıdaki bağlantılardan açıp kontrol edebilirsin.";
+    $("#soulStatus").textContent="Kaynak taraması tamamlandı. Metindeki [1], [2] numaraları aşağıdaki doğrulama bağlantılarıyla eşleşir.";
     toast("Araştırılmış, kaynaklı tanıtım paragrafı hazır.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
@@ -1076,6 +1073,7 @@ function clearSoulText(){
   delete soulState.drafts[soulActiveType];
   delete soulState.applied[soulActiveType];
   delete soulState.sources[soulActiveType];
+  delete soulState.searchEntryPoints[soulActiveType];
   try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}
   $("#soulText").value="";
   setSoulLocked(true);
