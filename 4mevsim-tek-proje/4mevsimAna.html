@@ -659,12 +659,15 @@ const TYPE_MAP={
 
 
 function getDynamicHashtags(type, owner, work, feel, isShorts) {
-    const toTag = (str) => {
-        if (!str || str === "—") return "";
-        return "#" + str.split(/\\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
+    const stripEmoji = (value) => String(value || "").replace(/[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]/gu, "").trim();
+    const toTag = (value, isFeeling = false) => {
+        const clean = stripEmoji(value).replace(/[^\\p{L}\\p{N}\\s]/gu, " ").replace(/\\s+/g, " ").trim();
+        if (!clean || clean === "—") return "";
+        // Emoji dışında anlamsız/kısaltma artığı gibi kalan "mlk h" metinlerini hashtag yapma.
+        if (isFeeling && !/[aeıioöuü]/i.test(clean)) return "";
+        return "#" + clean.split(/\\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
     };
-    const cleanFeel = feel ? feel.replace(/[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]/gu, '').trim() : "";
-    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(cleanFeel)].filter(Boolean);
+    const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(feel, true)].filter(Boolean);
     return [...new Set(tags)].join(" ");
 }const PIN_DEFAULT =
 `💬 Yorumlarınızla yalnız olmadığımızı hissediyor, daha iyisini yapmak için motive oluyoruz
@@ -1256,8 +1259,8 @@ function baseBlocks(){
 🎨 Tarih, şablon ve yapay zeka: #NRAtölye
 🔗 https://www.youtube.com/channel/UCocZBjSdGVdiKacdz5NtKCQ/?sub_confirmation=1
 
-🎭Hiçbir yeteneği olmayanların kanalı: #YeteneksizlerKulübü
-🔗https://www.youtube.com/channel/UCK055qdiZ30aeYJdmY_RKbA/?sub_confirmation=1
+🎭 Hiçbir yeteneği olmayanların kanalı: #YeteneksizlerKulübü
+🔗 https://www.youtube.com/channel/UCK055qdiZ30aeYJdmY_RKbA/?sub_confirmation=1
 
 📲 SOSYAL MEDYADA BİZ
    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
