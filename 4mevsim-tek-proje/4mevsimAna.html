@@ -659,17 +659,18 @@ const TYPE_MAP={
 
 
 function getDynamicHashtags(type, owner, work, feel, isShorts) {
-    const stripEmoji = (value) => String(value || "").replace(/[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]/gu, "").trim();
+    const stripEmoji = (value) => String(value || "").replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, "").trim();
     const toTag = (value, isFeeling = false) => {
-        const clean = stripEmoji(value).replace(/[^\\p{L}\\p{N}\\s]/gu, " ").replace(/\\s+/g, " ").trim();
+        const clean = stripEmoji(value).replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
         if (!clean || clean === "—") return "";
         // Emoji dışında anlamsız/kısaltma artığı gibi kalan "mlk h" metinlerini hashtag yapma.
         if (isFeeling && !/[aeıioöuü]/i.test(clean)) return "";
-        return "#" + clean.split(/\\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
+        return "#" + clean.split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join("");
     };
     const tags = ["#4mevsimşarkılar", toTag(owner), toTag(work), toTag(feel, true)].filter(Boolean);
     return [...new Set(tags)].join(" ");
-}const PIN_DEFAULT =
+}
+const PIN_DEFAULT =
 `💬 Yorumlarınızla yalnız olmadığımızı hissediyor, daha iyisini yapmak için motive oluyoruz
 💖 Beğeni ve yorumlarınız bizim için çok kıymetli, desteğiniz için teşekkür ederiz 
 🎶 Ruhunuza iyi gelen videolar için abone olmayı, bildirimleri açamayı unutmayın
