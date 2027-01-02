@@ -1043,7 +1043,7 @@ async function generateSoulSuggestion(){
     saveSoulState();
     setSoulLocked(true);
     renderSoulPanel();
-    $("#soulStatus").textContent="Kaynak taraması tamamlandı. Tanıtım metni hazır.";
+    $("#soulStatus").textContent=data.verified?"Kaynak taraması tamamlandı. Tanıtım metni hazır.":"Kaynaklar sınırlı; düzenleyebileceğin bir taslak hazır. Bilgileri kontrol edip dilediğin gibi değiştir.";
     toast("Araştırılmış, kaynaklı tanıtım paragrafı hazır.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
