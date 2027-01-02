@@ -372,7 +372,7 @@ textarea {
     </div>
     <div class="card">
       <label id="headDesc">Açıklama</label>
-      <textarea id="outDesc" class="mono" readonly></textarea>
+      <textarea id="outDesc" class="mono" readonly autocomplete="off" data-form-type="other"></textarea>
       <div class="foot editbar">
         <button class="btn" data-edit="outDesc">✏️ Düzenle</button>
         <button class="btn" data-lock="outDesc" style="display:none">🔒 Kilitle</button>
@@ -860,15 +860,14 @@ let soulState=loadSoulState();
 let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videoları";
 function saveSoulState(){try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}}
 
-// Tek seferlik geçiş: Eski sürümde AI önerileri otomatik açıklamaya kaydediliyordu.
-// Bu eski otomatik eklemeleri temizle; bundan sonra yalnızca kullanıcı elle eklerse açıklamada yer alsın.
-const SOUL_COPY_ONLY_MIGRATION_KEY = "4mevsim_soul_copy_only_migration_v1";
+// AI önerileri geçici metindir: sayfa her açıldığında açıklama bağlantısı sıfırlanır.
+// Yalnızca o anki oturumda "Açıklamanın 2. Bölümüne Ekle" ile eklenebilir.
+soulState.applied={};
 try{
-  if(localStorage.getItem(SOUL_COPY_ONLY_MIGRATION_KEY)!=="1"){
-    soulState.applied={};
-    localStorage.setItem(SOUL_COPY_ONLY_MIGRATION_KEY,"1");
-    saveSoulState();
-  }
+  localStorage.removeItem(SOUL_LEGACY_STATE_KEY);
+  localStorage.removeItem("4mevsim_soul_description_v1");
+  localStorage.removeItem("4mevsim_soul_description_v2");
+  saveSoulState();
 }catch(_){}
 
 // AI öneri/metin kutusu her yeni sayfa açılışında boş başlasın.
@@ -876,14 +875,22 @@ soulState.drafts={};
 saveSoulState();
 function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
 function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
-// Tarayıcı sayfayı bellekte saklayıp geri getirdiğinde eski AI kutusu içeriğini geri yükleme.
-window.addEventListener("pageshow",event=>{
-  if(!event.persisted) return;
+// Normal yenileme ve tarayıcı geri-yüklemesinde eski AI paragrafını açıklamaya döndürme.
+window.addEventListener("pageshow",()=>{
   soulState.drafts={};
+  soulState.applied={};
+  soulState.sources={};
+  soulState.searchEntryPoints={};
   const field=$("#soulText");
   if(field) field.value="";
-  saveSoulState();
+  try{
+    localStorage.removeItem(SOUL_LEGACY_STATE_KEY);
+    localStorage.removeItem("4mevsim_soul_description_v1");
+    localStorage.removeItem("4mevsim_soul_description_v2");
+    saveSoulState();
+  }catch(_){}
   setSoulLocked(true);
+  if(typeof regenerate==="function") regenerate();
   renderSoulPanel();
 });
 function renderSoulSources(type=soulActiveType){
