@@ -865,6 +865,16 @@ soulState.drafts={};
 saveSoulState();
 function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
 function getAppliedSoulText(){return String(soulState.applied[$("#typeSel").value]||"").trim();}
+// Tarayıcı sayfayı bellekte saklayıp geri getirdiğinde eski AI kutusu içeriğini geri yükleme.
+window.addEventListener("pageshow",event=>{
+  if(!event.persisted) return;
+  soulState.drafts={};
+  const field=$("#soulText");
+  if(field) field.value="";
+  saveSoulState();
+  setSoulLocked(true);
+  renderSoulPanel();
+});
 function renderSoulSources(type=soulActiveType){
   // Kaynaklar API tarafında doğrulama için saklanır; arayüzde numaralı bağlantı listesi gösterilmez.
   const box=$("#soulSources");
@@ -1038,15 +1048,18 @@ async function generateSoulSuggestion(){
     const suggestion=limitSoulSuggestion(data.text);
     if(!suggestion) throw new Error("Yapay zekâ boş yanıt verdi.");
     $("#soulText").value=suggestion;
-    soulState.drafts[type]=$("#soulText").value;
+    soulState.drafts[type]=suggestion;
+    // Yeni öneri üretildiği anda önceki paragrafın yerini alır ve canlı açıklamaya aktarılır.
+    soulState.applied[type]=suggestion;
     soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];
     soulState.searchEntryPoints=soulState.searchEntryPoints||{};
     soulState.searchEntryPoints[type]=String(data.searchEntryPoint||"");
     saveSoulState();
     setSoulLocked(true);
+    regenerate();
     renderSoulPanel();
-    $("#soulStatus").textContent=data.verified?"Kaynak taraması tamamlandı. Tanıtım metni hazır.":"Kaynaklar sınırlı; düzenleyebileceğin bir taslak hazır. Bilgileri kontrol edip dilediğin gibi değiştir.";
-    toast("Araştırılmış, kaynaklı tanıtım paragrafı hazır.");
+    $("#soulStatus").textContent=data.verified?"Kaynak taraması tamamlandı. Tanıtım metni hazır ve canlı açıklamaya yansıtıldı.":"Kaynaklar sınırlı; düzenleyebileceğin taslak canlı açıklamaya yansıtıldı. Bilgileri kontrol edip dilediğin gibi değiştirebilirsin.";
+    toast("Tanıtım paragrafı hazır; canlı açıklama güncellendi.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
     toast(error.message||"AI bağlantısı kurulamadı.");
