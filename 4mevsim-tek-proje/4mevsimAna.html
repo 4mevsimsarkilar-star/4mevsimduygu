@@ -316,7 +316,7 @@ textarea {
     <div class="soul-heading">
       <div>
         <label id="soulHeading">🎼 İçeriğin Ruhunu Anlat</label>
-        <p id="soulTypeHint" class="muted">Kısa ve öz tanıtım: 2–3 cümle, en fazla 350 karakter.</p>
+        <p id="soulTypeHint" class="muted">Kısa ve öz tanıtım: en fazla 2 cümle, 200 karakter.</p>
       </div>
       <div class="soul-heading-actions">
         <span id="soulLockBadge" class="soul-lock-badge">🔒 Kilitli</span>
@@ -946,24 +946,24 @@ function getSoulAccessCode(){
   });
 }
 function limitSoulSuggestion(value){
-  const clean=String(value||"").replace(/\\s+/g," ").trim();
+  const clean=String(value||"").replace(/\s+/g," ").trim();
   if(!clean) return "";
   const sentences=clean.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[clean];
   let result="";
-  for(const raw of sentences.slice(0,3)){
+  for(const raw of sentences.slice(0,2)){
     const sentence=raw.trim();
     if(!sentence) continue;
     const candidate=result?result+" "+sentence:sentence;
-    if(candidate.length<=350){ result=candidate; continue; }
+    if(candidate.length<=200){ result=candidate; continue; }
     if(!result){
-      let short=sentence.slice(0,347);
+      let short=sentence.slice(0,197);
       const lastSpace=short.lastIndexOf(" ");
-      if(lastSpace>250) short=short.slice(0,lastSpace);
+      if(lastSpace>140) short=short.slice(0,lastSpace);
       result=short.replace(/[ ,;:–-]+$/,"")+"…";
     }
     break;
   }
-  return result.slice(0,350).trim();
+  return result.slice(0,200).trim();
 }
 async function generateSoulSuggestion(){
   const button=$("#btnSoulAI");
