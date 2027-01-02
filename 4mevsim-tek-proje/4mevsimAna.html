@@ -847,7 +847,7 @@ function encodeSoulAccessHeader(value){const bytes=new TextEncoder().encode(Stri
 const SOUL_ACCESS_SESSION_KEY = "nra_ai_access_code_session";
 const SOUL_ACCESS_DEVICE_KEY = "nra_ai_access_code_device";
 const SOUL_LEGACY_STATE_KEY = "4mevsim_soul_description_v1";
-const SOUL_STATE_KEY = "4mevsim_soul_description_v2";
+const SOUL_STATE_KEY = "4mevsim_soul_description_v3";
 // One-time legacy cleanup: stop older page copies from restoring the old saved paragraph.
 try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
 function loadSoulState(){
