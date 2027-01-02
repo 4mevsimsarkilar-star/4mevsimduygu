@@ -1919,7 +1919,12 @@ function requestUnifiedModule(name){
       return;
     }
   }catch(e){}
-  const target=name==='assistant'?'Dijital İçerik Asistanı.html':'Video Kapak Prompt Aracı.html';
+  const owner=encodeURIComponent(document.getElementById('owner')?.value||'');
+  const work=encodeURIComponent(document.getElementById('work')?.value||'');
+  const feel=encodeURIComponent(document.getElementById('hisSelected')?.value||'');
+  const target=name==='assistant'
+    ? `Dijital İçerik Asistanı.html?s=${owner}&e=${work}&f=${feel}`
+    : `Video Kapak Prompt Aracı.html?v=20270102-v9-studio&s=${owner}&e=${work}`;
   window.location.href=target;
 }
 </script>
