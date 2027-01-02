@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NRAtölye PRO • NRA Prompt Aracı V8.0 (Studio)</title>
+<title>NRAtölye PRO • NRA Prompt Aracı V9.0 (Studio)</title>
 
 <style>
 /* ========== v6.8 NRA HİS EVRENİ GÖRSEL TEMASI ========== */
@@ -125,6 +125,11 @@ input[type=text]:focus, select:focus, .auto-expand:focus {
 }
 .icon-stock span { font-size: 13px; color: var(--muted); display: block; margin-bottom: 8px; font-weight: bold; }
 .icon-stock small { font-size: 11px; color: var(--accent); display: block; margin-bottom: 10px; font-style: italic; }
+.icon-category { padding: 10px 0 12px; border-top: 1px solid rgba(148,163,184,.16); }
+.icon-category:first-of-type { border-top: 0; padding-top: 2px; }
+.icon-category-title { margin: 0 0 8px; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .025em; }
+.icon-category .chips-container { gap: 7px; }
+.icon-category .chip { margin: 0; }
 .chips-container { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .chip {
@@ -338,7 +343,7 @@ input[type=range]::-moz-range-thumb {
         <div class="logo-real">
             <img src="NRAtölyelogo.png" alt="NR" onerror="this.src='https://via.placeholder.com/80/14b8a6/fff?text=NR'">
         </div>
-        <h2>NRAtölye PRO • NRA Prompt Aracı V8.0 (Studio)</h2>
+        <h2>NRAtölye PRO • NRA Prompt Aracı V9.0 (Studio)</h2>
     </header>
 
     <div class="main-card">
@@ -375,54 +380,100 @@ input[type=range]::-moz-range-thumb {
         </div>
         
         <div class="icon-stock">
-            <span>✨ İlham Verici Simgeler:</span>
-            <small>💡 Simgelere peş peşe tıklayarak birden fazla simgeyi virgülle birleştirebilirsiniz.</small>
-            <div class="chips-container">
-                <button class="chip" onclick="selectIcon('a majestically waving Turkish flag', this)">🇹🇷͜͜͡͡✯  Dalgalanan Türk Bayrağı</button>    
-                <button class="chip" onclick="selectIcon('a patterned traditional Anatolian kilim rug', this)">🪘 Desenli Kilim</button>
-                <button class="chip" onclick="selectIcon('a cozy glowing fireplace with burning logs', this)">🔥 Şömine</button>
-                <button class="chip" onclick="selectIcon('a traditional cast iron wood-burning stove with a steaming teapot on top', this)">🍵 Çaydanlıklı Soba</button>  
-                <button class="chip" onclick="selectIcon('an antique classic wooden radio with glowing warm dials', this)">📻 Klasik Radyo</button>
-                <button class="chip" onclick="selectIcon('an old retro CRT tube television', this)">📺 Eski Tüplü TV</button>
-                <button class="chip" onclick="selectIcon('a peaceful seaside beach with sand and gentle waves', this)">🏖️ Deniz Kenarı Kumsal</button>
-                <button class="chip" onclick="selectIcon('a peaceful coastal harbor filled with small wooden fishing boats and rowboats', this)">⛵ Balıkçı Limanı</button>  
-                <button class="chip" onclick="selectIcon('a rustic Anatolian village neighborhood with old traditional houses', this)">🏘️ Köy Mahallesi</button>
-                <button class="chip" onclick="selectIcon('a majestic beautiful traditional mosque silhouette', this)">🕌 Cami</button>
-                <button class="chip" onclick="selectIcon('a glowing crescent moon', this)">🌙 Hilal</button>
-                <button class="chip" onclick="selectIcon('a graceful flying dove', this)">🕊️ Güvercin</button>
-                <button class="chip" onclick="selectIcon('a majestic eagle silhouette', this)">🦅 Kartal</button>
-                <button class="chip" onclick="selectIcon('a beautiful singing nightingale bird', this)">🐦 Bülbül Kuşu</button>
-                <button class="chip" onclick="selectIcon('burning phoenix wings', this)">🔥 Anka Kuşu</button>
-                <button class="chip" onclick="selectIcon('an ancient open book', this)">📖 Kitap</button>
-                <button class="chip" onclick="selectIcon('a burning candle with melting wax', this)">🕯️ Mum</button>
-                <button class="chip" onclick="selectIcon('an antique pocket watch', this)">⏳ Saat</button>
-                <button class="chip" onclick="selectIcon('a classic vintage gramophone record', this)">🎵 Plak</button>
-                <button class="chip" onclick="selectIcon('a professional studio microphone', this)">🎙️ Mikrofon</button>                
-                <button class="chip" onclick="selectIcon('a green oak tree leaf', this)">🍃 Yaprak</button>
-                <button class="chip" onclick="selectIcon('a red blooming rose covered in fresh water droplets', this)">🌹 Damlalı Kırmızı Gül</button>
-                <button class="chip" onclick="selectIcon('a cluster of delicate glowing red hearts like floating rose petals', this)">💖 Romantik Kalpler</button>
-                <button class="chip" onclick="selectIcon('a glowing 3D hologram wireframe', this)">🧬 Hologram</button>
-                <button class="chip" onclick="selectIcon('an artist paint palette with colorful strokes', this)">🎨 Palet</button>
-                <button class="chip" onclick="selectIcon('a traditional Black Sea kemenche instrument', this)">🎻 Kemençe</button>
-                <button class="chip" onclick="selectIcon('a traditional Turkish acoustic baglama saz', this)">🪕 Saz (Bağlama)</button>
-                <button class="chip" onclick="selectIcon('a golden violin silhouette', this)">🎻 Keman</button>
-                <button class="chip" onclick="selectIcon('an ornate classic glowing golden frame border', this)">🖼️ Klasik Altın Çerçeve</button>
-                <button class="chip" onclick="selectIcon('an elegant vintage floral border frame', this)">🌸 Vintage Çiçekli Çerçeve</button>
-                <button class="chip" onclick="selectIcon('a glowing cinematic neon border frame', this)">🔲 Neon Işıklı Çerçeve</button>
-                <button class="chip" onclick="selectIcon('a bold glowing YouTube play button or massive 3D arrow', this)">▶️ 3D Ok & Play Butonu</button>
-                <button class="chip" onclick="selectIcon('a majestic 3D musical staff starting with a treble clef, spiraling inward into a deep perspective tunnel, notes vanishing into the distance with a glowing motion blur', this)">🎼 Nota Tüneli (3D)</button>
-                <!-- Ferman ZIP'inden esinlenen yeni metinsel simgeler: görseller dosya olarak eklenmez. -->
-                <button class="chip" onclick="selectIcon('a faded antique archival parchment sheet with rough visible paper fibers subtle folds irregular beige discoloration and aged water stains', this)">📄 Solgun Arşiv Parşömeni</button>
-                <button class="chip" onclick="selectIcon('a heavily weathered medieval parchment with torn ragged edges frayed paper fibers deep creases cracked patina and dark sepia stains', this)">📜 Yırtık Kenarlı Pürüzlü Ferman</button>
-                <button class="chip" onclick="selectIcon('a wrinkled old decree page surrounded by a dark distressed wooden border with rusty iron corner pins rough cracked grain and deep fold lines', this)">🧷 Çivili Ahşap Kenarlı Ferman</button>
-                <button class="chip" onclick="selectIcon('a two-tone antique paper surface with a dark mottled rough upper area fading into dusty pale parchment below with granular stains and coarse fibrous texture', this)">🟤 Mottolu Pürüzlü Kâğıt</button>
-                <button class="chip" onclick="selectIcon('an antique parchment panel with an ornate baroque engraved border tarnished gold leaf rubbed gilding uneven patina and weathered sepia paper', this)">🏛️ Barok Altın Varaklı Parşömen</button>
-                <button class="chip" onclick="selectIcon('a rough medieval parchment scroll with curled rolled ends uneven torn sides darkened edges cracked patina and visible aged paper fibers', this)">🪶 Kıvrık Uçlu Eskitilmiş Ferman</button>
-                <button class="chip" onclick="selectIcon('a dark embossed antique scroll with deep crimson rolled ends rough black ornamental texture worn metal details and dramatic aged shadows', this)">⚫ Koyu Kabartmalı Kırmızı Rulo Ferman</button>
-                <button class="chip" onclick="selectIcon('a regal antique gold panel with embossed ornamental top and bottom decorations tarnished gold leaf amber-stained parchment center and weathered vintage edges', this)">👑 Eskitilmiş Saray Altın Paneli</button>
-            </div>
+            <span>✨ İlham Verici Simgeler</span>
+            <small>💡 Simgelere peş peşe tıklayarak birden fazla simgeyi virgülle birleştirebilirsiniz. Seçtiğiniz simgeler üstteki Simge alanına eklenir.</small>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🇹🇷 Anadolu, Kültür ve Maneviyat</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a majestically waving Turkish flag', this)">🇹🇷͜͜͡͡✯  Dalgalanan Türk Bayrağı</button>
+                    <button class="chip" onclick="selectIcon('a patterned traditional Anatolian kilim rug', this)">🪘 Desenli Kilim</button>
+                    <button class="chip" onclick="selectIcon('a rustic Anatolian village neighborhood with old traditional houses', this)">🏘️ Köy Mahallesi</button>
+                    <button class="chip" onclick="selectIcon('a majestic beautiful traditional mosque silhouette', this)">🕌 Cami</button>
+                    <button class="chip" onclick="selectIcon('a glowing crescent moon', this)">🌙 Hilal</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🕯️ Ev, Yaşam ve Nostalji</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a cozy glowing fireplace with burning logs', this)">🔥 Şömine</button>
+                    <button class="chip" onclick="selectIcon('a traditional cast iron wood-burning stove with a steaming teapot on top', this)">🍵 Çaydanlıklı Soba</button>
+                    <button class="chip" onclick="selectIcon('an antique classic wooden radio with glowing warm dials', this)">📻 Klasik Radyo</button>
+                    <button class="chip" onclick="selectIcon('an old retro CRT tube television', this)">📺 Eski Tüplü TV</button>
+                    <button class="chip" onclick="selectIcon('a burning candle with melting wax', this)">🕯️ Mum</button>
+                    <button class="chip" onclick="selectIcon('an antique pocket watch', this)">⏳ Saat</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🌿 Doğa, Deniz ve Manzara</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a peaceful seaside beach with sand and gentle waves', this)">🏖️ Deniz Kenarı Kumsal</button>
+                    <button class="chip" onclick="selectIcon('a peaceful coastal harbor filled with small wooden fishing boats and rowboats', this)">⛵ Balıkçı Limanı</button>
+                    <button class="chip" onclick="selectIcon('a green oak tree leaf', this)">🍃 Yaprak</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🕊️ Kuşlar ve Efsanevi Canlılar</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a graceful flying dove', this)">🕊️ Güvercin</button>
+                    <button class="chip" onclick="selectIcon('a majestic eagle silhouette', this)">🦅 Kartal</button>
+                    <button class="chip" onclick="selectIcon('a beautiful singing nightingale bird', this)">🐦 Bülbül Kuşu</button>
+                    <button class="chip" onclick="selectIcon('burning phoenix wings', this)">🔥 Anka Kuşu</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🎶 Müzik ve Sahne</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a classic vintage gramophone record', this)">🎵 Plak</button>
+                    <button class="chip" onclick="selectIcon('a professional studio microphone', this)">🎙️ Mikrofon</button>
+                    <button class="chip" onclick="selectIcon('a traditional Black Sea kemenche instrument', this)">🎻 Kemençe</button>
+                    <button class="chip" onclick="selectIcon('a traditional Turkish acoustic baglama saz', this)">🪕 Saz (Bağlama)</button>
+                    <button class="chip" onclick="selectIcon('a golden violin silhouette', this)">🎻 Keman</button>
+                    <button class="chip" onclick="selectIcon('a majestic 3D musical staff starting with a treble clef, spiraling inward into a deep perspective tunnel, notes vanishing into the distance with a glowing motion blur', this)">🎼 Nota Tüneli (3D)</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">📚 Edebiyat ve Görsel Sanat</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('an ancient open book', this)">📖 Kitap</button>
+                    <button class="chip" onclick="selectIcon('an artist paint palette with colorful strokes', this)">🎨 Palet</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">💖 Duygu ve Romantizm</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a red blooming rose covered in fresh water droplets', this)">🌹 Damlalı Kırmızı Gül</button>
+                    <button class="chip" onclick="selectIcon('a cluster of delicate glowing red hearts like floating rose petals', this)">💖 Romantik Kalpler</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🖼️ Çerçeve ve Grafik Öğeler</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('an ornate classic glowing golden frame border', this)">🖼️ Klasik Altın Çerçeve</button>
+                    <button class="chip" onclick="selectIcon('an elegant vintage floral border frame', this)">🌸 Vintage Çiçekli Çerçeve</button>
+                    <button class="chip" onclick="selectIcon('a glowing cinematic neon border frame', this)">🔲 Neon Işıklı Çerçeve</button>
+                    <button class="chip" onclick="selectIcon('a bold glowing YouTube play button or massive 3D arrow', this)">▶️ 3D Ok & Play Butonu</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">🧬 Dijital ve Fütüristik</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a glowing 3D hologram wireframe', this)">🧬 Hologram</button>
+                </div>
+            </section>
+            <section class="icon-category">
+                <h4 class="icon-category-title">📜 Tarihî Doku ve Parşömenler</h4>
+                <div class="chips-container">
+                    <button class="chip" onclick="selectIcon('a faded antique archival parchment sheet with rough visible paper fibers subtle folds irregular beige discoloration and aged water stains', this)">📄 Solgun Arşiv Parşömeni</button>
+                    <button class="chip" onclick="selectIcon('a heavily weathered medieval parchment with torn ragged edges frayed paper fibers deep creases cracked patina and dark sepia stains', this)">📜 Yırtık Kenarlı Pürüzlü Ferman</button>
+                    <button class="chip" onclick="selectIcon('a wrinkled old decree page surrounded by a dark distressed wooden border with rusty iron corner pins rough cracked grain and deep fold lines', this)">🧷 Çivili Ahşap Kenarlı Ferman</button>
+                    <button class="chip" onclick="selectIcon('a two-tone antique paper surface with a dark mottled rough upper area fading into dusty pale parchment below with granular stains and coarse fibrous texture', this)">🟤 Mottolu Pürüzlü Kâğıt</button>
+                    <button class="chip" onclick="selectIcon('an antique parchment panel with an ornate baroque engraved border tarnished gold leaf rubbed gilding uneven patina and weathered sepia paper', this)">🏛️ Barok Altın Varaklı Parşömen</button>
+                    <button class="chip" onclick="selectIcon('a rough medieval parchment scroll with curled rolled ends uneven torn sides darkened edges cracked patina and visible aged paper fibers', this)">🪶 Kıvrık Uçlu Eskitilmiş Ferman</button>
+                    <button class="chip" onclick="selectIcon('a dark embossed antique scroll with deep crimson rolled ends rough black ornamental texture worn metal details and dramatic aged shadows', this)">⚫ Koyu Kabartmalı Kırmızı Rulo Ferman</button>
+                    <button class="chip" onclick="selectIcon('a regal antique gold panel with embossed ornamental top and bottom decorations tarnished gold leaf amber-stained parchment center and weathered vintage edges', this)">👑 Eskitilmiş Saray Altın Paneli</button>
+                </div>
+            </section>
         </div>
-
         <div class="input-container" style="background: rgba(255,255,255,0.02); padding: 15px; border-radius: 14px; border: 1px solid var(--accent); margin: 15px 0;">
             <h3 style="margin-top:0; color: var(--gold); font-size: 15px;">✨ Akıllı Sanat Katmanı & Fırça Stilleri</h3>
             
@@ -1921,6 +1972,14 @@ inputEvents.forEach(id => {
 updateReferenceUI();
 updatePrompts();
 
+
+// Ana Şablon Programından gelen sanatçı ve eser bilgisini bağlantıdan al.
+const sharedPromptUrlParams = new URLSearchParams(window.location.search);
+const initialPromptArtist = sharedPromptUrlParams.get('s');
+const initialPromptSong = sharedPromptUrlParams.get('e');
+if (initialPromptArtist !== null) document.getElementById('artist').value = initialPromptArtist;
+if (initialPromptSong !== null) document.getElementById('song').value = initialPromptSong;
+if (initialPromptArtist !== null || initialPromptSong !== null) updatePrompts();
 
 // === ANA PROGRAMDAN TEK YÖNLÜ VERİ ALMA (BİRLEŞİK PROJE) ===
 // Ana programdaki sanatçı ve eser alanları buraya aktarılır; bu modül ana programa veri geri göndermez.
