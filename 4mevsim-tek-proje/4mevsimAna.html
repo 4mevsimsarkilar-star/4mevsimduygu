@@ -985,9 +985,23 @@ function limitSoulSuggestion(value){
 }
 async function generateSoulSuggestion(){
   const button=$("#btnSoulAI");
+  const type=$("#typeSel").value;
+  // Şarkı videosunda sanatçı ve eser adı olmadan güvenilir öneri üretme.
+  if(type==="Şarkı Videoları"){
+    const missing=[];
+    if(!$("#owner").value.trim()) missing.push({name:"Sanatçı",field:$("#owner")});
+    if(!$("#work").value.trim()) missing.push({name:"Şarkı adı",field:$("#work")});
+    if(missing.length){
+      const names=missing.map(x=>x.name).join(" ve ");
+      $("#soulStatus").textContent="Akıllı öneri için önce "+names+" bilgisini gir.";
+      toast("Eksik bilgi: "+names+".");
+      missing[0].field.focus();
+      missing[0].field.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+  }
   const code=await getSoulAccessCode();
   if(!code){ toast("AI erişim kodu girilmedi."); return; }
-  const type=$("#typeSel").value;
   const existing=$("#soulText").value.trim();
   const oldLabel=button.textContent;
   button.disabled=true;
