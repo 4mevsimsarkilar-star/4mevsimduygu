@@ -19,19 +19,129 @@ async function transcript(track){if(!track?.baseUrl)return '';try{const x=await 
 async function youtubeDetails(v){try{const html=await fetchText('https://www.youtube.com/watch?v='+encodeURIComponent(v.id),18000);const p=extractObject(html,'ytInitialPlayerResponse'),d=p?.videoDetails||{},tracks=p?.captions?.playerCaptionsTracklistRenderer?.captionTracks||[],t=tracks.find(x=>String(x.languageCode||'').toLowerCase().startsWith('tr'))||tracks[0];return{id:v.id,title:clean(d.title||v.title,180),channel:clean(d.author||v.channel,120),description:clean(d.shortDescription||v.snippet,1700),transcript:t?await transcript(t):'',url:'https://www.youtube.com/watch?v='+v.id};}catch(_){return{id:v.id,title:v.title,channel:v.channel,description:clean(v.snippet,1000),transcript:'',url:'https://www.youtube.com/watch?v='+v.id};}}
 async function searchWiki(name){try{const u='https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(name)+'&srlimit=3&format=json&origin=*';const j=await fetch(u,{headers:{'User-Agent':'4mevsimNRA/1.0'},signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null);return(j?.query?.search||[]).filter(x=>norm(x.title).includes(norm(name))&&x.snippet).slice(0,1).map(x=>({title:x.title+' — Türkçe Vikipedi',channel:'Türkçe Vikipedi',url:'https://tr.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),description:clean(x.snippet.replace(/<[^>]+>/g,' '),650),transcript:''}));}catch(_){return[];}}
 
-function curatedSongEvidence(input){
- const wanted=norm(titleOnly(input.work||input.album,input.owner));
- const owner=norm(input.owner);
- if(!wanted.includes('senin hicran i askinla')||!owner.includes('ismail cosar'))return null;
- return {
-  text:"İsmail Coşar’ın sesinde bu kaside, ilâhî aşkın hicranını ve vuslat özlemini; yakarış, merhamet ve bağışlanma dileğiyle dile getiriyor.",
-  sources:[
-   {title:"İsmail Coşar - Senin Hicran-ı Aşkınla — Hazan Prodüksiyon",channel:"Hazan Prodüksiyon (birincil kayıt)",url:"https://www.dailymotion.com/video/x45fvf9",description:"Kayıt sayfası eseri İsmail Coşar'ın seslendirdiğini, yapımın Hazan Prodüksiyon'a ait olduğunu belirtiyor. Aynı sayfada besteci ve söz yazarı anonim olarak işaretlenmiş."},
-   {title:"Senin Hicrân-ı Aşkınla İlâhî Âşıkân Ağlar — Dil Beyti / TTMFAV",channel:"Türk Tasavvuf Mûsikîsini Araştırma ve Yaşatma Vakfı (Dil Beyti)",url:"https://dilbeyti.com/nutk-u-serifler/senin-hicran-i-askinla-ilahi-asikan-aglar",description:"Güfte metninde ilâhî aşkın hicranı, vuslat özlemi, rahmet ve bağışlanma temaları yer alıyor; sayfa nutuk sahibini bilinmiyor olarak gösteriyor."},
-   {title:"Senin Hicrân-ı Aşkınla İlâhî Âşıkân Ağlar — Acemaşîran beste kaydı",channel:"Dil Beyti / TTMFAV",url:"https://dilbeyti.com/besteler/1023",description:"Eser Acemaşîran makamı ve Düyek usulüyle listelenmiş; bestekâr Amir Ateş olarak kaydedilmiş. Sayfa bu besteye ait kayıt bulunamadığını ayrıca belirtiyor."},
-   {title:"Marmara Üniversitesi katalog kaydı — Dinî Mûsikî Bestelerinin Listesi",channel:"Marmara Üniversitesi",url:"https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/6F/226AEB69-101C-A143-9761-A7ADF4304BC3.pdf#page=95",description:"Akademik katalog tablosunda eser Acemaşîran makamı, Düyek usulü ve ilahi formunda listelenmiş; güftekâr/meçhul olarak kaydedilmiş."}
-  ]
- };
+
+
+function classifyContent(type){
+ const t=norm(type);
+ if(t.includes('sarki'))return 'song';
+ if(t.includes('siir'))return 'poem';
+ if(t.includes('oyku')||t.includes('hikaye'))return 'story';
+ if(t.includes('film'))return 'film';
+ if(t.includes('ambiyans'))return 'ambience';
+ return 'general';
+}
+function makeSearchQueries(input){
+ const kind=classifyContent(input.type),title=titleOnly(input.work||input.album,input.owner),author=clean(input.owner,140);
+ const base=[title,author].filter(Boolean).join(' ').trim();
+ const qs=[base];
+ if(kind==='song')qs.push('"'+title+'" '+author+' sözleri ilahi kaside'.trim(),title+' '+author+' eser bilgisi');
+ else if(kind==='poem')qs.push('"'+title+'" '+author+' şiir',title+' '+author+' şiir metni şair');
+ else if(kind==='story')qs.push('"'+title+'" '+author+' öykü hikâye',title+' '+author+' kitap konusu');
+ else if(kind==='film')qs.push('"'+title+'" '+author+' film konusu oyuncular',title+' film resmi fragman');
+ else if(kind==='ambience')qs.push('"'+title+'" '+author+' ambiyans doğa sesleri',title+' atmosfer video');
+ else qs.push('"'+title+'" '+author+' eser');
+ return [...new Set(qs.map(x=>clean(x,220)).filter(Boolean))].slice(0,4);
+}
+function relevance(title,author,work,extra=''){
+ const t=norm(title),w=norm(titleOnly(work,author)),a=norm(author),e=norm(extra);
+ const wt=w.split(' ').filter(x=>x.length>1),at=a.split(' ').filter(x=>x.length>1);
+ if(!wt.length)return 0;
+ const hits=wt.filter(x=>t.includes(x)).length,ehits=wt.filter(x=>e.includes(x)).length;
+ const titleRatio=hits/wt.length,extraRatio=ehits/wt.length;
+ const authorHits=at.filter(x=>t.includes(x)||e.includes(x)).length;
+ const authorRatio=at.length?authorHits/at.length:.5;
+ return Math.min(1,titleRatio*.72+extraRatio*.12+authorRatio*.16+(t.includes(w)? .12:0));
+}
+async function fetchJson(url,ms=12000){
+ const r=await fetch(url,{headers:{'User-Agent':'4mevsimNRA/1.0 (literary research; contact: 4mevsimsarkilar)'},signal:AbortSignal.timeout(ms)});
+ if(!r.ok)throw new Error('Kaynak HTTP '+r.status);
+ return r.json();
+}
+function htmlToText(value,max=1800){
+ return clean(String(value||'')
+  .replace(/<script[\\s\\S]*?<\\/script>/gi,' ')
+  .replace(/<style[\\s\\S]*?<\\/style>/gi,' ')
+  .replace(/<[^>]+>/g,' ')
+  .replace(/&nbsp;|&#160;/gi,' ')
+  .replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
+  .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>'),max);
+}
+async function searchMediaWiki(host,query,author,work,label){
+ try{
+  const u=host+'/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(query)+'&srlimit=5&format=json&origin=*';
+  const j=await fetchJson(u,10000),hits=j?.query?.search||[];
+  const ranked=hits.map(x=>({...x,match:relevance(x.title,author,work,x.snippet)})).filter(x=>x.match>=.37).sort((a,b)=>b.match-a.match).slice(0,3);
+  const found=await Promise.all(ranked.map(async x=>{
+   let extract=htmlToText(x.snippet,450);
+   try{
+    const eu=host+'/w/api.php?action=query&prop=extracts&explaintext=1&exchars=1800&titles='+encodeURIComponent(x.title)+'&format=json&origin=*';
+    const ej=await fetchJson(eu,9000),page=Object.values(ej?.query?.pages||{})[0];
+    if(page?.extract)extract=clean(page.extract,1800);
+   }catch(_){}
+   return {title:x.title+' — '+label,channel:label,url:host+'/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),description:extract||htmlToText(x.snippet,700),transcript:'',kind:'text',match:x.match};
+  }));
+  return found;
+ }catch(_){return[];}
+}
+async function searchOpenLibrary(input){
+ try{
+  const title=titleOnly(input.work||input.album,input.owner);
+  const params=new URLSearchParams({title,limit:'8',fields:'key,title,author_name,first_publish_year,first_sentence,subject,edition_count'});
+  if(input.owner)params.set('author',input.owner);
+  const j=await fetchJson('https://openlibrary.org/search.json?'+params.toString(),12000);
+  return (j?.docs||[]).map(x=>{
+   const first=Array.isArray(x.first_sentence)?x.first_sentence.join(' '):x.first_sentence;
+   const desc=[first,Array.isArray(x.subject)?'Konu başlıkları: '+x.subject.slice(0,6).join(', '):'',x.first_publish_year?'İlk yayın yılı: '+x.first_publish_year:'',x.edition_count?'Kayıtlı baskı sayısı: '+x.edition_count:''].filter(Boolean).join('. ');
+   return {title:clean(x.title,180)+' — Open Library',channel:'Open Library',url:x.key?'https://openlibrary.org'+x.key:'https://openlibrary.org/search?title='+encodeURIComponent(title),description:clean(desc,1000),transcript:'',kind:'catalog',match:relevance(x.title,(x.author_name||[]).join(' '),title,desc)};
+  }).filter(x=>x.match>=.48).sort((a,b)=>b.match-a.match).slice(0,3);
+ }catch(_){return[];}
+}
+async function searchGoogleBooks(input){
+ try{
+  const title=titleOnly(input.work||input.album,input.owner);
+  const q='intitle:'+title+(input.owner?' inauthor:'+input.owner:'');
+  const j=await fetchJson('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=8&printType=books',12000);
+  return (j?.items||[]).map(x=>{
+   const v=x.volumeInfo||{},desc=htmlToText(v.description||'',1400);
+   const authors=Array.isArray(v.authors)?v.authors.join(', '):'';
+   const info=v.infoLink||('https://books.google.com/books?id='+encodeURIComponent(x.id||''));
+   const metadata=[authors?'Yazar: '+authors:'',v.publishedDate?'Yayın tarihi: '+v.publishedDate:'',Array.isArray(v.categories)?'Kategoriler: '+v.categories.join(', '):'',desc].filter(Boolean).join('. ');
+   return {title:clean(v.title||'Kitap kaydı',180)+' — Google Books',channel:'Google Books',url:info,description:clean(metadata,1500),transcript:'',kind:'catalog',match:relevance(v.title||'',authors,title,metadata)};
+  }).filter(x=>x.match>=.48).sort((a,b)=>b.match-a.match).slice(0,3);
+ }catch(_){return[];}
+}
+async function searchInternetArchive(input){
+ try{
+  const title=titleOnly(input.work||input.album,input.owner);
+  const clauses=['title:('+title.replace(/[()]/g,' ')+')'];
+  if(input.owner)clauses.push('creator:('+input.owner.replace(/[()]/g,' ')+')');
+  const params=new URLSearchParams({q:clauses.join(' AND '),fl:'identifier,title,creator,date,description,mediatype',rows:'8',page:'1',output:'json'});
+  const j=await fetchJson('https://archive.org/advancedsearch.php?'+params.toString(),12000);
+  return (j?.response?.docs||[]).map(x=>{
+   const creators=Array.isArray(x.creator)?x.creator.join(', '):String(x.creator||'');
+   const desc=[creators?'Yükleyen/yazar: '+creators:'',x.date?'Tarih: '+x.date:'',x.mediatype?'Tür: '+x.mediatype:'',htmlToText(x.description,900)].filter(Boolean).join('. ');
+   return {title:clean(x.title||title,180)+' — Internet Archive',channel:'Internet Archive',url:'https://archive.org/details/'+encodeURIComponent(x.identifier||''),description:clean(desc,1200),transcript:'',kind:'archive',match:relevance(x.title||'',creators,title,desc)};
+  }).filter(x=>x.url.includes('/details/')&&x.match>=.47).sort((a,b)=>b.match-a.match).slice(0,3);
+ }catch(_){return[];}
+}
+async function researchCatalogs(input,queries){
+ const kind=classifyContent(input.type),q=queries[0]||titleOnly(input.work||input.album,input.owner);
+ const tasks=[
+  searchMediaWiki('https://tr.wikipedia.org',q,input.owner,input.work||input.album,'Türkçe Vikipedi'),
+  searchMediaWiki('https://tr.wikisource.org',q,input.owner,input.work||input.album,'Türkçe Vikikaynak')
+ ];
+ if(kind==='poem'||kind==='story'||kind==='general'){
+  tasks.push(searchOpenLibrary(input),searchGoogleBooks(input),searchInternetArchive(input));
+ }else if(kind==='song'){
+  tasks.push(searchInternetArchive(input));
+ }else if(kind==='film'){
+  tasks.push(searchInternetArchive(input));
+ }
+ const results=await Promise.all(tasks);
+ const seen=new Set();
+ return results.flat().filter(x=>{
+  try{const u=new URL(x.url);if(!['http:','https:'].includes(u.protocol))return false;const k=u.hostname+u.pathname;if(seen.has(k))return false;seen.add(k);return true;}catch(_){return false;}
+ }).sort((a,b)=>(b.match||0)-(a.match||0)).slice(0,8);
 }
 
 function coreWorkTitle(value){
@@ -56,16 +166,30 @@ function score(v,owner,work){
  return Math.min(1,workRatio*.78+artistRatio*.22+phrase);
 }
 function uniqChannel(items){const seen=new Set();return items.filter(x=>{const k=norm(x.channel||x.id);if(!k||seen.has(k))return false;seen.add(k);return true;});}
-function answerPrompt(input,evidence){return[
-'Sen titiz bir Türkçe müzik ve kültür araştırma editörüsün.',
-'Aşağıdaki kaynaklar bu eser için tek bilgi dayanağın. Kendi hafızandan, tahmininden veya genel kalıplardan bilgi ekleme. Web araması yapma.',
-'Eserin türü, söz teması, besteci, söz yazarı, makam, yöre ve tarih gibi bilgileri ancak kaynak açıkça destekliyorsa kullan. Sadece video başlığına dayanarak kesin iddia kurma.',
-'Kaynaklar çelişiyorsa kesin hüküm verme. Eseri tanımlamaya veya anlamını açıklamaya yetecek kanıt yoksa {"abstain":true,"reason":"Yeterli doğrulanmış bilgi bulunamadı."} döndür.',
-'Yeterli kanıt varsa yalnızca esere özgü, doğal Türkçe tanıtım yaz. En fazla iki cümle ve 175 karakter. Klişe nostalji, boş övgü ve süslü ama esere özgü olmayan ifadeler kullanma.',
-'Yalnızca JSON döndür: {"abstain":false,"text":"...","usedSources":[1,2]}. usedSources sadece gerçekten dayandığın kaynakların numaraları olmalı.',
-'İçerik türü: '+input.type,'Sanatçı/yorumcu: '+input.owner,'Eser/başlık: '+input.work,'Albüm/ek bilgi: '+(input.album||'Belirtilmedi'),'Kullanıcının seçtiği his (kanıt değildir): '+(input.feel||'Belirtilmedi'),
-'ARAŞTIRMA KAYNAKLARI:',evidence
-].join('\n');}
+
+function answerPrompt(input,evidence){
+ const kind=classifyContent(input.type);
+ const typeRules={
+  song:'Şarkı/ilahi/kaside: yorumcu, söz, besteci, makam ve usulü yalnızca kaynak açıkça doğruluyorsa belirt. Söz metni veya açıklama yoksa sözlerin anlamı hakkında iddia kurma.',
+  poem:'Şiir: şair, şiirin teması, imge ve duygu yönünü yalnızca şiir metni veya güvenilir kaynak destekliyorsa anlat. Başka bir şiirle karıştırma.',
+  story:'Öykü/hikâye: yazar, olay örgüsü, karakter ve temayı yalnızca metin, yayınevi tanıtımı veya güvenilir katalog açıklaması destekliyorsa belirt. Sadece kitap kaydı varsa olay örgüsü uydurma.',
+  film:'Film: yönetmen, oyuncu, yapım yılı ve konuyu yalnızca güvenilir film/katalog kaydı veya birincil kaynak destekliyorsa belirt.',
+  ambience:'Ambiyans: ses ve görüntü atmosferini yalnızca video açıklaması veya kayıt bilgileri destekliyorsa anlat; görüntüde/seste olmayan ayrıntı uydurma.',
+  general:'İçerik: türüne uygun, kaynaklarda açıkça doğrulanan bilgileri kullan.'
+ };
+ return[
+  'Sen Türkçe içerikler için dikkatli bir araştırma ve tanıtım editörüsün.',
+  'Aşağıdaki kaynaklar tek bilgi dayanağın. Kendi hafızandan, tahmininden veya genel klişelerden bilgi ekleme.',
+  typeRules[kind]||typeRules.general,
+  'Başlık, yazar/sanatçı/üretici ve eser eşleşmesini kontrol et. Sadece aynı ada sahip başka bir esere ait kaynağı kullanma.',
+  'Kaynaklar çelişiyorsa tartışmalı bilgiyi kullanma. Yeterli içerik kanıtı yoksa {"abstain":true,"reason":"Yeterli doğrulanmış bilgi bulunamadı."} döndür.',
+  'Yeterli kanıt varsa videoya özel, doğal Türkçe bir tanıtım yaz. En fazla iki kısa cümle ve 175 karakter. Klişe, genel övgü, hayalî olay örgüsü veya kaynakta olmayan özellik kullanma.',
+  'Yalnızca JSON döndür: {"abstain":false,"text":"...","usedSources":[1,2]}. usedSources yalnızca cümlede gerçekten dayandığın kaynak numaraları olsun.',
+  'İçerik türü: '+input.type,'Yazar/sanatçı/üretici/yorumcu: '+input.owner,'Eser/başlık: '+input.work,'Ek bilgi/bağlantı: '+(input.album||'Belirtilmedi'),'Kullanıcının seçtiği his (kanıt değildir): '+(input.feel||'Belirtilmedi'),
+  'ARAŞTIRMA KAYNAKLARI:',evidence
+ ].join('\\n');
+}
+
 function parseJson(raw){const s=String(raw||'').replace(/^\x60{3}(?:json)?/i,'').replace(/\x60{3}$/,'').trim(),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<=a)return null;try{return JSON.parse(s.slice(a,b+1));}catch(_){return null;}}
 async function geminiText(prompt,key){const u=GOOGLE_API+encodeURIComponent(MODEL)+':generateContent?key='+encodeURIComponent(key);const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(30000),body:JSON.stringify({systemInstruction:{parts:[{text:'Do not browse. Do not invent facts. Use only supplied source evidence. Output valid JSON.'}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.1,maxOutputTokens:300,responseMimeType:'application/json'}})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(clean(j?.error?.message||'Gemini metin üretimi başarısız.',240));e.status=r.status;throw e;}return(j?.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('\n');}
 async function openRouterFree(prompt){const key=process.env.OPENROUTER_API_KEY||'';if(!key)throw new Error('OpenRouter ücretsiz yedek modeli tanımlı değil.');const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://4mevsimsarkilar-star.github.io','X-Title':'4mevsimŞabloncu'},signal:AbortSignal.timeout(30000),body:JSON.stringify({model:'openrouter/free',temperature:.1,max_tokens:300,messages:[{role:'system',content:'Do not browse. Do not invent facts. Use only supplied source evidence. Output valid JSON.'},{role:'user',content:prompt}]})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('Ücretsiz yedek model kullanılamıyor: '+clean(j?.error?.message||r.statusText,160));return j?.choices?.[0]?.message?.content||'';}
@@ -83,37 +207,61 @@ module.exports=async function(req,res){
  if(!input.work&&!input.album)return reply(res,400,{error:'Önce eser veya içerik başlığını gir.'});
  const key=crypto.createHash('sha256').update([input.type,input.owner,input.work,input.album,input.feel].join('|').toLocaleLowerCase('tr-TR')).digest('hex');
  const old=cache.get(key);if(old&&Date.now()-old.at<old.ttl)return reply(res,old.status,{...old.payload,cached:true});
- const curated=curatedSongEvidence(input);
- if(curated){
-  const payload={text:curated.text+" [1,2,3,4]",sources:curated.sources,searchEntryPoint:"",searchQueries:[titleOnly(input.work||input.album,input.owner),input.owner].filter(Boolean),verified:true,model:"curated-source-match",researchMethod:"independent-music-catalog-and-primary-recording"};
-  cache.set(key,{at:Date.now(),ttl:2592000000,status:200,payload});
-  return reply(res,200,payload);
- }
  if(limited(req))return reply(res,429,{error:'Ücretsiz araştırma sınırına ulaşıldı. Birkaç dakika sonra yeniden dene.'});
  const geminiKey=process.env.GEMINI_API_KEY||'';if(!geminiKey)return reply(res,503,{error:'Gemini API anahtarı sunucuda tanımlı değil.'});
  try{
+
   const owner=input.owner,work=input.work||input.album;
+  const kind=classifyContent(input.type);
   const coreTitle=titleOnly(work,owner);
-  const q1=[coreTitle,owner].filter(Boolean).join(' ');
-  const q2=[coreTitle,owner,'ilahi kaside'].filter(Boolean).join(' ');
-  const q3=[coreTitle,'kaside sözleri'].filter(Boolean).join(' ');
-  const searches=await Promise.all([searchYoutube('"'+coreTitle+'" '+owner),searchYoutube(q2).catch(()=>[]),searchYoutube(q3).catch(()=>[])]);
-  const seen=new Set(),all=[...searches[0],...searches[1],...searches[2]].filter(v=>{if(seen.has(v.id))return false;seen.add(v.id);return true;});
-  const candidates=all.map(v=>({...v,score:score(v,owner,coreTitle)})).filter(v=>v.score>=.36&&!norm(v.channel).includes('4mevsim')).sort((a,b)=>b.score-a.score).slice(0,9);
-  if(!candidates.length){const p={error:'Bu eser için eşleşen bağımsız kayıt bulamadım. Tahminî tanıtım yazmadım.',sources:[]};cache.set(key,{at:Date.now(),ttl:300000,status:422,payload:p});return reply(res,422,p);}
-  const detailResults=await Promise.all(candidates.map(youtubeDetails));
-  const details=detailResults.filter(x=>x.title&&x.url&&(x.description.length>35||x.transcript.length>80));
-  const videos=uniqChannel(details).slice(0,5);
-  const strong=videos.some(x=>x.transcript.length>450||x.description.length>650);
-  if(videos.length<2&&!strong){const p={error:'Eseri doğrulamaya yetecek bağımsız kayıt veya açıklama bulamadım. Uydurma metin vermedim.',sources:videos.map(x=>({title:x.title,url:x.url}))};cache.set(key,{at:Date.now(),ttl:300000,status:422,payload:p});return reply(res,422,p);}
-  const wiki=owner?await searchWiki(owner):[];
-  const sources=[...videos,...wiki].slice(0,6);
+  const queries=makeSearchQueries(input);
+  const ytQueries=queries.slice(0,3);
+  const ytResults=await Promise.all(ytQueries.map((q,i)=>searchYoutube((i===0?'"'+coreTitle+'" ': '')+q).catch(()=>[])));
+  const seenVideos=new Set();
+  const rawVideos=ytResults.flat().filter(v=>{if(!v.id||seenVideos.has(v.id))return false;seenVideos.add(v.id);return true;});
+  const candidates=rawVideos.map(v=>({...v,score:score(v,owner,coreTitle)}))
+   .filter(v=>v.score>=.34&&!norm(v.channel).includes('4mevsim'))
+   .sort((a,b)=>b.score-a.score).slice(0,10);
+  const detailResults=await Promise.all(candidates.slice(0,7).map(youtubeDetails));
+  const videos=uniqChannel(detailResults.filter(x=>x.title&&x.url&&(x.description.length>35||x.transcript.length>80))).slice(0,5);
+  const catalogs=await researchCatalogs(input,queries);
+  const allSources=[...videos.map(x=>({...x,kind:'video',match:1})),...catalogs];
+  const sources=[];
+  const domainSet=new Set();
+  for(const x of allSources){
+   try{
+    const u=new URL(x.url),domain=u.hostname.replace(/^www\./,'');
+    const isVideo=domain.includes('youtube.com')||domain.includes('youtu.be');
+    const identity= isVideo ? 'youtube:'+norm(x.channel) : domain;
+    if(domainSet.has(identity))continue;
+    domainSet.add(identity);
+    sources.push({...x,domain});
+   }catch(_){}
+   if(sources.length>=8)break;
+  }
+  const deepSources=sources.filter(x=>
+   (x.transcript&&x.transcript.length>=180)||
+   (x.kind==='text'&&x.description.length>=280)||
+   (x.kind==='video'&&x.description.length>=420)
+  );
+  const informative=sources.filter(x=>(x.description||'').length>=100 || (x.transcript||'').length>=120);
+  const independentCount=new Set(sources.map(x=>x.domain)).size;
+  const hasContentEvidence=deepSources.length>=1;
+  const enoughEvidence= (hasContentEvidence&&independentCount>=2&&informative.length>=2) ||
+   (videos.length>=2&&videos.some(x=>(x.transcript||'').length>=350||(x.description||'').length>=650)) ||
+   (kind==='ambience'&&videos.length>=2&&videos.every(x=>(x.description||'').length>=120));
+  if(!enoughEvidence){
+   const p={error:'Bu içerik için yazar/eser eşleşmesini ve içeriği doğrulayacak yeterli bağımsız kaynak bulamadım. Tahminî metin üretmedim.',sources:sources.map(x=>({title:x.title,url:x.url}))};
+   cache.set(key,{at:Date.now(),ttl:300000,status:422,payload:p});
+   return reply(res,422,p);
+  }
   const evidence=sources.map((x,i)=>[
-   '['+(i+1)+'] '+x.title+' — '+x.channel,
+   '['+(i+1)+'] '+x.title+' — '+(x.channel||x.domain||'Kaynak'),
    'Bağlantı: '+x.url,
-   'Açıklama/kayıt bilgisi: '+(x.description||'Yok'),
-   x.transcript?'Türkçe otomatik altyazı/söz dökümü: '+x.transcript:''
-  ].filter(Boolean).join('\n')).join('\n\n---\n\n');
+   'Kaynak türü: '+(x.kind||'web'),
+   'Açıklama/metin/katalog bilgisi: '+(x.description||'Yok'),
+   x.transcript?'Konuşma/okuma dökümü: '+x.transcript:''
+  ].filter(Boolean).join('\\n')).join('\\n\\n---\\n\\n');
   const prompt=answerPrompt(input,evidence);
   let raw='',model=MODEL;
   try{raw=await geminiText(prompt,geminiKey);}catch(e){console.error('Gemini text-only fallback',e.status||'',clean(e.message,180));raw=await openRouterFree(prompt);model='openrouter/free';}
@@ -123,7 +271,7 @@ module.exports=async function(req,res){
   if(!refs.length)return reply(res,422,{error:'Metni kaynaklarla eşleştiremedim. Bu nedenle yayımlamadım.',sources:sources.map(x=>({title:x.title,url:x.url}))});
   const text=limitText(answer.text,refs);
   if(!text)return reply(res,422,{error:'Kaynaklı tanıtım metni oluşturulamadı. Yeniden denemeden önce eser bilgisini kontrol et.',sources:sources.map(x=>({title:x.title,url:x.url}))});
-  const payload={text,sources:sources.map(x=>({title:x.title,url:x.url})),searchEntryPoint:'',searchQueries:[q1,q2,q3],verified:true,model,researchMethod:'free-youtube-and-open-catalogs'};
+  const payload={text,sources:sources.map(x=>({title:x.title,url:x.url})),searchEntryPoint:'',searchQueries:queries,verified:true,model,researchMethod:'free-youtube-wikisource-wikipedia-openlibrary-googlebooks-internetarchive'};
   cache.set(key,{at:Date.now(),ttl:2592000000,status:200,payload});
   return reply(res,200,payload);
  }catch(e){console.error('NRA free research failed',e?.name||'Error',clean(e?.message||'',220));return reply(res,502,{error:'Ücretsiz kaynak taraması tamamlanamadı. Tahminî tanıtım yazmadım; biraz sonra yeniden deneyebilirsin.'});}
