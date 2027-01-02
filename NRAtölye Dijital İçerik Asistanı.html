@@ -609,8 +609,20 @@ function newQ(){
 }
 
 // CRM SİSTEMİ
-let crmData = JSON.parse(localStorage.getItem('crmData')||'[]');
-function badge(s){ return `<span class="badge ${s==='İlk mesaj'?'b1':s==='Görüşme'?'b2':s==='Fiyat verildi'?'b3':'b4'}">${s}</span>`; }
+let crmData = [];
+try {
+ const savedCrmData = JSON.parse(localStorage.getItem('crmData') || '[]');
+ if (Array.isArray(savedCrmData)) crmData = savedCrmData.filter(item => item && typeof item === 'object');
+} catch (_) { crmData = []; }
+
+function escapeCrmHtml(value) {
+ return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function badge(s){
+ const value = String(s ?? '');
+ const style = value === 'İlk mesaj' ? 'b1' : value === 'Görüşme' ? 'b2' : value === 'Fiyat verildi' ? 'b3' : 'b4';
+ return `<span class="badge ${style}">${escapeCrmHtml(value)}</span>`;
+}
 
 function saveCrm(){ localStorage.setItem('crmData', JSON.stringify(crmData)); renderCrm(); }
 
@@ -627,14 +639,18 @@ function delCrm(id){ crmData=crmData.filter(x=>x.id!==id); saveCrm(); }
 function clearCrmTable(){ if(confirm('Hepsini sil?')){crmData=[]; saveCrm();} }
 
 function renderCrm(){
- const tb=document.querySelector('#crmTable tbody'); tb.innerHTML='';
+ const tb=document.querySelector('#crmTable tbody');
+ if(!tb) return;
+ tb.innerHTML='';
  let s=0, r=0;
  crmData.forEach(x=>{
-  tb.innerHTML+=`<tr><td>${x.name}</td><td>${x.song}</td><td>${badge(x.status)}</td><td>${x.price} ₺</td><td>
-  <button class="btn" style="padding:4px 8px; font-size:11px;" onclick="updateStatus(${x.id})">Durum</button> 
-  <button class="btn" style="padding:4px 8px; font-size:11px;" onclick="updatePrice(${x.id})">Tutar</button> 
-  <button class="btn danger" style="padding:4px 8px; font-size:11px;" onclick="delCrm(${x.id})">Sil</button></td></tr>`;
-  if(x.status==='Satış yapıldı'){ s++; r+=x.price; }
+  const safeId = Number.isFinite(Number(x.id)) ? Number(x.id) : 0;
+  const safePrice = Number(x.price) || 0;
+  tb.innerHTML+=`<tr><td>${escapeCrmHtml(x.name)}</td><td>${escapeCrmHtml(x.song)}</td><td>${badge(x.status)}</td><td>${escapeCrmHtml(x.price)} ₺</td><td>
+  <button class="btn" style="padding:4px 8px; font-size:11px;" onclick="updateStatus(${safeId})">Durum</button> 
+  <button class="btn" style="padding:4px 8px; font-size:11px;" onclick="updatePrice(${safeId})">Tutar</button> 
+  <button class="btn danger" style="padding:4px 8px; font-size:11px;" onclick="delCrm(${safeId})">Sil</button></td></tr>`;
+  if(x.status==='Satış yapıldı'){ s++; r+=safePrice; }
  });
  document.getElementById('kpiCount').innerText=crmData.length;
  document.getElementById('kpiSales').innerText=s;
