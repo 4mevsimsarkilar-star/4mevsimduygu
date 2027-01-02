@@ -1973,6 +1973,14 @@ updateReferenceUI();
 updatePrompts();
 
 
+// Ana Şablon Programından gelen sanatçı ve eser bilgisini bağlantıdan al.
+const sharedPromptUrlParams = new URLSearchParams(window.location.search);
+const initialPromptArtist = sharedPromptUrlParams.get('s');
+const initialPromptSong = sharedPromptUrlParams.get('e');
+if (initialPromptArtist !== null) document.getElementById('artist').value = initialPromptArtist;
+if (initialPromptSong !== null) document.getElementById('song').value = initialPromptSong;
+if (initialPromptArtist !== null || initialPromptSong !== null) updatePrompts();
+
 // === ANA PROGRAMDAN TEK YÖNLÜ VERİ ALMA (BİRLEŞİK PROJE) ===
 // Ana programdaki sanatçı ve eser alanları buraya aktarılır; bu modül ana programa veri geri göndermez.
 function applyMainProject(data) {
