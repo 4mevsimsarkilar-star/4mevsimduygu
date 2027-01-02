@@ -328,13 +328,13 @@ textarea {
             <button id="btnGen" class="btn-act act-1">🎲 Şablon Oluştur</button>
             <button id="btnShorts" class="btn-act act-2">🎬 YouTube Shorts Şablonu</button>
             <button id="btnClearAll" class="btn-act act-3">🧹 Temizle</button>
-                        <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
-            <div class="input-wrap" style="flex:1; min-width:200px;">
-                <input type="text" id="hisSelected" class="input-kutucuk" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
-                <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
-            </div>
-            <input type="hidden" id="feel">
+            <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
         </div>
+        <div class="input-wrap" style="width:100%;">
+            <input type="text" id="hisSelected" class="input-kutucuk" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
+            <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
+        </div>
+        <input type="hidden" id="feel">
     </div>
   </div>
 
