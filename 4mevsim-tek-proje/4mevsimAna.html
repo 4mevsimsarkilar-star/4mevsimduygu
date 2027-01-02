@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>4mevsimŞabloncu • NRA His Evreni V10.0</title>
   
-  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v1"></script>
+  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v2"></script>
 
   <style>
 /* KONTROL PANELİ RENKLİ VE EŞİT BOYUTLU BUTONLAR */
@@ -1492,7 +1492,7 @@ const NRA_CATEGORIES = {"ask":"💗 Aşk & Sevgi","ozlem":"💌 Özlem & Hasret"
 function classifyNRAFeel(title){
   const t=String(title||"").toLocaleLowerCase("tr-TR").normalize("NFD")
     .replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[’']/g,"");
-  const manual={"derin his":"duygu","saf duygu":"duygu","masumiyet":"duygu","ruhun rengi":"duygu","nazik gulus":"neshe","gozu yasli":"huzun","icimdeki ates":"ask","icimdeki yangin":"ask","icten his":"duygu","masum gulus":"neshe","nese":"neshe","saf duygular":"duygu","ruhsal derinlik":"huzur","tatli duygular":"ask","kalbi kirilmis":"huzun","evin yolu":"ozlem","topraga selam":"vatan","harman vakti":"doga","demiryolu ninnisi":"muzik","sandigin sirlari":"hatira","emanet ruhu":"vatan","atillanin torunu":"vatan","kutlu yolda":"maneviyat","kutlu yon":"maneviyat","ozgurlugun kalbi":"gucluk","topragin andi":"vatan","duygusal ahenk":"muzik","ruhun muzigi":"muzik","duygulu":"duygu","belirsiz duygu":"duygu","ozgurlugun kanatlari":"gucluk","isilti":"duyu","nazik his":"duygu","ruh aynasi":"duygu","odun catirdisi":"doga","ani":"hatira","ani dolu":"hatira","sozsuz anlam":"duygu","zarif his":"duygu","gizemli ani":"hatira","sansli an":"neshe","badem cicegi":"doga","acan gulus":"neshe","altin gun":"doga","derin altin gun":"doga","gun donumu":"doga","saf altin gun":"doga","sonsuz altin gun":"doga","isiltili":"duyu","degeri an":"duygu","derin":"duygu","derin doygun":"duyu","derin mavi":"mekan","derin uyku":"huzur","doygun":"duyu","duygusal derinlik":"duygu","duygusal cokus":"huzun","erir gibi":"ask","gizemli":"mekan","gizemli doygun":"duyu","hassasiyet":"duygu","isiltili duygular":"neshe","icli":"huzun","nezaketli":"dostluk","ozgur":"gucluk","sonsuz doygun":"duyu","yogun":"duygu","yumusak kanat":"huzur","zarif":"duygu","zarif doygun":"duyu","gozum園nuru":"ask","geceeye sarilan yurt":"vatan","gonul egzisi":"muzik","yurdumun sicagi":"vatan","anayurdun safagi":"vatan","asaletin izleri":"vatan","uzak":"ozlem","zarif cerceve":"duyu","hafif buyu":"mekan","hafif kopuk":"duyu","masalsi":"mekan","kibleye duran yurt":"maneviyat","ruh esi":"ask","cift kalp":"ask","romantik hasret":"ozlem","gece nobeti":"gucluk","sahilde nobet":"gucluk","nobet basinda":"gucluk","nobet vakti":"gucluk","cesaretin sesi":"gucluk","zafere inanc":"gucluk","vatan savunmasi":"vatan","mavi vatan":"vatan"};
+  const manual={"derin his":"duygu","saf duygu":"duygu","masumiyet":"duygu","ruhun rengi":"duygu","nazik gulus":"neshe","gozu yasli":"huzun","icimdeki ates":"ask","icimdeki yangin":"ask","icten his":"duygu","masum gulus":"neshe","nese":"neshe","saf duygular":"duygu","ruhsal derinlik":"huzur","tatli duygular":"ask","kalbi kirilmis":"huzun","evin yolu":"ozlem","topraga selam":"vatan","harman vakti":"doga","demiryolu ninnisi":"muzik","sandigin sirlari":"hatira","emanet ruhu":"vatan","atillanin torunu":"vatan","kutlu yolda":"maneviyat","kutlu yon":"maneviyat","ozgurlugun kalbi":"gucluk","topragin andi":"vatan","duygusal ahenk":"muzik","ruhun muzigi":"muzik","duygulu":"duygu","belirsiz duygu":"duygu","ozgurlugun kanatlari":"gucluk","isilti":"duyu","nazik his":"duygu","ruh aynasi":"duygu","odun catirdisi":"doga","ani":"hatira","ani dolu":"hatira","sozsuz anlam":"duygu","zarif his":"duygu","gizemli ani":"hatira","sansli an":"neshe","badem cicegi":"doga","acan gulus":"neshe","altin gun":"doga","derin altin gun":"doga","gun donumu":"doga","saf altin gun":"doga","sonsuz altin gun":"doga","isiltili":"duyu","degeri an":"duygu","derin":"duygu","derin doygun":"duyu","derin mavi":"mekan","derin uyku":"huzur","doygun":"duyu","duygusal derinlik":"duygu","duygusal cokus":"huzun","erir gibi":"ask","gizemli":"mekan","gizemli doygun":"duyu","hassasiyet":"duygu","isiltili duygular":"neshe","icli":"huzun","nezaketli":"dostluk","ozgur":"gucluk","sonsuz doygun":"duyu","yogun":"duygu","yumusak kanat":"huzur","zarif":"duygu","zarif doygun":"duyu","gozum園nuru":"ask","geceeye sarilan yurt":"vatan","gonul egzisi":"muzik","yurdumun sicagi":"vatan","anayurdun safagi":"vatan","asaletin izleri":"vatan","uzak":"ozlem","zarif cerceve":"duyu","hafif buyu":"mekan","hafif kopuk":"duyu","masalsi":"mekan","kibleye duran yurt":"maneviyat","ruh esi":"ask","cift kalp":"ask","romantik hasret":"ozlem","gece nobeti":"gucluk","sahilde nobet":"gucluk","nobet basinda":"gucluk","nobet vakti":"gucluk","cesaretin sesi":"gucluk","zafere inanc":"gucluk","vatan savunmasi":"vatan","mavi vatan":"vatan","anadolu ezgisi":"muzik","memleket ezgisi":"muzik","sıcak duygular":"duygu","parlak duygu":"duygu"};
   if(manual[t]) return manual[t];
   const rules=[
     ["vatan",/(vatan|bayrak|istiklal|anadolu|memleket|yurt|yurd|hudut|ecdad|bozkurt|mehter|hilal|toros|milli|sehit|donanma|bozkir|ata yurdu|ata mirasi|tore|turk|anayurd|topraga selam|atilla|sehrin bayragi|koklerime)/],
@@ -1516,6 +1516,13 @@ function classifyNRAFeel(title){
 }
 function renderNeoCategoryControls(){
   const box=document.getElementById("neoCats");if(!box)return;
+  let migrated=false;
+  FEELS_NEO.forEach(f=>{
+    if(!Object.prototype.hasOwnProperty.call(NRA_CATEGORIES,f.c)){
+      f.c=classifyNRAFeel(f.t);migrated=true;
+    }
+  });
+  if(migrated) saveNeo();
   const counts={all:FEELS_NEO.length};
   FEELS_NEO.forEach(f=>{counts[f.c]=(counts[f.c]||0)+1;});
   box.replaceChildren();
