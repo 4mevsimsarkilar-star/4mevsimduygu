@@ -229,7 +229,11 @@ textarea {
 #globalScrollTop{display:none;position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid #3b82f6;background:#0b1220;color:#60a5fa;font-size:20px;font-weight:900;cursor:pointer;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.45);align-items:center;justify-content:center;}
 #globalScrollTop:hover{transform:translateY(-2px);filter:brightness(1.15);}
 
-  </style>
+  
+/* His kutusunda parola yöneticisi / otomatik doldurma önerilerini ve beyaz autofill rengini engelle */
+#hisSelected{background-color:#0f131a!important;color:#e9ecf1!important;color-scheme:dark;-webkit-text-fill-color:#e9ecf1!important;}
+#hisSelected:-webkit-autofill,#hisSelected:-webkit-autofill:hover,#hisSelected:-webkit-autofill:focus,#hisSelected:-webkit-autofill:active{ -webkit-text-fill-color:#e9ecf1!important; -webkit-box-shadow:0 0 0 1000px #0f131a inset!important; box-shadow:0 0 0 1000px #0f131a inset!important; caret-color:#e9ecf1!important; }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -345,7 +349,7 @@ textarea {
             <button id="btnHisAra" type="button" class="btn-act act-7">🌹 NRA His Evreni</button>
         </div>
         <div class="input-wrap" style="width:100%;">
-            <input type="text" id="hisSelected" class="input-kutucuk" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
+            <input type="text" id="hisSelected" name="feeling_text_entry" class="input-kutucuk" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="His Seçin veya Elle Yazın..." oninput="$('#feel').value=this.value; regenerate();">
             <button type="button" class="input-clear" data-clear="hisSelected">✕</button>
         </div>
         <input type="hidden" id="feel">
