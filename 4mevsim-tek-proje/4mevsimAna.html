@@ -583,7 +583,7 @@ textarea {
     <h3 id="soulAccessTitle">Yapay zekâ erişim kodu</h3>
     <p>Bu kod yalnızca bu tarayıcı sekmesinde saklanır. OpenRouter API anahtarını buraya yazma.</p>
     <label for="soulAccessInput">NRA erişim kodu</label>
-    <input id="soulAccessInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" readonly style="-webkit-text-security:disc" placeholder="Erişim kodunu yaz">
+    <input id="soulAccessInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" style="-webkit-text-security:disc" placeholder="Erişim kodunu yaz">
     <div id="soulAccessStatus" class="soul-access-status" aria-live="polite"></div>
     <div class="soul-access-actions">
       <button id="btnSoulAccessDelete" type="button" class="btn soul-access-delete">🗑 Sil</button>
@@ -899,9 +899,8 @@ function getSoulAccessCode(){
     const cancelButton=$("#btnSoulAccessCancel");
     let savedCode="";
     try{ savedCode=sessionStorage.getItem(SOUL_ACCESS_SESSION_KEY)||""; }catch(_){}
-    input.readOnly=true;
+    input.readOnly=false;
     input.value=savedCode;
-    input.onfocus=event=>{ if(event.isTrusted) input.readOnly=false; };
     status.textContent=savedCode
       ?"Bu sekmede kayıtlı kod yüklendi. Kullanabilir veya silebilirsin."
       :"Erişim kodunu gir. Sil düğmesi bu sekmede kayıtlı eski kodu temizler.";
@@ -916,8 +915,6 @@ function getSoulAccessCode(){
       cancelButton.onclick=null;
       modal.onclick=null;
       input.onkeydown=null;
-      input.onfocus=null;
-      input.readOnly=true;
       resolve(value);
     };
 
