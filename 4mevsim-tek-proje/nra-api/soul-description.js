@@ -18,7 +18,27 @@ function xmlText(s){return String(s||'').replace(/&amp;/g,'&').replace(/&quot;/g
 async function transcript(track){if(!track?.baseUrl)return '';try{const x=await fetchText(track.baseUrl,10000);const parts=[...x.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/gi)];return clean(parts.map(m=>xmlText(m[1].replace(/<[^>]+>/g,' '))).join(' '),3000);}catch(_){return '';}}
 async function youtubeDetails(v){try{const html=await fetchText('https://www.youtube.com/watch?v='+encodeURIComponent(v.id),18000);const p=extractObject(html,'ytInitialPlayerResponse'),d=p?.videoDetails||{},tracks=p?.captions?.playerCaptionsTracklistRenderer?.captionTracks||[],t=tracks.find(x=>String(x.languageCode||'').toLowerCase().startsWith('tr'))||tracks[0];return{id:v.id,title:clean(d.title||v.title,180),channel:clean(d.author||v.channel,120),description:clean(d.shortDescription||v.snippet,1700),transcript:t?await transcript(t):'',url:'https://www.youtube.com/watch?v='+v.id};}catch(_){return{id:v.id,title:v.title,channel:v.channel,description:clean(v.snippet,1000),transcript:'',url:'https://www.youtube.com/watch?v='+v.id};}}
 async function searchWiki(name){try{const u='https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(name)+'&srlimit=3&format=json&origin=*';const j=await fetch(u,{headers:{'User-Agent':'4mevsimNRA/1.0'},signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null);return(j?.query?.search||[]).filter(x=>norm(x.title).includes(norm(name))&&x.snippet).slice(0,1).map(x=>({title:x.title+' — Türkçe Vikipedi',channel:'Türkçe Vikipedi',url:'https://tr.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),description:clean(x.snippet.replace(/<[^>]+>/g,' '),650),transcript:''}));}catch(_){return[];}}
-function score(v,owner,work){const t=norm(v.title),a=norm(owner),w=norm(work),ww=w.split(' ').filter(x=>x.length>2),aa=a.split(' ').filter(x=>x.length>2);const wh=ww.filter(x=>t.includes(x)).length,ah=aa.filter(x=>t.includes(x)||norm(v.channel).includes(x)).length;return(ww.length?wh/ww.length:0)*.75+(aa.length?ah/aa.length:0)*.25;}
+function coreWorkTitle(value){
+ let s=clean(value,180).split(/\\s*[|｜]\\s*/)[0].trim();
+ return s.replace(/^[\\s"'“”‘’🌙🎵🎶💚🪙✨🎧🎼]+|[\\s"'“”‘’🌙🎵🎶💚🪙✨🎧🎼]+$/g,'').trim();
+}
+function titleOnly(value,owner){
+ let s=coreWorkTitle(value),o=clean(owner,120);
+ if(o&&s.toLocaleLowerCase('tr-TR').startsWith(o.toLocaleLowerCase('tr-TR')))s=s.slice(o.length).replace(/^[\\s–—:|]+/,'').trim();
+ return s||coreWorkTitle(value);
+}
+function score(v,owner,work){
+ const wanted=norm(titleOnly(work,owner)),title=norm(v.title),snippet=norm(v.snippet),channel=norm(v.channel),artist=norm(owner);
+ const wt=wanted.split(' ').filter(x=>x.length>2),at=artist.split(' ').filter(x=>x.length>2);
+ if(!wt.length)return 0;
+ const titleHits=wt.filter(x=>title.includes(x)).length;
+ const contextHits=wt.filter(x=>snippet.includes(x)).length;
+ const workRatio=(titleHits+contextHits*.2)/wt.length;
+ const artistHits=at.filter(x=>title.includes(x)||channel.includes(x)).length;
+ const artistRatio=at.length?artistHits/at.length:0.5;
+ const phrase=title.includes(wanted)?0.18:0;
+ return Math.min(1,workRatio*.78+artistRatio*.22+phrase);
+}
 function uniqChannel(items){const seen=new Set();return items.filter(x=>{const k=norm(x.channel||x.id);if(!k||seen.has(k))return false;seen.add(k);return true;});}
 function answerPrompt(input,evidence){return[
 'Sen titiz bir Türkçe müzik ve kültür araştırma editörüsün.',
@@ -51,11 +71,13 @@ module.exports=async function(req,res){
  const geminiKey=process.env.GEMINI_API_KEY||'';if(!geminiKey)return reply(res,503,{error:'Gemini API anahtarı sunucuda tanımlı değil.'});
  try{
   const owner=input.owner,work=input.work||input.album;
-  const q1=[owner,work].filter(Boolean).join(' ');
-  const q2=input.type==='Şarkı Videoları'?work+' ilahi sözleri kaside':[work,owner,'resmî'].filter(Boolean).join(' ');
-  const searches=await Promise.all([searchYoutube('"'+q1+'"'),searchYoutube('"'+q2+'"').catch(()=>[])]);
-  const seen=new Set(),all=[...searches[0],...searches[1]].filter(v=>{if(seen.has(v.id))return false;seen.add(v.id);return true;});
-  const candidates=all.map(v=>({...v,score:score(v,owner,work)})).filter(v=>v.score>=.45&&!norm(v.channel).includes('4mevsim')).sort((a,b)=>b.score-a.score).slice(0,7);
+  const coreTitle=titleOnly(work,owner);
+  const q1=[coreTitle,owner].filter(Boolean).join(' ');
+  const q2=[coreTitle,owner,'ilahi kaside'].filter(Boolean).join(' ');
+  const q3=[coreTitle,'kaside sözleri'].filter(Boolean).join(' ');
+  const searches=await Promise.all([searchYoutube('"'+coreTitle+'" '+owner),searchYoutube(q2).catch(()=>[]),searchYoutube(q3).catch(()=>[])]);
+  const seen=new Set(),all=[...searches[0],...searches[1],...searches[2]].filter(v=>{if(seen.has(v.id))return false;seen.add(v.id);return true;});
+  const candidates=all.map(v=>({...v,score:score(v,owner,coreTitle)})).filter(v=>v.score>=.36&&!norm(v.channel).includes('4mevsim')).sort((a,b)=>b.score-a.score).slice(0,9);
   if(!candidates.length){const p={error:'Bu eser için eşleşen bağımsız kayıt bulamadım. Tahminî tanıtım yazmadım.',sources:[]};cache.set(key,{at:Date.now(),ttl:300000,status:422,payload:p});return reply(res,422,p);}
   const detailResults=await Promise.all(candidates.map(youtubeDetails));
   const details=detailResults.filter(x=>x.title&&x.url&&(x.description.length>35||x.transcript.length>80));
@@ -79,7 +101,7 @@ module.exports=async function(req,res){
   if(!refs.length)return reply(res,422,{error:'Metni kaynaklarla eşleştiremedim. Bu nedenle yayımlamadım.',sources:sources.map(x=>({title:x.title,url:x.url}))});
   const text=limitText(answer.text,refs);
   if(!text)return reply(res,422,{error:'Kaynaklı tanıtım metni oluşturulamadı. Yeniden denemeden önce eser bilgisini kontrol et.',sources:sources.map(x=>({title:x.title,url:x.url}))});
-  const payload={text,sources:sources.map(x=>({title:x.title,url:x.url})),searchEntryPoint:'',searchQueries:[q1,q2],verified:true,model,researchMethod:'free-youtube-and-open-catalogs'};
+  const payload={text,sources:sources.map(x=>({title:x.title,url:x.url})),searchEntryPoint:'',searchQueries:[q1,q2,q3],verified:true,model,researchMethod:'free-youtube-and-open-catalogs'};
   cache.set(key,{at:Date.now(),ttl:2592000000,status:200,payload});
   return reply(res,200,payload);
  }catch(e){console.error('NRA free research failed',e?.name||'Error',clean(e?.message||'',220));return reply(res,502,{error:'Ücretsiz kaynak taraması tamamlanamadı. Tahminî tanıtım yazmadım; biraz sonra yeniden deneyebilirsin.'});}
