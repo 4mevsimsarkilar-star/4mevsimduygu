@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>4mevsimŞabloncu • NRA His Evreni V10.0</title>
   
-  <script src="NRA-veriler.js?v=20270102-v10"></script>
+  <script src="NRA-veriler.js?v=20270102-his-kategoriler-v1"></script>
 
   <style>
 /* KONTROL PANELİ RENKLİ VE EŞİT BOYUTLU BUTONLAR */
@@ -191,6 +191,12 @@ textarea {
     .neo-actions, .neo-cats { display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
     .neo-catbtn, .neo-actionBtn { appearance:none; border:1px solid var(--line); background:#151a23; color:var(--text); padding:8px 14px; border-radius:12px; cursor:pointer; font-size:13px; font-weight:600; transition:0.2s; }
     .neo-catbtn.active { background:var(--match); border-color:var(--accent-neo); color:#fff; }
+    .neo-category-heading { color:var(--muted); font-size:11px; letter-spacing:.09em; font-weight:800; margin:2px 0 -5px; }
+    .neo-category-heading span { letter-spacing:0; font-size:11px; font-weight:500; margin-left:8px; }
+    .neo-cats { max-height:155px; overflow-y:auto; padding:2px 2px 7px; }
+    .neo-catbtn { display:inline-flex; align-items:center; gap:7px; }
+    .neo-cat-count { display:inline-flex; align-items:center; justify-content:center; min-width:20px; padding:2px 5px; border-radius:7px; background:rgba(255,255,255,.08); font-size:10px; opacity:.85; font-variant-numeric:tabular-nums; }
+    .neo-catbtn.active .neo-cat-count { background:rgba(255,255,255,.15); }
     .neo-actionBtn:hover { background:#1e2532; }
     
     .neo-search-wrap{position:relative; margin:5px 0;}
@@ -447,16 +453,8 @@ textarea {
       </div>
     </div>
 
-    <div class="neo-cats" id="neoCats">
-      <button class="neo-catbtn active" data-cat="all">🪶 Tümü</button>
-      <button class="neo-catbtn" data-cat="kalp">💞 Kalp</button>
-      <button class="neo-catbtn" data-cat="vatan">🇹🇷 Vatan</button>
-      <button class="neo-catbtn" data-cat="muzik">🎶 Müzik</button>
-      <button class="neo-catbtn" data-cat="atmosfer">🍃 Ambiyans</button>
-      <button class="neo-catbtn" data-cat="doku">🍂 Doku</button>
-      <button class="neo-catbtn" data-cat="mevsim">🌿 Mevsim</button>
-      <button class="neo-catbtn" data-cat="genel">📜 Genel</button>
-    </div>
+    <div class="neo-category-heading">HİS KATEGORİLERİ <span>Her başlıkta kayıt sayısı gösterilir.</span></div>
+    <div class="neo-cats" id="neoCats"></div>
 
     <div class="neo-actions" style="margin-top:5px;">
       <button class="neo-actionBtn" onclick="openSubModal('addModal')">➕ Yeni His</button>
@@ -479,7 +477,7 @@ textarea {
       </div>
       <div class="neo-prev"><small>Arama / Filtreleme</small>
         <div class="neo-search-wrap" style="margin-top:15px;">
-          <input id="neoQ" placeholder="Hislerde veya emojilerde ara..." oninput="applyNeoFilters()" />
+          <input id="neoQ" placeholder="His adı, emoji veya kategori ara..." oninput="applyNeoFilters()" />
           <button class="neo-clear-btn" id="neoClearSearch" onclick="clearNeoInput()">✕</button>
         </div>
       </div>
@@ -511,15 +509,7 @@ textarea {
     <label>SİMGE / EMOJİ</label><input type="text" id="newEmoji" placeholder="Örn: 🕊️">
     <label>HİS BAŞLIĞI</label><input type="text" id="newTitle" placeholder="His başlığını yazın...">
     <label>KATEGORİ</label>
-    <select id="newCat">
-        <option value="kalp">Duygular • Kalp Evreni</option>
-        <option value="vatan">Vatan Sevdalısı</option>
-        <option value="muzik">Müzik • Ses Evreni</option>
-        <option value="atmosfer">Ambiyans • Doğanın Dili</option>
-        <option value="doku">Doku • Duyusal Hisler</option>
-        <option value="mevsim">Mevsimler • Doğa Evreni</option>
-        <option value="genel">Genel</option>
-    </select>
+    <select id="newCat"></select>
     <div style="display:flex; gap:10px; margin-top:20px;">
         <button class="neo-actionBtn" style="flex:2; background:var(--copy); color:#000;" onclick="saveNewFeel()">💾 Ekle</button>
         <button class="neo-actionBtn" style="flex:1;" onclick="closeSubModals()">Kapat</button>
@@ -533,15 +523,7 @@ textarea {
     <label>SİMGE</label><input type="text" id="editEmoji">
     <label>HİS BAŞLIĞI</label><input type="text" id="editTitle">
     <label>KATEGORİ TAŞI</label>
-    <select id="editCat">
-        <option value="kalp">Duygular • Kalp Evreni</option>
-        <option value="vatan">Vatan Sevdalısı</option>
-        <option value="muzik">Müzik • Ses Evreni</option>
-        <option value="atmosfer">Ambiyans • Doğanın Dili</option>
-        <option value="doku">Doku • Duyusal Hisler</option>
-        <option value="mevsim">Mevsimler • Doğa Evreni</option>
-        <option value="genel">Genel</option>
-    </select>
+    <select id="editCat"></select>
     <div style="display:grid; gap:10px; margin-top:20px;">
         <button class="neo-actionBtn" style="background:var(--copy); color:#000;" onclick="updateFeel()">💾 Güncelle</button>
         <button class="neo-actionBtn" style="background:var(--danger); color:#fff;" onclick="deleteFeel()">🗑️ Sil</button>
@@ -1506,6 +1488,57 @@ function addRandomCommentButton(){
 
 const LS_KEY_NEO = "nra_neo_evren_vfinal";
 
+const NRA_CATEGORIES = {"ask":"💗 Aşk & Sevgi","ozlem":"💌 Özlem & Hasret","huzun":"🌧️ Hüzün & Kırgınlık","neshe":"🌞 Neşe & Coşku","huzur":"🕊️ Huzur & Dinginlik","umut":"🌱 Umut & İlham","maneviyat":"🤲 Maneviyat & Dua","dostluk":"🤝 Dostluk & Bağlar","vatan":"🇹🇷 Vatan & Memleket","muzik":"🎶 Müzik & Sanat","doga":"🌿 Doğa & Mevsimler","duyu":"🧵 Duyular & Dokular","hatira":"📜 Hatıralar & Nostalji","mekan":"🌙 Atmosfer & Mekân","gucluk":"🛡️ Güç & Özgürlük","duygu":"✨ Ruh Hâlleri"};
+function classifyNRAFeel(title){
+  const t=String(title||"").toLocaleLowerCase("tr-TR").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[’']/g,"");
+  const manual={"derin his":"duygu","saf duygu":"duygu","masumiyet":"duygu","ruhun rengi":"duygu","nazik gulus":"neshe","gozu yasli":"huzun","icimdeki ates":"ask","icimdeki yangin":"ask","icten his":"duygu","masum gulus":"neshe","nese":"neshe","saf duygular":"duygu","ruhsal derinlik":"huzur","tatli duygular":"ask","kalbi kirilmis":"huzun","evin yolu":"ozlem","topraga selam":"vatan","harman vakti":"doga","demiryolu ninnisi":"muzik","sandigin sirlari":"hatira","emanet ruhu":"vatan","atillanin torunu":"vatan","kutlu yolda":"maneviyat","kutlu yon":"maneviyat","ozgurlugun kalbi":"gucluk","topragin andi":"vatan","duygusal ahenk":"muzik","ruhun muzigi":"muzik","duygulu":"duygu","belirsiz duygu":"duygu","ozgurlugun kanatlari":"gucluk","isilti":"duyu","nazik his":"duygu","ruh aynasi":"duygu","odun catirdisi":"doga","ani":"hatira","ani dolu":"hatira","sozsuz anlam":"duygu","zarif his":"duygu","gizemli ani":"hatira","sansli an":"neshe","badem cicegi":"doga","acan gulus":"neshe","altin gun":"doga","derin altin gun":"doga","gun donumu":"doga","saf altin gun":"doga","sonsuz altin gun":"doga","isiltili":"duyu","degeri an":"duygu","derin":"duygu","derin doygun":"duyu","derin mavi":"mekan","derin uyku":"huzur","doygun":"duyu","duygusal derinlik":"duygu","duygusal cokus":"huzun","erir gibi":"ask","gizemli":"mekan","gizemli doygun":"duyu","hassasiyet":"duygu","isiltili duygular":"neshe","icli":"huzun","nezaketli":"dostluk","ozgur":"gucluk","sonsuz doygun":"duyu","yogun":"duygu","yumusak kanat":"huzur","zarif":"duygu","zarif doygun":"duyu","gozum園nuru":"ask","geceeye sarilan yurt":"vatan","gonul egzisi":"muzik","yurdumun sicagi":"vatan","anayurdun safagi":"vatan","asaletin izleri":"vatan","uzak":"ozlem","zarif cerceve":"duyu","hafif buyu":"mekan","hafif kopuk":"duyu","masalsi":"mekan","kibleye duran yurt":"maneviyat","ruh esi":"ask","cift kalp":"ask","romantik hasret":"ozlem","gece nobeti":"gucluk","sahilde nobet":"gucluk","nobet basinda":"gucluk","nobet vakti":"gucluk","cesaretin sesi":"gucluk","zafere inanc":"gucluk","vatan savunmasi":"vatan","mavi vatan":"vatan"};
+  if(manual[t]) return manual[t];
+  const rules=[
+    ["vatan",/(vatan|bayrak|istiklal|anadolu|memleket|yurt|yurd|hudut|ecdad|bozkurt|mehter|hilal|toros|milli|sehit|donanma|bozkir|ata yurdu|ata mirasi|tore|turk|anayurd|topraga selam|atilla|sehrin bayragi|koklerime)/],
+    ["maneviyat",/(dua|tespih|ezan|manevi|ruhani|husu|kutsal|kible|nazar|goz degmesin|ruhun gidasi|kalpten dua|sessiz bir dua|nobette sessiz dua)/],
+    ["muzik",/(turku|muzik|nota|melodi|nagme|ritim|akor|sarki|keman|piyano|rock|caz|beste|plak|saz|kaval|radyo|tini|telin|sahne|sanat|armoni|ezgi|ses|yanki|frekans|tempo|dinleti|dinlemeler|kalbimin zili|kalbin muzigi|kalpten dudaga|sozlerin buyusu|akustik)/],
+    ["dostluk",/(dost|arkadas|kardes|birlikte|birlik|bag$|baglar|saril|yakinlik|bulus|kalplerin uyumu|ruh ikizi|cift kalp|nesilden nesile|sevgi zinciri|sonsuz bag|sadik dost|siki dost)/],
+    ["huzun",/(huzun|melankoli|melankolik|kirik|kirgin|sitem|mahzun|gozyas|yara|yarali|sizlayan|sizi|efkar|solgun|solan|yorgun|dramatik|karanlik|buruk|sessiz ciglik|sonuk|acili|yitik|gozu yasli)/],
+    ["ozlem",/(ozlem|hasret|gurbet|ayrilik|uzaklik|kavus|yolcu|yalniz|sila|dunyadan uzak|uzaklardaki|yola dusen|uzak ask)/],
+    ["ask",/(ask|sevgi|sevda|asik|romantik|tutku|tutkulu|opucuk|kalp|kalbe|kalbin|kalpten|kalpler|yurek|gonul|ilk dokunus|samimi|ictenlik|hayranlik|sevgili|sevdalan|ruh esi|sabit ask|gozumun nuru|dudaktan kalbe|kalbe fisilti|kalbin hediyesi|sonsuz soz)/],
+    ["neshe",/(nesenin|neseli|cosku|coskulu|heyecan|enerji|enerjik|canli|dans|keyif|hareketli|pozitif|senlik|yukselen enerji|minnettar|sevin|mutlu|gulumseyen|ac an gul|gunesli kalp)/],
+    ["umut",/(umut|ilham|hayal|dus|dilek|baslangic|isik|aydinlik|filiz|uyan|tazelen|ufuk|yolumu bul|yonumu bul|safakta umut|ilk isik)/],
+    ["gucluk",/(azim|cesur|cesaret|guclu|kuvvet|ozgurluk|hurriyet|bagimsizlik|kahraman|savunma|fedakarlik|nobet|yemin|zirh|ugurla yuruyus|zafere|zafer)/],
+    ["hatira",/(hatira|ani|anilar|nostalji|eski|gecmis|zamanin|tarihin|sandik|radyo gunleri|donmus|kadim miras|hatirasi)/],
+    ["doga",/(bahar|yaz|kis|sonbahar|mevsim|dogal|doga|toprak|orman|dag|yayla|cicek|yaprak|ruzgar|esinti|yagmur|gokyuzu|gok gurultusu|bulut|gunes|safak|gun dogumu|gunbatimi|ay isigi|dolunay|yildiz|irmak|kiyi|dalga|deniz|col|otlar|arpa|hasat|bagbozumu|badem|aycicek|kirlangic|kamp|agac|gul kokusu|tasin nabzi|sahil)/],
+    ["duyu",/(doku|dokunus|sicak|soguk|serin|ipek|kadife|keten|porselen|tul|parilti|parlak|renk|koku|cay|corba|ayran|balin|tuz|kilim|buhar|yansima|taneli|puruz|hafiflik|damla|kor ates|sac|saten|ahsap|duyusal|mat |saflik|tuy|korunakli|doygun)/],
+    ["mekan",/(gece|aksam|sabah|sehir|sokak|liman|rihtim|kopru|ufuk|sis|los|golge|firtina|uzamsal|alan|atmosfer|yolculuk|son durak|goksel|kozmik|gecenin|geceyle|gunun son isigi|hava|azalan gece|gece karasi|asil hava|buyulu)/],
+    ["huzur",/(huzur|dingin|sakin|sukunet|sessizlik|sessiz|rahat|ferah|icsel|nefes|merhamet|sefkat|dinginlik|huzurlu|uykulu)/]
+  ];
+  for(const [id,re] of rules) if(re.test(t)) return id;
+  return "duygu";
+}
+function renderNeoCategoryControls(){
+  const box=document.getElementById("neoCats");if(!box)return;
+  const counts={all:FEELS_NEO.length};
+  FEELS_NEO.forEach(f=>{counts[f.c]=(counts[f.c]||0)+1;});
+  box.replaceChildren();
+  [["all","🪶 Tümü"],...Object.entries(NRA_CATEGORIES)].forEach(([id,label])=>{
+    const btn=document.createElement("button");btn.type="button";
+    btn.className="neo-catbtn"+(neoActiveCat===id?" active":"");btn.dataset.cat=id;
+    const name=document.createElement("span");name.className="neo-cat-label";name.textContent=label;
+    const count=document.createElement("span");count.className="neo-cat-count";count.textContent=(counts[id]||0).toLocaleString("tr-TR");
+    btn.append(name,count);box.appendChild(btn);
+  });
+}
+function populateNeoCategorySelects(){
+  ["newCat","editCat"].forEach(id=>{
+    const select=document.getElementById(id);if(!select)return;
+    const current=select.value;select.replaceChildren();
+    Object.entries(NRA_CATEGORIES).forEach(([value,label])=>{
+      const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);
+    });
+    select.value=NRA_CATEGORIES[current]?current:"ask";
+  });
+}
+
+
 function prepareInitialFeels() {
     let initial = []; let idCounter = 0;
     if(typeof RAW_DATA === 'undefined') {
@@ -1527,12 +1560,18 @@ function loadNeoPool(){
     try { saved=JSON.parse(localStorage.getItem(LS_KEY_NEO)||'null'); } catch(e) { saved=null; }
     const base=prepareInitialFeels();
     if(!Array.isArray(saved) || saved.length===0) return base;
-    // Merge updated NRA-veriler.js data into existing local data without deleting favorites/custom records.
-    const merged=[...saved];
+    // Built-in pool categories are refreshed; favourites and user-added records are kept.
+    const merged=saved.map(x=>({...x}));
     let maxId=merged.reduce((m,x)=>Math.max(m,Number(x.id)||0),0);
+    const baseByTitle=new Map(base.map(b=>[String(b.t||"").trim().toLocaleLowerCase("tr-TR"),b]));
+    merged.forEach(x=>{
+      const b=baseByTitle.get(String(x.t||"").trim().toLocaleLowerCase("tr-TR"));
+      if(b){ x.c=b.c; if(!x.e)x.e=b.e; }
+      else if(!NRA_CATEGORIES[x.c]) x.c=classifyNRAFeel(x.t);
+    });
     base.forEach(b=>{
-      const ex=merged.find(x=>(x.t||'').trim().toLocaleLowerCase('tr-TR')===b.t.trim().toLocaleLowerCase('tr-TR'));
-      if(ex){ if(!ex.e) ex.e=b.e; if(!ex.c) ex.c=b.c; }
+      const ex=merged.find(x=>String(x.t||"").trim().toLocaleLowerCase("tr-TR")===String(b.t||"").trim().toLocaleLowerCase("tr-TR"));
+      if(ex){ ex.c=b.c; if(!ex.e)ex.e=b.e; }
       else merged.push({...b,id:++maxId});
     });
     return merged;
@@ -1550,13 +1589,16 @@ function closeSubModals() { document.querySelectorAll('.neo-modal-overlay').forE
 
 function renderNeo() {
   const container = document.getElementById('neoChips');
+  renderNeoCategoryControls();
+  populateNeoCategorySelects();
+  if(!NRA_CATEGORIES[neoActiveCat] && neoActiveCat!=='all') neoActiveCat='all';
   container.innerHTML = '';
   const displayList = [...FEELS_NEO].sort((a,b) => a.t.localeCompare(b.t, 'tr'));
   
   displayList.forEach((f) => {
     const chip = document.createElement('div');
     chip.className = `neo-chip ${neoPinnedId === f.id ? 'pinned' : ''}`;
-    chip.dataset.search = (f.t + f.e).toLowerCase(); 
+    chip.dataset.search = (f.t + ' ' + f.e + ' ' + (NRA_CATEGORIES[f.c] || '')).toLocaleLowerCase('tr-TR'); 
     chip.dataset.id = f.id; chip.dataset.cat = f.c; chip.dataset.fav = f.fav;
     chip.innerHTML = `<span style="font-size:18px;">${f.e}</span><span>${f.t}</span><span class="fav-star ${f.fav?'is-fav':''}" onclick="toggleFavNeo(event, ${f.id})">★</span>`;
     
@@ -1582,7 +1624,7 @@ function applyNeoFilters() {
         chip.style.display = visible ? 'flex' : 'none';
         if(visible) count++;
     });
-    document.getElementById('neoRcStatus').innerText = `${FEELS_NEO.length} his / ${count} sonuç`;
+    document.getElementById('neoRcStatus').innerText = `${FEELS_NEO.length.toLocaleString('tr-TR')} his / ${count.toLocaleString('tr-TR')} sonuç`;
 }
 
 function clearNeoInput() { 
