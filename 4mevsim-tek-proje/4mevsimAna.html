@@ -2040,7 +2040,7 @@ function requestUnifiedModule(name){
   const work=encodeURIComponent(document.getElementById('work')?.value||'');
   const feel=encodeURIComponent(document.getElementById('hisSelected')?.value||'');
   const target=name==='assistant'
-    ? `Dijital İçerik Asistanı.html?s=${owner}&e=${work}&f=${feel}`
+    ? `Dijital İçerik Asistanı.html?v=20270102-v10-assistant&s=${owner}&e=${work}&f=${feel}`
     : `Video Kapak Prompt Aracı.html?v=20270102-v10-studio&s=${owner}&e=${work}`;
   window.location.href=target;
 }
