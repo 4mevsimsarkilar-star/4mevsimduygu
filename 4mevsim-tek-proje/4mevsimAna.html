@@ -330,6 +330,7 @@ textarea {
     <textarea id="soulText" class="mono lock" rows="4" readonly placeholder="Bu alan boş başlar. Kendin yazmak için Düzenle'ye, yapay zekâdan yardım almak için Akıllı Öneri Al'a bas."></textarea>
     <div class="soul-actions">
       <button id="btnSoulAI" type="button" class="btn-act act-4">✨ Akıllı Öneri Al</button>
+      <button id="btnSoulCopy" type="button" class="btn">📋 Kopyala</button>
       <button id="btnSoulEdit" type="button" class="btn">✏️ Düzenle</button>
       <button id="btnSoulSave" type="button" class="btn" style="display:none">🔒 Kaydet ve Kilitle</button>
       <button id="btnSoulAdd" type="button" class="btn" style="background:#135e59;border-color:#0d9488;color:#5eead4">➕ Açıklamanın 2. Bölümüne Ekle</button>
@@ -859,8 +860,18 @@ let soulState=loadSoulState();
 let soulActiveType=document.getElementById("typeSel")?.value||"Şarkı Videoları";
 function saveSoulState(){try{localStorage.setItem(SOUL_STATE_KEY,JSON.stringify(soulState));}catch(_){}}
 
+// Tek seferlik geçiş: Eski sürümde AI önerileri otomatik açıklamaya kaydediliyordu.
+// Bu eski otomatik eklemeleri temizle; bundan sonra yalnızca kullanıcı elle eklerse açıklamada yer alsın.
+const SOUL_COPY_ONLY_MIGRATION_KEY = "4mevsim_soul_copy_only_migration_v1";
+try{
+  if(localStorage.getItem(SOUL_COPY_ONLY_MIGRATION_KEY)!=="1"){
+    soulState.applied={};
+    localStorage.setItem(SOUL_COPY_ONLY_MIGRATION_KEY,"1");
+    saveSoulState();
+  }
+}catch(_){}
+
 // AI öneri/metin kutusu her yeni sayfa açılışında boş başlasın.
-// Açıklamaya daha önce eklenmiş metinler (applied) korunur.
 soulState.drafts={};
 saveSoulState();
 function saveSoulDraft(type=soulActiveType){const field=$("#soulText");if(field){soulState.drafts[type]=field.value;saveSoulState();}}
@@ -892,8 +903,8 @@ function renderSoulPanel(){
   $("#btnSoulRemove").style.display=applied?"inline-flex":"none";
   $("#btnSoulAdd").textContent=applied?"✅ 2. Bölümü Güncelle":"➕ Açıklamanın 2. Bölümüne Ekle";
   $("#soulStatus").textContent=applied
-    ?"Bu içerik türünün özel paragrafı açıklamanın 2. bölümünde. Değişiklikleri yansıtmak için yeniden ekle."
-    :"Metin henüz açıklamaya eklenmedi. Alan kilitli; her içerik türü için ayrı saklanır.";
+    ?"Bu içerik türünün özel paragrafı açıklamaya elle eklendi. Kutudaki metni silersen açıklamadan da çıkar."
+    :"Öneri yalnızca bu kutuda tutulur; açıklamaya otomatik eklenmez. Kopyala düğmesi sadece kutudaki metni alır.";
   renderSoulSources();
 }
 function loadSoulForType(type){
@@ -1049,17 +1060,15 @@ async function generateSoulSuggestion(){
     if(!suggestion) throw new Error("Yapay zekâ boş yanıt verdi.");
     $("#soulText").value=suggestion;
     soulState.drafts[type]=suggestion;
-    // Yeni öneri üretildiği anda önceki paragrafın yerini alır ve canlı açıklamaya aktarılır.
-    soulState.applied[type]=suggestion;
+    // Öneri yalnızca kendi kutusunda tutulur; açıklamaya otomatik eklenmez.
     soulState.sources[type]=Array.isArray(data.sources)?data.sources:[];
     soulState.searchEntryPoints=soulState.searchEntryPoints||{};
     soulState.searchEntryPoints[type]=String(data.searchEntryPoint||"");
     saveSoulState();
     setSoulLocked(true);
-    regenerate();
     renderSoulPanel();
-    $("#soulStatus").textContent=data.verified?"Kaynak taraması tamamlandı. Tanıtım metni hazır ve canlı açıklamaya yansıtıldı.":"Kaynaklar sınırlı; düzenleyebileceğin taslak canlı açıklamaya yansıtıldı. Bilgileri kontrol edip dilediğin gibi değiştirebilirsin.";
-    toast("Tanıtım paragrafı hazır; canlı açıklama güncellendi.");
+    $("#soulStatus").textContent=data.verified?"Tanıtım metni hazır. Yalnızca öneri kutusunda tutuldu; açıklamaya eklenmedi.":"Düzenleyebileceğin taslak hazır. Yalnızca öneri kutusunda tutuldu; açıklamaya eklenmedi.";
+    toast("Öneri hazır. Kopyala düğmesi yalnızca bu kutudaki metni kopyalar.");
   }catch(error){
     $("#soulStatus").textContent=error.message||"Yapay zekâ bağlantısında hata oluştu.";
     toast(error.message||"AI bağlantısı kurulamadı.");
@@ -1073,6 +1082,31 @@ function applySoulToDescription(){
   soulState.drafts[soulActiveType]=text;soulState.applied[soulActiveType]=text;saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamanın 2. bölümüne eklendi.");
 }
 function removeSoulFromDescription(){delete soulState.applied[soulActiveType];saveSoulState();regenerate();renderSoulPanel();toast("Özel paragraf açıklamadan çıkarıldı.");}
+async function copySoulSuggestion(){
+  const text=String($("#soulText")?.value||"").trim();
+  if(!text){toast("Kopyalanacak öneri metni yok.");return;}
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const temp=document.createElement("textarea");
+      temp.value=text;
+      temp.setAttribute("readonly","");
+      temp.style.position="fixed";
+      temp.style.opacity="0";
+      temp.style.pointerEvents="none";
+      document.body.appendChild(temp);
+      temp.select();
+      const copied=document.execCommand("copy");
+      temp.remove();
+      if(!copied) throw new Error("Kopyalama desteklenmiyor.");
+    }
+    toast("Yalnızca Akıllı Öneri Al kutusundaki metin kopyalandı.");
+  }catch(error){
+    toast("Kopyalama yapılamadı. Metni kutudan seçerek kopyalayabilirsin.");
+  }
+}
+
 function clearSoulText(){
   delete soulState.drafts[soulActiveType];
   delete soulState.applied[soulActiveType];
@@ -1083,21 +1117,24 @@ function clearSoulText(){
   setSoulLocked(true);
   regenerate();
   renderSoulPanel();
-  $("#soulStatus").textContent="Bu içerik türünün özel paragrafı, taslağı ve kaynakları kalıcı olarak silindi.";
-  toast("İçeriğin Ruhunu Anlat metni kalıcı olarak silindi.");
+  $("#soulStatus").textContent="Öneri kutusu ve bu türe elle eklenmiş özel paragraf temizlendi.";
+  toast("Öneri metni ve varsa açıklamaya eklenmiş paragraf silindi.");
 }
 function bindSoulPanel(){
   $("#soulText").addEventListener("input",()=>{
     const value=$("#soulText").value;
     soulState.drafts[soulActiveType]=value;
-    if(value.trim()) soulState.applied[soulActiveType]=value.trim();
-    else delete soulState.applied[soulActiveType];
+    // Kutudaki metin silinirse, varsa bu türe elle eklenmiş paragraf da açıklamadan çıkar.
+    if(!value.trim()){
+      delete soulState.applied[soulActiveType];
+      regenerate();
+    }
     try{ localStorage.removeItem(SOUL_LEGACY_STATE_KEY); }catch(_){}
     saveSoulState();
-    regenerate();
     renderSoulPanel();
   });
   $("#btnSoulClear").onclick=clearSoulText;
+  $("#btnSoulCopy").onclick=copySoulSuggestion;
   $("#btnSoulEdit").onclick=()=>{setSoulLocked(false);$("#soulText").focus();};
   $("#btnSoulSave").onclick=()=>{saveSoulDraft();setSoulLocked(true);renderSoulPanel();toast("Metin kaydedildi ve kilitlendi.");};
   $("#btnSoulAI").onclick=generateSoulSuggestion;$("#btnSoulAdd").onclick=applySoulToDescription;$("#btnSoulRemove").onclick=removeSoulFromDescription;
